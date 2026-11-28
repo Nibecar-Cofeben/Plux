@@ -95,6 +95,109 @@
       padding: 0;
     }
 
+    body[data-lang="en"] .lang-es { display: none !important; }
+    body[data-lang="es"] .lang-en { display: none !important; }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent-grad);
+      color: #090d16;
+    }
+
+    .lang-btn:not(.active):hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .back-to-blog {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-to-blog:hover {
+      color: var(--verde);
+      transform: translateX(-2px);
+    }
+
+    .more-articles {
+      margin-top: 3.5rem;
+      padding-top: 2.2rem;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .more-articles-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .more-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .more-card {
+      display: block;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .more-card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .more-card-tag {
+      font-size: 0.76rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--verde);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .more-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.4;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
@@ -715,7 +818,7 @@
     }
   </style>
 </head>
-<body>
+<body data-lang="en" data-title-en="I Built an Open-Source Trip Planner Without Paywalls | Plux" data-title-es="Me cansé de las planillas de viaje y los muros de pago, así que creé un planificador open-source | Plux">
 
   <!-- Reading Progress Tracker -->
   <div id="progress-bar"></div>
@@ -723,19 +826,24 @@
   <!-- Top Navigation Bar -->
   <nav class="blog-nav">
     <div class="nav-inner">
-      <a href="https://plux.nibecarcofeben.com/" class="nav-brand" title="Return to Plux Travel Planner">
+      <a href="/blog/" class="nav-brand" title="Plux Blog">
         <div class="brand-bubble">P</div>
         <span>PLUX</span>
         <span class="brand-sub">Open Source Blog</span>
       </a>
       <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="es">ES</button>
+        </div>
         <a href="https://github.com/Nibecar-Cofeben/Plux" target="_blank" rel="noopener noreferrer" class="nav-btn nav-btn-gh" title="Star Plux on GitHub">
           <i class="fa-brands fa-github"></i>
           <span>GitHub ⭐</span>
         </a>
         <a href="https://plux.nibecarcofeben.com/" class="nav-btn nav-btn-cta" title="Launch Plux App">
           <i class="fa-solid fa-plane-departure"></i>
-          <span>Open Plux (Free)</span>
+          <span class="lang-en">Open Plux (Free)</span>
+          <span class="lang-es">Abrir Plux (Gratis)</span>
         </a>
       </div>
     </div>
@@ -743,7 +851,13 @@
 
   <!-- Main Article Container -->
   <main class="article-wrap">
-    
+
+    <a href="/blog/" class="back-to-blog">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span class="lang-en">All blog articles</span>
+      <span class="lang-es">Todos los artículos del blog</span>
+    </a>
+
     <header class="article-header">
       <div class="tags-list">
         <span class="tag-chip">#showdev</span>
@@ -752,7 +866,8 @@
         <span class="tag-chip">#opensource</span>
       </div>
 
-      <h1 class="article-title">I got tired of travel spreadsheets and $50/yr paywalls, so I built an open-source trip planner</h1>
+      <h1 class="article-title lang-en">I got tired of travel spreadsheets and $50/yr paywalls, so I built an open-source trip planner</h1>
+      <h1 class="article-title lang-es">Me cansé de las planillas de viaje y los muros de pago de $50/año, así que creé un planificador de viajes open-source</h1>
 
       <div class="meta-bar">
         <div class="author-info">
@@ -761,20 +876,24 @@
           </div>
           <div>
             <div class="author-name">Nibecar Cofeben</div>
-            <div class="author-date">Nov 4, 2026 · 4 min read</div>
+            <div class="author-date lang-en">Nov 4, 2026 · 4 min read</div>
+            <div class="author-date lang-es">4 de nov. de 2026 · 4 min de lectura</div>
           </div>
         </div>
 
         <a href="https://dev.to/nibecarcofeben/i-got-tired-of-travel-spreadsheets-and-50yr-paywalls-so-i-built-an-open-source-trip-planner-5h48" target="_blank" rel="noopener noreferrer" class="cross-post-badge" title="Original publication on DEV Community">
           <i class="fa-brands fa-dev"></i>
-          <span>Read on DEV.to</span>
+          <span class="lang-en">Read on DEV.to</span>
+          <span class="lang-es">Leer en DEV.to</span>
           <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.75rem;"></i>
         </a>
       </div>
     </header>
 
     <article class="article-body">
-      
+
+      <!-- ENGLISH CONTENT -->
+      <div class="lang-en">
       <p>During a trip across Italy, I hit the exact same wall that thousands of travelers face: planning was complete chaos. I was juggling messy Excel spreadsheets, copying and pasting recommendations from AI chat tabs, keeping 30 browser tabs open, and trying to figure out who paid for what in group chats.</p>
 
       <p>When I looked at existing tools like Wanderlog, I hit immediate paywalls for essential features like route optimization and AI assistance. Other apps felt like rigid corporate tools from 2008 or forced every single person in the group to download an app and create an account just to see the itinerary.</p>
@@ -929,6 +1048,187 @@
       <p style="margin-top: 2.5rem; font-size: 1.15rem; color: #fff; font-weight: 600;">
         Word of mouth is the only marketing open-source projects have against heavily funded apps. Thank you for checking out Plux and helping build a better, open way to travel!
       </p>
+      </div>
+
+      <!-- SPANISH CONTENT -->
+      <div class="lang-es">
+      <p>Durante un viaje por Italia me choqué contra la misma pared que miles de viajeros: planificar era un caos total. Estaba haciendo malabares con planillas de Excel desordenadas, copiando y pegando recomendaciones desde pestañas de chats de IA, manteniendo 30 pestañas abiertas en el navegador y tratando de descifrar quién pagó qué en chats grupales.</p>
+
+      <p>Cuando probé herramientas existentes como Wanderlog, me encontré de inmediato con muros de pago para funciones esenciales como la optimización de rutas y la asistencia con IA. Otras apps parecían herramientas corporativas rígidas de 2008 u obligaban a cada persona del grupo a descargar una app y crear una cuenta solo para ver el itinerario.</p>
+
+      <div class="story-callout">
+        <p>Quería algo liviano, rápido, completamente abierto y sin fricción comercial. <strong>Así que construí Plux.</strong></p>
+      </div>
+
+      <h2>¿Qué es Plux?</h2>
+      <p><strong>Plux</strong> es una Progressive Web App (PWA) de código abierto y 100% gratuita, diseñada para organizar viajes en grupo o en solitario en un único lugar sin suscripciones, anuncios ni muros de pago.</p>
+
+      <h2>Funciones principales</h2>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fa-solid fa-calendar-days"></i></div>
+            <div class="feature-title">Itinerario modular día por día</div>
+          </div>
+          <p class="feature-desc">Agenda visual organizada por paradas, actividades y transporte, con visualización de rutas en tiempo real.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="feature-title">Colaboración grupal en tiempo real</div>
+          </div>
+          <p class="feature-desc">Editá el viaje en simultáneo con tus compañeros de viaje sin conflictos de versiones.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <div class="feature-title">Sin registro obligatorio</div>
+          </div>
+          <p class="feature-desc">Podés empezar a planificar o compartir un viaje al instante sin obligar a todo el grupo a registrarse ni crear contraseñas.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fa-solid fa-coins"></i></div>
+            <div class="feature-title">Presupuesto integrado y multidivisa</div>
+          </div>
+          <p class="feature-desc">Registrá gastos, mirá conversiones de moneda y balanceá los gastos del grupo directamente dentro del viaje.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fa-solid fa-toolbox"></i></div>
+            <div class="feature-title">Utilidades de viaje integradas</div>
+          </div>
+          <p class="feature-desc">Checklists interactivas de equipaje, pronóstico del clima en vivo, conversor de divisas y notas integradas.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="feature-title">Offline-First y exportación a PDF</div>
+          </div>
+          <p class="feature-desc">Exportación instantánea a PDF estructurado y persistencia local para acceder a tus planes sin conexión a internet.</p>
+        </div>
+
+        <div class="feature-card" style="grid-column: 1 / -1;">
+          <div class="feature-header">
+            <div class="feature-icon" style="color:#a855f7; background:rgba(168, 85, 247, 0.12); border-color:rgba(168, 85, 247, 0.25);"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <div class="feature-title">Asistente de IA contextual</div>
+          </div>
+          <p class="feature-desc">Asistente inteligente integrado para ayudar a optimizar paradas, sugerir horarios y resolver la logística del destino sin muros de pago.</p>
+        </div>
+
+      </div>
+
+      <h2>La tecnología y filosofía detrás del proyecto</h2>
+      <p>En lugar de inflar el proyecto con dependencias pesadas, Plux fue construido con una filosofía <em>offline-first</em> y de cero fricción:</p>
+
+      <ul class="tech-list">
+        <li class="tech-item">
+          <i class="fa-solid fa-bolt tech-item-icon"></i>
+          <div class="tech-item-content">
+            <strong>JavaScript Vanilla y CSS semántico moderno</strong>
+            Priorizando el rendimiento puro del navegador, tiempos de carga rápidos en celular y bajo consumo de memoria.
+          </div>
+        </li>
+        <li class="tech-item">
+          <i class="fa-solid fa-mobile-screen-button tech-item-icon"></i>
+          <div class="tech-item-content">
+            <strong>Arquitectura PWA</strong>
+            Funciona fluido en navegadores de escritorio y móviles, instalable directamente sin pasar por las trabas de las tiendas de apps.
+          </div>
+        </li>
+        <li class="tech-item">
+          <i class="fa-solid fa-shield-halved tech-item-icon"></i>
+          <div class="tech-item-content">
+            <strong>Privacidad y libertad</strong>
+            100% open-source, sin anuncios y guiado por la comunidad.
+          </div>
+        </li>
+      </ul>
+
+      <div class="try-plux-banner">
+        <h3 class="try-title">Probá Plux hoy</h3>
+        <p class="try-subtitle">Podés usar Plux ahora mismo directo en tu navegador, sin registros ni muros de pago:</p>
+        <div class="try-buttons">
+          <a href="https://plux.nibecarcofeben.com" class="btn-hero-launch" title="Abrir Plux Web App">
+            <i class="fa-solid fa-globe"></i>
+            <span>Abrir App Web</span>
+          </a>
+          <a href="https://github.com/Nibecar-Cofeben/Plux" target="_blank" rel="noopener noreferrer" class="btn-hero-gh" title="Ver código fuente en GitHub">
+            <i class="fa-brands fa-github"></i>
+            <span>Repositorio en GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <h2>Cómo podés apoyar a Plux y correr la voz 🚀</h2>
+      <p>Plux nació para demostrar que planificar un viaje no tiene por qué estar encerrado detrás de suscripciones de $50 al año, paneles corporativos pesados ni rastreo invasivo de privacidad.</p>
+
+      <p>Si esto resuena con vos, así podés ayudar a que el proyecto crezca:</p>
+
+      <div class="support-cards">
+
+        <div class="support-card">
+          <div class="support-badge-num">1</div>
+          <h4>Dejá una estrella en GitHub ⭐</h4>
+          <p>Estoy intentando listar Plux en Open Alternative, pero sus reglas requieren al menos 50 estrellas en GitHub antes de revisar el proyecto. Una estrella rápida ayuda a destrabar ese listado y darle más visibilidad al software libre:</p>
+          <a href="https://github.com/Nibecar-Cofeben/Plux" target="_blank" rel="noopener noreferrer" class="support-cta-link">
+            👉 Dejar estrella en GitHub <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="support-card">
+          <div class="support-badge-num">2</div>
+          <h4>Compartilo con tu grupo de viaje</h4>
+          <p>La próxima vez que vos o tus amigos sufran organizando una escapada o unas vacaciones en un Excel, pasales Plux (sin registro obligatorio, solo compartís el enlace y arrancan):</p>
+          <a href="https://plux.nibecarcofeben.com" class="support-cta-link">
+            👉 https://plux.nibecarcofeben.com <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="support-card">
+          <div class="support-badge-num">3</div>
+          <h4>Probalo a fondo y dejá tu feedback</h4>
+          <p>Plux se mantiene y evoluciona de forma activa. Si lo probás en tu próximo viaje, contame qué te pareció, pedí funciones nuevas o reportá errores abriendo un issue en GitHub.</p>
+          <a href="https://github.com/Nibecar-Cofeben/Plux/issues" target="_blank" rel="noopener noreferrer" class="support-cta-link">
+            👉 Abrir un issue en GitHub <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+      </div>
+
+      <p style="margin-top: 2.5rem; font-size: 1.15rem; color: #fff; font-weight: 600;">
+        El boca a boca es el único marketing que tienen los proyectos open-source frente a apps con gran financiamiento. ¡Gracias por probar Plux y ayudar a construir una forma mejor y abierta de viajar!
+      </p>
+      </div>
+
+      <!-- More Articles -->
+      <section class="more-articles">
+        <div class="more-articles-title lang-en">More from the Plux Blog</div>
+        <div class="more-articles-title lang-es">Más en el Blog de Plux</div>
+        <div class="more-grid">
+          <a href="/blog/plux-v7-released/" class="more-card">
+            <span class="more-card-tag">Release · Nov 28, 2026</span>
+            <div class="more-card-title lang-en">PLUX V7 Released: From a February 2026 Prototype to an Open-Source Travel Suite</div>
+            <div class="more-card-title lang-es">Lanzamiento de PLUX V7: de un prototipo de febrero de 2026 a una suite de viajes open-source</div>
+          </a>
+          <a href="/blog/meet-plux-offline-ready-travel-planner/" class="more-card">
+            <span class="more-card-tag">Medium · Nov 2026</span>
+            <div class="more-card-title lang-en">Meet Plux: A Free, Offline-Ready Travel Planner Built for Real Trips</div>
+            <div class="more-card-title lang-es">Conocé Plux: un planificador de viajes gratuito y listo para usar sin conexión</div>
+          </a>
+          <a href="/blog/plux-first-launch/" class="more-card">
+            <span class="more-card-tag">DEV.to · Oct 6, 2026</span>
+            <div class="more-card-title lang-en">Hey, I created (for a real problem) Plux, a free trip planner with no obligatory registration</div>
+            <div class="more-card-title lang-es">Hola, creé (por un problema real) Plux, un planificador de viajes gratis y sin registro obligatorio</div>
+          </a>
+        </div>
+      </section>
 
       <!-- Canonical metadata footer box -->
       <div class="canonical-notice">
@@ -937,7 +1237,8 @@
           <strong>Canonical URL:</strong> <a href="https://plux.nibecarcofeben.com/blog/open-source-travel-planner/">https://plux.nibecarcofeben.com/blog/open-source-travel-planner/</a>
         </div>
         <div>
-          <span>Cross-posted to <a href="https://dev.to/nibecarcofeben/i-got-tired-of-travel-spreadsheets-and-50yr-paywalls-so-i-built-an-open-source-trip-planner-5h48" target="_blank" rel="noopener noreferrer">DEV Community</a></span>
+          <span class="lang-en">Cross-posted to <a href="https://dev.to/nibecarcofeben/i-got-tired-of-travel-spreadsheets-and-50yr-paywalls-so-i-built-an-open-source-trip-planner-5h48" target="_blank" rel="noopener noreferrer">DEV Community</a> &amp; <a href="https://medium.com/@nibecarcofeben/i-got-tired-of-travel-spreadsheets-and-50-yr-paywalls-so-i-built-an-open-source-trip-planner-8c5385462699" target="_blank" rel="noopener noreferrer">Medium</a></span>
+          <span class="lang-es">Publicado también en <a href="https://dev.to/nibecarcofeben/i-got-tired-of-travel-spreadsheets-and-50yr-paywalls-so-i-built-an-open-source-trip-planner-5h48" target="_blank" rel="noopener noreferrer">DEV Community</a> y <a href="https://medium.com/@nibecarcofeben/i-got-tired-of-travel-spreadsheets-and-50-yr-paywalls-so-i-built-an-open-source-trip-planner-8c5385462699" target="_blank" rel="noopener noreferrer">Medium</a></span>
         </div>
       </div>
 
@@ -948,24 +1249,19 @@
   <!-- Footer -->
   <footer class="blog-footer">
     <div class="footer-links">
+      <a href="/blog/" class="lang-en">Blog Home</a>
+      <a href="/blog/" class="lang-es">Inicio del Blog</a>
       <a href="https://plux.nibecarcofeben.com/">Plux Home</a>
       <a href="https://github.com/Nibecar-Cofeben/Plux" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://dev.to/nibecarcofeben" target="_blank" rel="noopener noreferrer">Dev.to</a>
+      <a href="https://medium.com/@nibecarcofeben" target="_blank" rel="noopener noreferrer">Medium</a>
       <a href="https://nibecarcofeben.com/">Nibecar Cofeben</a>
     </div>
     <p>&copy; 2026 Plux by Nibecar Cofeben. 100% Free & Open Source under MIT License.</p>
   </footer>
 
-  <!-- Scroll Progress Script -->
-  <script>
-    window.addEventListener('scroll', () => {
-      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const bar = document.getElementById('progress-bar');
-      if (bar) bar.style.width = scrolled + '%';
-    });
-  </script>
+  <!-- Language & Scroll Progress Script -->
+  <script src="/blog/blog.js" defer></script>
 
 </body>
 </html>

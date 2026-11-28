@@ -146,12 +146,29 @@
             if (response.ok) {
                 const text = await response.text();
                 if (text && text.trim().length > 0) {
-                    console.log('✨ Pluxy: Respondido vía High-Availability AI Core');
+                    console.log('✨ Newbery: Respondido vía High-Availability AI Core');
                     return text.trim();
                 }
             }
         } catch (e) {
-            console.warn('Pollinations AI fallback error:', e);
+            console.warn('Pollinations AI POST fallback error:', e);
+        }
+        try {
+            const arr = Array.isArray(messages) ? messages : [];
+            const rawLast = arr.slice().reverse().find(m => m && m.role === 'user')?.content || 'hola';
+            const userPrompt = Array.isArray(rawLast)
+                ? rawLast.filter(c => c && c.type === 'text').map(c => c.text).join('\n') || 'hola'
+                : String(rawLast);
+            const getResp = await fetch(`https://text.pollinations.ai/${encodeURIComponent(userPrompt.slice(0, 1500))}?model=openai`);
+            if (getResp.ok) {
+                const text = await getResp.text();
+                if (text && text.trim().length > 0) {
+                    console.log('✨ Newbery: Respondido vía Pollinations GET');
+                    return text.trim();
+                }
+            }
+        } catch (e2) {
+            console.warn('Pollinations AI GET fallback error:', e2);
         }
         return null;
     }
@@ -165,7 +182,7 @@
             }
             try {
                 // 1. Intentar Cloudflare Worker original
-                const workerResp = await fetch('https://pluxy.nibecar-cofeben.workers.dev/', {
+                const workerResp = await fetch('https://newbery.nibecarcofeben.com/', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ messages })

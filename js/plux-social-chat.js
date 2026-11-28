@@ -87,7 +87,7 @@
   window.pushMessageToRealtimeDb = pushMessageToRealtimeDb;
 
   function registrarConversacionDirecta(senderUser, otherUser, lastMsgText, lastTime) {
-    if (!senderUser || !otherUser || otherUser === 'pluxy' || otherUser === 'yo' || senderUser === otherUser) return;
+    if (!senderUser || !otherUser || otherUser === 'pluxy' || otherUser === 'newbery' || otherUser === 'yo' || senderUser === otherUser) return;
     const dbInst = getRealtimeDb();
     if (!dbInst) return;
     try {
@@ -268,7 +268,7 @@
   const PLUX_NEON_COLORS = ['emerald', 'cyan', 'purple', 'pink', 'amber'];
   function getParticipantColor(name) {
     if (!name) return 'cyan';
-    if (name.toLowerCase().includes('pluxy')) return 'pluxy';
+    if (name.toLowerCase().includes('newbery') || name.toLowerCase().includes('pluxy')) return 'pluxy';
     let hash = 0;
     for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
     const index = Math.abs(hash) % PLUX_NEON_COLORS.length;
@@ -277,7 +277,7 @@
 
   function getParticipantInitial(name) {
     if (!name) return '👤';
-    if (name.toLowerCase().includes('pluxy')) return '<img src="/pet.png" alt="Pluxy" style="width:22px; height:22px; object-fit:contain; display:block;">';
+    if (name.toLowerCase().includes('newbery') || name.toLowerCase().includes('pluxy')) return '<img src="/pet.png" alt="Newbery" style="width:22px; height:22px; object-fit:contain; display:block;">';
     return name.trim().charAt(0).toUpperCase();
   }
 
@@ -705,8 +705,8 @@
       directChannels.unshift({
         id: 'dm_pluxy',
         type: 'direct',
-        name: 'Pluxy ✨',
-        targetUser: 'Pluxy',
+        name: 'Newbery ✨',
+        targetUser: 'Newbery',
         messages: []
       });
     }
@@ -721,7 +721,7 @@
       const isActive = c.id === pluxActiveChatId;
       const lastMsg = c.messages && c.messages.length > 0 ? (c.messages[c.messages.length - 1].text || t('social.attached_card')) : t('social.no_messages');
       const isPluxy = c.id === 'dm_pluxy';
-      const icon = isPluxy ? '<img src="/pet.png" alt="Pluxy" style="width:22px; height:22px; object-fit:contain; display:block;">' : '👤';
+      const icon = isPluxy ? '<img src="/pet.png" alt="Newbery" style="width:22px; height:22px; object-fit:contain; display:block;">' : '👤';
       html += `
         <div class="plux-channel-item ${isActive ? 'active' : ''}" onclick="window.cambiarCanalSocial('${c.id}')">
           <div style="font-size:1.2rem; display:flex; align-items:center; justify-content:center; width:28px;">${icon}</div>
@@ -829,11 +829,11 @@
     }
 
     // Trigger Pluxy AI companion if mentioned or in direct chat with Pluxy
-    const isPluxyTrigger = text.toLowerCase().includes('@pluxy') || text.toLowerCase().includes('pluxy') || pluxActiveChatId === 'dm_pluxy';
+    const isPluxyTrigger = text.toLowerCase().includes('@newbery') || text.toLowerCase().includes('newbery') || c.toLowerCase().includes('pluxy') || pluxActiveChatId === 'dm_pluxy';
     if (isPluxyTrigger) {
       const thinkingMsg = {
         id: 'msg_thinking_' + Date.now(),
-        sender: 'Pluxy',
+        sender: 'Newbery',
         text: t('social.pluxy_typing'),
         time: timeStr,
         color: 'pluxy'
@@ -842,7 +842,7 @@
       renderChatMessages();
 
       try {
-        const cleanQuery = text.replace(/@pluxy/gi, '').trim();
+        const cleanQuery = text.replace(/@(?:newbery|pluxy)/gi, '').trim();
         const destContext = destinos.length > 0
           ? `Destinos actuales: ${destinos.map(d => `${d.nombre}${d.pais ? ' ('+d.pais+')' : ''} (${d.dias?.length || 0} días, ${d.dias?.reduce((s,d)=>s+(d.eventos?.length||0),0)||0} eventos)`).join(', ')}.`
           : 'Sin destinos aún.';
@@ -853,7 +853,7 @@
           : '';
 
         const systemPrompt = `${CHAT_SYSTEM}
-Estás en el chat de Plux respondiendo a los viajeros como Pluxy, el asistente de viajes inteligente y compañero de rutas.
+Estás en el chat de Plux respondiendo a los viajeros como Newbery, el asistente de viajes inteligente y compañero de rutas.
 Contexto del viaje actual: ${destContext}
 Personas: ${numPersonas}. Salida: ${lugarSalida || 'No especificada'}.${weatherCtx}
 IMPORTANTE: Tienes capacidades agenticas completas para modificar el viaje si los viajeros te lo piden. Puedes agregar destinos, actividades, itinerarios, transporte, etc., usando los comandos [ACCION:...].
@@ -865,7 +865,7 @@ Responde siempre con tono alegre, amigable, experto en viajes y emojis ✨✈️
           .filter(m => m.id !== thinkingMsg.id && !m.id.startsWith('msg_thinking_'))
           .slice(-10)
           .map(m => {
-            if (m.sender === 'Pluxy') {
+            if ((m.sender === 'Newbery' || m.sender === 'Pluxy')) {
               return { role: 'assistant', content: m.text || '' };
             }
             return { role: 'user', content: `${m.sender}: ${m.text || ''}` };
@@ -892,7 +892,7 @@ Responde siempre con tono alegre, amigable, experto en viajes y emojis ✨✈️
 
         const aiMsg = {
           id: 'msg_ai_' + Date.now(),
-          sender: 'Pluxy',
+          sender: 'Newbery',
           text: displayRespuesta,
           time: replyTimeStr,
           color: 'pluxy'
@@ -905,7 +905,7 @@ Responde siempre con tono alegre, amigable, experto en viajes y emojis ✨✈️
 
         // Push AI answer to Firebase Realtime Database
         pushMessageToRealtimeDb(roomKey, {
-          sender: 'Pluxy',
+          sender: 'Newbery',
           text: aiMsg.text,
           time: replyTimeStr,
           color: 'pluxy'
@@ -914,7 +914,7 @@ Responde siempre con tono alegre, amigable, experto en viajes y emojis ✨✈️
         chat.messages = chat.messages.filter(m => m.id !== thinkingMsg.id);
         chat.messages.push({
           id: 'msg_ai_err_' + Date.now(),
-          sender: 'Pluxy',
+          sender: 'Newbery',
           text: t('social.pluxy_conn_err'),
           time: timeStr,
           color: 'pluxy'
@@ -1202,14 +1202,14 @@ Responde siempre con tono alegre, amigable, experto en viajes y emojis ✨✈️
     }
 
     // Caso especial: Asistente Pluxy
-    if (cleanNick === 'pluxy') {
+    if (cleanNick === 'newbery' || cleanNick === 'pluxy') {
       const chatId = 'dm_pluxy';
       if (!pluxSocialChats[chatId]) {
         pluxSocialChats[chatId] = {
           id: chatId,
           type: 'direct',
-          name: 'Pluxy ✨',
-          targetUser: 'Pluxy',
+          name: 'Newbery ✨',
+          targetUser: 'Newbery',
           messages: []
         };
         localStorage.setItem('PluxSocialChats_V2', JSON.stringify(pluxSocialChats));

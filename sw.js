@@ -90,6 +90,7 @@ const BYPASS_HOSTS = [
   'res.cloudinary.com',
   'api.cloudinary.com',
   'pluxy.nibecar-cofeben.workers.dev',
+  'newbery.nibecarcofeben.com',
   'text.pollinations.ai'
 ];
 

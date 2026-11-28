@@ -3645,7 +3645,7 @@ function esRechazoVisualExplicito(txt) {
 async function fetchVisionWorkerConTimeout(payload, timeoutMs = 35000) {
   const workerUrl = (typeof window.GEMINI_ENDPOINT !== 'undefined' && window.GEMINI_ENDPOINT)
     ? window.GEMINI_ENDPOINT
-    : 'https://pluxy.nibecar-cofeben.workers.dev/';
+    : 'https://newbery.nibecarcofeben.com/';
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
   try {
@@ -5372,7 +5372,7 @@ async function analizarReservaConIA() {
 
   const endpoint = (typeof window.GEMINI_ENDPOINT !== 'undefined' && window.GEMINI_ENDPOINT)
     ? window.GEMINI_ENDPOINT
-    : 'https://pluxy.nibecar-cofeben.workers.dev/';
+    : 'https://newbery.nibecarcofeben.com/';
 
   if (!navigator.onLine) {
     if (typeof window.showToast === 'function') window.showToast('Sin conexión: usando análisis local', 'info');

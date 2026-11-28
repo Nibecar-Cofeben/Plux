@@ -61,7 +61,7 @@
     "description": "Herramienta inteligente y 100% gratuita de planificación de viajes, itinerarios día por día, cálculo automático de presupuestos multidivisa, colaboración en vivo y exportación a PDF o calendario.",
     "featureList": [
       "Planificación de itinerarios día por día",
-      "Asistente de viajes con IA (Pluxy)",
+      "Asistente de viajes con IA (Newbery)",
       "Sincronización y colaboración en tiempo real",
       "Comunidad de plantillas de viajes",
       "Cálculo de presupuestos y multidivisa",
@@ -269,7 +269,7 @@
       <button class="main-btn" id="tripsBtn" data-i18n="trips_btn" onclick="window.abrirModalViajes()" style="flex: 1 1 45%;">Tus viajes</button>
       <button class="main-btn discover-btn" id="discoverBtn" data-i18n="discover_btn" onclick="window.abrirDescubrir()" style="flex: 1 1 100%; font-size: 1.5rem; padding: 25px; background: linear-gradient(135deg, #6366f1, #8b5cf6); box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);">Descubrir Destinos</button>
       <button class="main-btn tools-btn" id="toolsBtn" data-i18n="tools_btn" onclick="window.abrirPanelHerramientas()" style="flex: 1 1 45%; opacity: 0.8;">Más herramientas</button>
-      <button class="main-btn" onclick="window.abrirChatIA()" style="flex: 1 1 45%; background: linear-gradient(135deg, #6366f1, #8b5cf6); font-size: 1rem; display:flex; align-items:center; justify-content:center; gap:8px;"><img src="/pet.png?v=1790010000068" alt="Pluxy" width="24" height="24" loading="lazy" decoding="async" style="width:24px; height:24px; border-radius:50%;"> <span id="pluxyBtnText">PLUXY</span></button>
+      <button class="main-btn" onclick="window.abrirChatIA()" style="flex: 1 1 45%; background: linear-gradient(135deg, #6366f1, #8b5cf6); font-size: 1rem; display:flex; align-items:center; justify-content:center; gap:8px;"><img src="/pet.png?v=1790010000068" alt="Newbery" width="24" height="24" loading="lazy" decoding="async" style="width:24px; height:24px; border-radius:50%;"> <span id="pluxyBtnText">NEWBERY</span></button>
     </div>
 
     <!-- Inspiration Cards -->
@@ -868,19 +868,19 @@
 
   <!-- FLOATING CHAT BUTTON -->
   
-  <button id="chat-float-btn" onclick="abrirChatIA()" title="Pluxy" aria-label="Abrir chat con Pluxy" style="display:flex !important; align-items:center; justify-content:center; padding:0; background:transparent !important; border:none !important;">
-    <img src="/pet.png?v=1790010000068" alt="Pluxy" width="48" height="48" loading="lazy" decoding="async">
+  <button id="chat-float-btn" onclick="abrirChatIA()" title="Newbery" aria-label="Abrir chat con Newbery" style="display:flex !important; align-items:center; justify-content:center; padding:0; background:transparent !important; border:none !important;">
+    <img src="/pet.png?v=1790010000068" alt="Newbery" width="48" height="48" loading="lazy" decoding="async">
     <span class="chat-badge" id="chat-badge" style="display:none;">✨</span>
   </button>
 
-  <!-- MODAL: CHAT IA AGENTE PLUXY -->
+  <!-- MODAL: CHAT IA AGENTE NEWBERY -->
   <div id="modal-chat-ia" onclick="if(event.target===this)cerrarChatIA()">
     <div class="chat-container" style="position:relative;">
       <div class="chat-header" style="padding:14px 18px; background:linear-gradient(135deg, #6366f1, #8b5cf6); display:flex; align-items:center; justify-content:space-between;">
         <div style="display:flex; align-items:center; gap:12px;">
-          <img src="/pet.png?v=1790010000068" alt="Pluxy" width="42" height="42" loading="lazy" decoding="async" style="height:42px; width:auto; flex-shrink:0; filter:drop-shadow(0 2px 8px rgba(0,0,0,0.3));">
+          <img src="/pet.png?v=1790010000068" alt="Newbery" width="42" height="42" loading="lazy" decoding="async" style="height:42px; width:auto; flex-shrink:0; filter:drop-shadow(0 2px 8px rgba(0,0,0,0.3));">
           <div>
-            <h3 id="pluxyAssistant" style="margin:0; font-size:1.05rem; font-weight:700; color:white; display:flex; align-items:center; gap:6px;">Pluxy <span data-i18n="pluxy.ai_badge" style="font-size:0.65rem; padding:2px 8px; background:rgba(255,255,255,0.25); border-radius:10px; font-weight:700; text-transform:uppercase;">Agente IA</span></h3>
+            <h3 id="pluxyAssistant" style="margin:0; font-size:1.05rem; font-weight:700; color:white; display:flex; align-items:center; gap:6px;">Newbery <span data-i18n="pluxy.ai_badge" style="font-size:0.65rem; padding:2px 8px; background:rgba(255,255,255,0.25); border-radius:10px; font-weight:700; text-transform:uppercase;">Agente IA</span></h3>
             <div class="chat-header-info" id="pluxyHint" data-i18n="pluxy_hint" style="font-size:0.75rem; color:rgba(255,255,255,0.85); font-weight:500;">Tu asistente inteligente de viaje</div>
           </div>
         </div>
@@ -895,12 +895,12 @@
       </div>
       <div class="chat-messages" id="chat-messages">
         <div class="chat-msg ai" style="display:flex; gap:10px; align-items:flex-start;">
-          <img src="/pet.png?v=1790010000068" alt="Pluxy" width="28" height="28" loading="lazy" decoding="async" style="height:28px; width:auto; flex-shrink:0; margin-top:2px;">
+          <img src="/pet.png?v=1790010000068" alt="Newbery" width="28" height="28" loading="lazy" decoding="async" style="height:28px; width:auto; flex-shrink:0; margin-top:2px;">
           <div id="pluxyWelcomeText" data-i18n="pluxy.welcome_msg">¡Hola! Soy tu asistente de viaje Pluxy ✨. Cuéntame qué tienes en mente; puedo ayudarte a armar tu itinerario, crear la checklist, calcular costos o sugerir actividades.</div>
         </div>
       </div>
       <div class="chat-input-area">
-        <input type="text" id="chat-input" data-i18n-ph="chat_input_ph" placeholder="Escribe tu mensaje a Pluxy..." onkeydown="if(event.key==='Enter')chatSend()" aria-label="Escribe tu mensaje a Pluxy">
+        <input type="text" id="chat-input" data-i18n-ph="chat_input_ph" placeholder="Escribe tu mensaje a Newbery..." onkeydown="if(event.key==='Enter')chatSend()" aria-label="Escribe tu mensaje a Newbery">
         <button onclick="chatSend()">➤</button>
       </div>
     </div>
@@ -2130,7 +2130,7 @@
           <div style="font-size:0.75rem; font-weight:700; color:#818cf8; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;"><i class="fa-solid fa-wand-magic-sparkles" style="margin-right:6px;"></i> <span data-i18n="social.travel_assistant_hdr">Asistente de Viaje</span></div>
           <div class="plux-contact-item" onclick="window.iniciarChatConUsuario('Pluxy')">
             <div class="plux-chat-avatar plux-avatar-pluxy" style="width:38px; height:38px; display:flex; align-items:center; justify-content:center; padding:0;">
-              <img src="/pet.png?v=1790010000068" alt="Pluxy" width="24" height="24" loading="lazy" decoding="async" style="width:24px; height:24px; object-fit:contain; display:block;">
+              <img src="/pet.png?v=1790010000068" alt="Newbery" width="24" height="24" loading="lazy" decoding="async" style="width:24px; height:24px; object-fit:contain; display:block;">
             </div>
             <div style="flex:1; min-width:0;">
               <div style="color:#ffffff; font-weight:700; font-size:0.9rem;">Pluxy</div>

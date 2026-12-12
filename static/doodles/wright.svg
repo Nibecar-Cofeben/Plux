@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 404" width="540" height="404">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#060913" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="acc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="540" height="404" rx="28" fill="#090d16" fill-opacity="0.65"/>
+  <rect width="540" height="404" rx="28" fill="url(#bg)"/>
+  
+      <rect x="145" y="135" width="250" height="16" rx="8" fill="#e2e8f0"/>
+      <rect x="165" y="185" width="210" height="14" rx="7" fill="#94a3b8"/>
+      <line x1="200" y1="151" x2="200" y2="185" stroke="#38bdf8" stroke-width="4"/>
+      <line x1="270" y1="151" x2="270" y2="185" stroke="#38bdf8" stroke-width="4"/>
+      <line x1="340" y1="151" x2="340" y2="185" stroke="#38bdf8" stroke-width="4"/>
+      <path d="M135 245 Q270 210 405 245" stroke="#34d399" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
+    
+  <text x="270" y="330" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#34d399">17 DIC · 1903</text>
+  <text x="270" y="362" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#f8fafc">Hermanos Wright</text>
+</svg>

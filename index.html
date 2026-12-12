@@ -50,33 +50,30 @@
     "operatingSystem": "Web, Android, iOS, Windows, macOS",
     "url": "https://plux.nibecarcofeben.com/",
     "image": "https://plux.nibecarcofeben.com/og-banner.png",
+    "dateCreated": "2026-02-01",
+    "license": "https://www.gnu.org/licenses/agpl-3.0.html",
     "isAccessibleForFree": true,
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "description": "100% Gratuito y Libre"
+      "availability": "https://schema.org/InStock"
     },
-    "description": "Herramienta inteligente y 100% gratuita de planificación de viajes, itinerarios día por día, cálculo automático de presupuestos multidivisa, colaboración en vivo y exportación a PDF o calendario.",
+    "description": "100% Gratuito y Libre. Herramienta inteligente de planificación de viajes offline-first, itinerarios día por día, cálculo automático de presupuestos multidivisa, colaboración en vivo y exportación a PDF o calendario.",
     "featureList": [
+      "Funcionamiento completo sin conexión (offline-first)",
       "Planificación de itinerarios día por día",
       "Asistente de viajes con IA (Newbery)",
       "Sincronización y colaboración en tiempo real",
       "Comunidad de plantillas de viajes",
-      "Cálculo de presupuestos y multidivisa",
+      "Cálculo de presupuestos y división de gastos multidivisa",
       "Exportación a PDF y Google Calendar",
-      "100% Gratuito sin suscripciones"
+      "100% Gratuito sin suscripciones ni publicidad"
     ],
     "author": {
       "@type": "Organization",
       "name": "Nibecar Cofeben",
-      "url": "https://nibecarcofeben.com"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "142"
+      "url": "https://nibecarcofeben.com/"
     }
   }
   </script>
@@ -84,11 +81,10 @@
   <base href="/" />
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 
-  <link rel="stylesheet" href="/styles.css?v=1790010000071">
-  <link rel="stylesheet" href="/css/plux-doodles.css?v=1790010000071">
-  <link rel="preload" href="/css/plux-v71.css?v=1790010000072" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/plux-v71.css?v=1790010000072"></noscript>
-  <link rel="preload" as="image" href="/static/doodles/magallanes.jpg?v=1790010000071" media="(min-width: 901px)" fetchpriority="high">
+  <link rel="stylesheet" href="/styles.css?v=1790010000080">
+  <link rel="stylesheet" href="/css/plux-doodles.css?v=1790010000081">
+  <link rel="preload" href="/css/plux-v71.css?v=1790010000073" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/plux-v71.css?v=1790010000073"></noscript>
   <link rel="preload" href="/css/plux-herramientas.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/plux-herramientas.css"></noscript>
   <link rel="preload" href="/css/plux-wrapped.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -97,8 +93,8 @@
   <!-- Firebase (compat) Local Offline SDK, FontAwesome & feature modules lazy-loaded on demand by plux-init.js -->
   <!-- Plux Core Welcome Architecture -->
   <script defer src="/js/plux-i18n.js?v=1790010000071"></script>
-  <script defer src="/script.js?v=1790010000071"></script>
-  <script defer src="/js/plux-doodles.js?v=1790010000071"></script>
+  <script defer src="/script.js?v=1790010000073"></script>
+  <script defer src="/js/plux-doodles.js?v=1790010000076"></script>
 </head>
 <body class="theme-oscuro lang-es lang-es-active lang-theme-active">
   <div id="toast-container"></div>
@@ -173,6 +169,7 @@
           <div role="button" tabindex="0" class="theme-option" data-theme="theme-starship" data-i18n="temas.starship" onclick="window.setTheme('theme-starship')">Starship</div>
           <div role="button" tabindex="0" class="theme-option" data-theme="theme-ares" data-i18n="temas.ares" onclick="window.setTheme('theme-ares')">Ares</div>
           <div role="button" tabindex="0" class="theme-option" data-theme="theme-minecraft" data-i18n="temas.minecraft" onclick="window.setTheme('theme-minecraft')">Minecraft</div>
+          <div role="button" tabindex="0" class="theme-option" data-theme="theme-navidad" data-i18n="temas.navidad" onclick="window.setTheme('theme-navidad')">Navidad</div>
         </div>
       </div>
       <div class="selector-wrapper" style="position:relative;">
@@ -307,12 +304,12 @@
           <div class="inspo-card-label" data-i18n="cities.bangkok">Bangkok</div>
         </div>
         <div role="button" tabindex="0" class="inspo-card" onclick="explorarInspo('Dubái')">
-          <img class="inspo-card-bg" src="https://images.unsplash.com/photo-1527838832700-5059252407fa?auto=format&fit=crop&w=200&q=60" alt="" width="155" height="88" loading="lazy" decoding="async" fetchpriority="low" aria-hidden="true">
+          <img class="inspo-card-bg" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=200&q=60" alt="" width="155" height="88" loading="lazy" decoding="async" fetchpriority="low" aria-hidden="true">
           <div class="inspo-card-flag">AE</div>
           <div class="inspo-card-label" data-i18n="cities.dubai">Dubái</div>
         </div>
         <div role="button" tabindex="0" class="inspo-card" onclick="explorarInspo('Barcelona')">
-          <img class="inspo-card-bg" src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=200&q=60" alt="" width="155" height="88" loading="lazy" decoding="async" fetchpriority="low" aria-hidden="true">
+          <img class="inspo-card-bg" src="https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=200&q=60" alt="" width="155" height="88" loading="lazy" decoding="async" fetchpriority="low" aria-hidden="true">
           <div class="inspo-card-flag">ES</div>
           <div class="inspo-card-label" data-i18n="cities.barcelona">Barcelona</div>
         </div>
@@ -368,7 +365,7 @@
       <div class="calendario-completo">
         <div class="calendario-nav">
           <button onclick="cambiarMes(-1)">←</button>
-          <h3 id="mesActual" aria-label="Mes actual">Mes actual</h3>
+          <h3 id="mesActual" data-i18n="ui_current_month" aria-label="Mes actual">Mes actual</h3>
           <button onclick="cambiarMes(1)">→</button>
         </div>
         <div id="calendario-grid" class="calendario-grid"></div>
@@ -758,7 +755,8 @@
         <span role="button" tabindex="0" aria-label="Cerrar" class="close-panel" onclick="document.getElementById('modal-viaje-activo').style.display='none'">×</span>
       </div>
       <div id="viajeActivoContent" style="padding:10px;"></div>
-      <div class="viaje-activo-footer" style="padding: 15px; display: flex; gap: 10px; justify-content: center; border-top: 1px solid var(--border);">
+      <div class="viaje-activo-footer" style="padding: 15px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; border-top: 1px solid var(--border);">
+        <button id="btnActivarAlertasViaje" class="btn-add-feed" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);" onclick="window.activarAlertasViaje()"><i class="fa-solid fa-bell" style="margin-right:6px;"></i><span data-i18n="ui_enable_trip_alerts">Activar alertas del viaje</span></button>
         <button class="btn-add-feed" data-i18n="tools.collab_invite_btn" onclick="abrirColaboradores()">Colaboradores / Invitar</button>
         <button class="btn-add-feed" data-i18n="common.close" style="background:var(--gris);" onclick="document.getElementById('modal-viaje-activo').style.display='none'">Cerrar</button>
       </div>
@@ -792,7 +790,7 @@
 
       <div id="invite-code-container" style="background:rgba(255,255,255,0.05); padding:15px; border-radius:12px; border:1px dashed var(--border); text-align:center; display:none; margin-top:10px;">
         <p id="colabAccessLabel" data-i18n="colab_access_code" style="font-size:0.8rem; color:var(--gris); margin-bottom:5px;">CÓDIGO DE ACCESO:</p>
-        <h3 id="display-invite-code" aria-label="Código de invitación" style="color:var(--rosa); letter-spacing:4px; font-size:2rem; margin:0;">----</h3>
+        <h3 id="display-invite-code" aria-label="Código de invitación" style="color:var(--rosa); letter-spacing:4px; font-size:2rem; margin:0;">---- - ----</h3>
       </div>
       <div class="colab-actions" style="display:flex; gap:10px; margin-top:20px;">
         <button class="btn-add-feed" id="colabGenBtn" data-i18n="colab_gen_code" style="background:var(--azul); flex:1;" onclick="generarCodigoInApp()">Generar Código de Invitación</button>
@@ -896,7 +894,7 @@
       <div class="chat-messages" id="chat-messages">
         <div class="chat-msg ai" style="display:flex; gap:10px; align-items:flex-start;">
           <img src="/pet.png?v=1790010000068" alt="Newbery" width="28" height="28" loading="lazy" decoding="async" style="height:28px; width:auto; flex-shrink:0; margin-top:2px;">
-          <div id="pluxyWelcomeText" data-i18n="pluxy.welcome_msg">¡Hola! Soy tu asistente de viaje Pluxy ✨. Cuéntame qué tienes en mente; puedo ayudarte a armar tu itinerario, crear la checklist, calcular costos o sugerir actividades.</div>
+          <div id="pluxyWelcomeText" data-i18n="pluxy.welcome_msg">¡Hola! Soy tu asistente de viaje Newbery ✨. Cuéntame qué tienes en mente; puedo ayudarte a armar tu itinerario, crear la checklist, calcular costos o sugerir actividades.</div>
         </div>
       </div>
       <div class="chat-input-area">
@@ -1129,7 +1127,7 @@
               <div data-i18n="budget.split_subtitle" style="font-size:0.8rem; color:var(--gris);">Calcula el aporte por persona, pagos realizados y saldos pendientes</div>
             </div>
             <label for="vaca-toggle" class="switch" id="vaca-control">
-              <input type="checkbox" id="vaca-toggle" onchange="renderResumen()">
+              <input type="checkbox" id="vaca-toggle" onchange="this.dataset.userToggled='1'; renderResumen();">
               <span class="slider"></span>
             </label>
           </div>
@@ -1415,15 +1413,15 @@
           <!-- Form Login -->
           <form id="form-nc-login" onsubmit="window.handleNCLogin(event)" style="display:flex; flex-direction:column; gap:10px;">
             <input type="text" id="ncLoginEmail" data-i18n-ph="auth_email_nick_ph" required placeholder="Correo o usuario" style="padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; color:white; font-size:0.9rem; width:100%; box-sizing:border-box;" aria-label="Correo o usuario">
-            <input type="password" id="ncLoginPassword" data-i18n-ph="auth_password_optional_nick_ph" placeholder="Contraseña (opcional con usuario)" style="padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; color:white; font-size:0.9rem; width:100%; box-sizing:border-box;" aria-label="Contraseña">
+            <input type="password" id="ncLoginPassword" data-i18n-ph="cuenta_password_placeholder" required minlength="8" placeholder="Contraseña (mín. 8 car.)" style="padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; color:white; font-size:0.9rem; width:100%; box-sizing:border-box;" aria-label="Contraseña">
             <button type="submit" id="btnNCLoginSubmit" data-i18n="auth_enter_btn" class="btn-add-feed" style="padding:12px; background:linear-gradient(135deg, var(--verde), var(--azul)); color:black; font-weight:bold; border-radius:10px; border:none; cursor:pointer; width:100%;">Ingresar</button>
           </form>
 
           <!-- Form Register -->
           <form id="form-nc-register" onsubmit="window.handleNCRegister(event)" style="display:none; flex-direction:column; gap:10px;">
             <input type="email" id="ncRegEmail" data-i18n-ph="auth_email_address_ph" required placeholder="Correo electrónico" style="padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; color:white; font-size:0.9rem; width:100%; box-sizing:border-box;" aria-label="Correo electrónico de registro">
-            <input type="password" id="ncRegPassword" data-i18n-ph="auth_password_min6_ph" required minlength="6" placeholder="Contraseña (mín. 6 car.)" style="padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; color:white; font-size:0.9rem; width:100%; box-sizing:border-box;" aria-label="Contraseña de registro">
-            <input type="password" id="ncRegPassword2" data-i18n-ph="auth_repeat_password_ph" required minlength="6" placeholder="Repetir contraseña" style="padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; color:white; font-size:0.9rem; width:100%; box-sizing:border-box;" aria-label="Repetir contraseña">
+            <input type="password" id="ncRegPassword" data-i18n-ph="auth_password_min8_ph" required minlength="8" placeholder="Contraseña (mín. 8 car.)" style="padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; color:white; font-size:0.9rem; width:100%; box-sizing:border-box;" aria-label="Contraseña de registro">
+            <input type="password" id="ncRegPassword2" data-i18n-ph="auth_repeat_password_ph" required minlength="8" placeholder="Repetir contraseña" style="padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; color:white; font-size:0.9rem; width:100%; box-sizing:border-box;" aria-label="Repetir contraseña">
             <button type="submit" id="btnNCRegisterSubmit" data-i18n="auth_register" class="btn-add-feed" style="padding:12px; background:linear-gradient(135deg, var(--verde), var(--azul)); color:black; font-weight:bold; border-radius:10px; border:none; cursor:pointer; width:100%;">Crear cuenta</button>
           </form>
 
@@ -1454,23 +1452,22 @@
           
           <!-- Login Form -->
           <div id="form-login" style="display:flex; flex-direction:column; gap:10px;">
-            <div id="login-password-container" style="display:none;">
-              <input type="password" id="login-password" data-i18n-ph="cuenta_password_placeholder" data-placeholder-key="cuenta_password_placeholder" placeholder="Contraseña (si aplica)" style="padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; color:white; font-size:0.95rem; width:100%;" aria-label="Contraseña">
+            <div id="login-password-container" style="display:flex;">
+              <input type="password" id="login-password" data-i18n-ph="cuenta_password_placeholder" data-placeholder-key="cuenta_password_placeholder" required minlength="8" placeholder="Contraseña (mín. 8 car.)" style="padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; color:white; font-size:0.95rem; width:100%;" aria-label="Contraseña">
             </div>
             <button id="btnNickLoginSubmit" data-i18n="auth_login" onclick="window.loginNickname()" class="btn-add-feed" style="padding:14px; background:linear-gradient(135deg, var(--verde), var(--azul)); color:black; font-weight:bold; border-radius:12px; border:none; cursor:pointer;">Iniciar sesión</button>
           </div>
           
           <!-- Register Form -->
           <div id="form-register" style="display:none; flex-direction:column; gap:10px;">
-            <label for="register-has-password" style="font-size:0.85rem; color:var(--gris); text-align:left;">
-              <input type="checkbox" id="register-has-password" onchange="window.toggleRegisterPassword()" style="margin-right:8px;">
-              <span id="cuentaPasswordOptional" data-i18n="cuenta_password_optional">Quiero contraseña (opcional)</span>
-            </label>
-            <div id="register-password-container" style="display:none;">
-              <input type="password" id="register-password" data-i18n-ph="cuenta_password_optional_placeholder" data-placeholder-key="cuenta_password_optional_placeholder" placeholder="Contraseña (opcional)" style="padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; color:white; font-size:0.95rem; width:100%;" aria-label="Contraseña opcional">
+            <div id="register-password-container" style="display:flex;">
+              <input type="password" id="register-password" data-i18n-ph="auth_password_min8_ph" data-placeholder-key="auth_password_min8_ph" required minlength="8" placeholder="Contraseña (mín. 8 car.)" style="padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; color:white; font-size:0.95rem; width:100%;" aria-label="Contraseña obligatoria">
             </div>
             <button id="btnNickRegSubmit" data-i18n="auth_register_short" onclick="window.crearCuentaNickname()" class="btn-add-feed" style="padding:14px; background:linear-gradient(135deg, var(--verde), var(--azul)); color:black; font-weight:bold; border-radius:12px; border:none; cursor:pointer;">Crear</button>
           </div>
+          <p style="margin-top:12px; font-size:0.75rem; color:var(--gris); text-align:center;">
+            Al continuar aceptás nuestra <a href="/privacidad.html" target="_blank" rel="noopener" style="color:var(--azul); text-decoration:underline;">Política de Privacidad</a> · Licencia GNU AGPL-3.0.
+          </p>
         </div>
       </div>
 
@@ -1673,7 +1670,7 @@
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
           </div>
           <h3 id="friendDetailName" style="margin:0; font-size:1.4rem; color:var(--texto); font-weight:700;">@nickname</h3>
-          <p id="friendDetailConnection" style="margin:0; font-size:0.8rem; color:var(--gris);">Última conexión: --</p>
+          <p id="friendDetailConnection" data-i18n="ui_last_seen_empty" style="margin:0; font-size:0.8rem; color:var(--gris);">Última conexión: --</p>
         </div>
 
         <!-- Personal Info Card of Friend -->
@@ -2036,7 +2033,7 @@
         </button>
         
         <div class="plux-dock-input-wrapper">
-          <input type="text" id="plux-social-input" data-i18n-ph="social.input_ph" placeholder="Mensaje... (usa @pluxy para IA)" onkeydown="if(event.key==='Enter') window.enviarMensajeChatSocial()" aria-label="Mensaje de chat">
+          <input type="text" id="plux-social-input" data-i18n-ph="social.input_ph" placeholder="Mensaje... (usa @newbery para IA)" onkeydown="if(event.key==='Enter') window.enviarMensajeChatSocial()" aria-label="Mensaje de chat">
         </div>
 
         <button class="plux-dock-send-btn" id="pluxChatSendBtn" title="Enviar" data-i18n-title="social.send_title" onclick="window.enviarMensajeChatSocial()">
@@ -2133,7 +2130,7 @@
               <img src="/pet.png?v=1790010000068" alt="Newbery" width="24" height="24" loading="lazy" decoding="async" style="width:24px; height:24px; object-fit:contain; display:block;">
             </div>
             <div style="flex:1; min-width:0;">
-              <div style="color:#ffffff; font-weight:700; font-size:0.9rem;">Pluxy</div>
+              <div style="color:#ffffff; font-weight:700; font-size:0.9rem;">Newbery</div>
               <div data-i18n="social.pluxy_desc" style="color:#94a3b8; font-size:0.75rem;">Tu compañero inteligente y guía de viaje</div>
             </div>
             <button class="plux-contact-start-btn" data-i18n="social.chat_btn">Chatear</button>
@@ -2377,6 +2374,63 @@
     </div>
   </div>
 
+  <!-- Page Pulse Tracking Script -->
+  <script>
+(function(){
+  if(window.self!==window.top)return;
+  var pid="b1fc78c1-37d9-4150-8501-92d8058cd07f";
+  var tk="96ff6d6d-e255-42ff-ada8-75dcf24513f5";
+  var ep="https://esnubozrjxrbegatzusu.supabase.co/functions/v1/track";
+  var sid=sessionStorage.getItem("_pp_sid")||Math.random().toString(36).slice(2);
+  sessionStorage.setItem("_pp_sid",sid);
+  var vid=localStorage.getItem("_pp_vid")||Math.random().toString(36).slice(2);
+  localStorage.setItem("_pp_vid",vid);
+  var lastUrl=location.href;
+  function send(t,n){
+    fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({page_id:pid,token:tk,url:location.href,referrer:document.referrer,
+        user_agent:navigator.userAgent,screen_width:screen.width,
+        session_id:sid,visitor_id:vid,event_type:t,element_name:n||null})});
+  }
+  send("pageview");
+  document.addEventListener("click",function(e){
+    var el=e.target.closest("a,button,[role='button'],input[type='submit']");
+    if(!el)return;
+    var p=el;while(p){var s=getComputedStyle(p);if(s.position==="fixed"||s.position==="sticky"){var r=p.getBoundingClientRect();if(r.width>window.innerWidth*0.4&&r.height>window.innerHeight*0.3)return;}p=p.parentElement;}
+    var name=el.getAttribute("data-pp")||el.innerText||el.getAttribute("aria-label")||el.tagName;
+    if(name)send("click",name.trim().substring(0,100));
+  });
+  function checkUrl(){if(location.href!==lastUrl){lastUrl=location.href;send("pageview");}}
+  var origPush=history.pushState;history.pushState=function(){origPush.apply(this,arguments);checkUrl();};
+  var origReplace=history.replaceState;history.replaceState=function(){origReplace.apply(this,arguments);checkUrl();};
+  window.addEventListener("popstate",checkUrl);
+  setInterval(function(){if(!document.hidden)send("ping");},15000);
+  var _cc={};
+  function trackConversion(label){var k=label||"_";if(_cc[k])return;_cc[k]=1;send("conversion",label||null);}
+  window.PagePulse=window.PagePulse||{};
+  window.PagePulse.trackConversion=trackConversion;
+  window.pagePulse=window.PagePulse;
+  /* Web Vitals: LCP, CLS, INP, page load time */
+  var _v={cls:0,inp:0};
+  try{
+    if(window.PerformanceObserver){
+      try{new PerformanceObserver(function(l){var e=l.getEntries();if(e.length)_v.lcp=Math.round(e[e.length-1].startTime);}).observe({type:"largest-contentful-paint",buffered:true});}catch(e){}
+      try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(!e.hadRecentInput)_v.cls+=e.value;});}).observe({type:"layout-shift",buffered:true});}catch(e){}
+      try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.duration>_v.inp)_v.inp=Math.round(e.duration);});}).observe({type:"event",buffered:true,durationThreshold:40});}catch(e){}
+    }
+  }catch(e){}
+  function flushVitals(){
+    if(_v._sent)return;_v._sent=1;
+    try{var nt=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(nt&&nt.loadEventEnd)_v.load=Math.round(nt.loadEventEnd);}catch(e){}
+    var dt=(screen.width&&screen.width<768)?"mobile":"desktop";
+    var payload={page_id:pid,token:tk,url:location.href,session_id:sid,event_type:"vitals",vitals:{lcp:_v.lcp||null,cls:_v.cls?Math.round(_v.cls*1000)/1000:null,inp:_v.inp||null,load_time:_v.load||null,device_type:dt}};
+    try{if(navigator.sendBeacon){navigator.sendBeacon(ep,new Blob([JSON.stringify(payload)],{type:"application/json"}));}else{fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true});}}catch(e){}
+  }
+  addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flushVitals();});
+  addEventListener("pagehide",flushVitals);
+})();
+</script>
+  <!-- End Page Pulse Tracking Script -->
 </body>
 </html>
 

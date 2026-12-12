@@ -3,8 +3,9 @@
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![PWA](https://img.shields.io/badge/PWA-Offline--First-22c55e.svg)](https://plux.nibecarcofeben.com)
 [![Web App](https://img.shields.io/badge/Live_App-plux.nibecarcofeben.com-6366f1.svg)](https://plux.nibecarcofeben.com)
+[![Since](https://img.shields.io/badge/Active_Since-February_2026-0ea5e9.svg)](#)
 
-**Plux** is a free, offline-first, no-login open-source travel planner and itinerary organizer built as a modern Progressive Web App (PWA).
+**Plux** is a free, offline-first, no-login open-source travel planner and itinerary organizer created and actively developed since **February 2026** by [Nibecar Cofeben](https://nibecarcofeben.com/), built as a modern Progressive Web App (PWA).
 
 Organize multi-city trips day by day, calculate multi-currency budgets, import reservation vouchers via Vision AI & OCR, and explore interactive destination guides—all in a fast, privacy-respecting client-side application.
 
@@ -18,7 +19,7 @@ Organize multi-city trips day by day, calculate multi-currency budgets, import r
 - 🔓 **No Mandatory Registration**: Plan trips immediately. All data is saved directly in your browser's local storage. Cloud sync and real-time collaboration are optional.
 - 🗺️ **Multi-Destination Routes & Transit Navigation**: Design complex itineraries across multiple cities. Includes native support for cruise navigation days and transit legs without creating dummy destinations.
 - 💶 **Multi-Currency Budgeting & Split**: Track trip expenses across different currencies, calculate per-person vs. total costs, and monitor pending payments with live conversions.
-- 🤖 **Pluxy AI Assistant**: Integrated travel assistant for smart itinerary recommendations, destination research, packing checklists, and weather insights.
+- 🤖 **Newbery AI Assistant**: Integrated travel assistant for smart itinerary recommendations, destination research, packing checklists, and weather insights.
 - 🧾 **Universal Voucher Importer & Offline Wallet**: Scan reservation confirmations (PDFs, airline tickets, hotel vouchers, screenshots) with OCR and Vision AI directly into your trip schedule.
 - 📤 **Export & Calendar Sync**: Export complete itineraries to PDF, export offline passcards, or sync events directly to your favorite calendar (.ics format / Google Calendar).
 - 🎨 **Multiple Themes & Localization**: Choose between 8 built-in themes (Dark, Light, Tokyo Night, The Grid, Terminal, Starship, Ares, Minecraft) and 5 languages (English, Spanish, French, German, Italian).

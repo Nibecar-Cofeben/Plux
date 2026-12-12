@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 404" width="540" height="404">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#060913" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="acc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="540" height="404" rx="28" fill="#090d16" fill-opacity="0.65"/>
+  <rect width="540" height="404" rx="28" fill="url(#bg)"/>
+  
+      <ellipse cx="270" cy="155" rx="95" ry="18" fill="#1e293b" stroke="#f59e0b" stroke-width="3"/>
+      <path d="M215 150 C220 95 320 95 325 150 Z" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+      <path d="M218 142 h104" stroke="#f43f5e" stroke-width="6"/>
+      <circle cx="270" cy="225" r="34" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="5 5"/>
+      <text x="270" y="233" text-anchor="middle" font-size="28" fill="#f8fafc" font-family="Georgia,serif">♪</text>
+    
+  <text x="270" y="330" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#f59e0b">11 DIC · TANGO</text>
+  <text x="270" y="362" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#f8fafc">Carlos Gardel</text>
+</svg>

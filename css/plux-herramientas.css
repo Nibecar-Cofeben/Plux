@@ -66,17 +66,23 @@
   background: transparent;
   border: none;
   color: var(--gris, #94a3b8);
-  font-size: 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 300;
   cursor: pointer;
   line-height: 1;
   padding: 4px 8px;
-  border-radius: 6px;
-  transition: all 0.2s ease;
+  opacity: 0.6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
 }
 
 .plux-tool-close-btn:hover {
+  opacity: 1;
   color: #ef4444;
-  background: rgba(239, 68, 68, 0.15);
+  background: transparent;
+  transform: rotate(90deg) scale(1.2);
 }
 
 /* 1. RULETA */

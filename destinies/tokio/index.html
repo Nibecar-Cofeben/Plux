@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=1779999999999">
+  <link rel="stylesheet" href="/styles.css?v=1790010000075">
   <style>
     .destiny-hero {
       position: relative; height: 55vh; min-height: 380px; max-height: 550px;
@@ -157,7 +157,6 @@
           <button type="button" class="lang-option" data-lang="fr" onclick="window.setLanguage('fr')">FR</button>
           <button type="button" class="lang-option" data-lang="de" onclick="window.setLanguage('de')">DE</button>
           <button type="button" class="lang-option" data-lang="it" onclick="window.setLanguage('it')">IT</button>
-          <button type="button" class="lang-option" data-lang="pt" onclick="window.setLanguage('pt')">PT</button>
         </div>
       </div>
 
@@ -278,7 +277,7 @@
 
     <div class="cta-plux-banner">
       <h2 id="readyTitleCity" data-city-name="Tokio">¿Listo para viajar a Tokio?</h2>
-      <p id="readyDescText">Organiza tus actividades con Pluxy, la IA inteligente de Plux.</p>
+      <p id="readyDescText">Organiza tus actividades con Newbery, la IA inteligente de Plux.</p>
       <button onclick="planearTokio()" class="btn-plux-primary">
         <span id="startPlannerText">✨ Comenzar itinerario en Plux</span>
       </button>
@@ -286,16 +285,16 @@
   </main>
 
   <footer style="text-align:center; padding:35px 24px; border-top:1px solid var(--border); color:var(--gris); font-size:0.85rem;">
-    <p>© 2026 Plux Travel · Nibecar Cofeben. Todos los derechos reservados.</p>
+    <p>© 2026 Plux Travel · Nibecar Cofeben. Licencia GNU AGPL-3.0 · <a href="/privacidad.html" style="color:inherit;text-decoration:underline;">Privacidad</a></p>
   </footer>
 
   <!-- Modal Chat Pluxy en la subpágina -->
   <div id="pluxy-destiny-modal" style="display:none; position:fixed; bottom:90px; right:20px; z-index:1000; width:380px; max-width:90vw; height:500px; max-height:80vh; background:var(--card); border:1px solid var(--verde); border-radius:24px; box-shadow:0 20px 50px rgba(0,0,0,0.6); flex-direction:column; overflow:hidden; backdrop-filter:blur(16px);">
     <div style="background:linear-gradient(135deg, rgba(52,211,153,0.2), rgba(96,165,250,0.2)); padding:16px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
       <div style="display:flex; align-items:center; gap:10px;">
-        <img src="/pet.png" alt="Pluxy" style="width:32px; height:32px; border-radius:50%;">
+        <img src="/pet.png" alt="Newbery" style="width:32px; height:32px; border-radius:50%;">
         <div>
-          <strong style="color:white; font-size:0.95rem; display:block;">Pluxy Assistant</strong>
+          <strong style="color:white; font-size:0.95rem; display:block;">Newbery Assistant</strong>
           <span style="color:var(--verde); font-size:0.75rem;">online · Tokio</span>
         </div>
       </div>
@@ -303,16 +302,16 @@
     </div>
     <div id="pluxy-chat-body" style="flex:1; padding:16px; overflow-y:auto; font-size:0.88rem; display:flex; flex-direction:column; gap:12px;"></div>
     <div style="padding:12px; border-top:1px solid var(--border); display:flex; gap:8px; background:rgba(11,15,25,0.5);">
-      <input type="text" id="pluxy-input" aria-label="Pregúntale a Pluxy" placeholder="Pregúntale a Pluxy..." style="flex:1; background:rgba(255,255,255,0.08); border:1px solid var(--border); border-radius:16px; padding:8px 14px; color:white; font-size:0.85rem; outline:none;" onkeypress="if(event.key==='Enter') enviarMensajePluxy()">
+      <input type="text" id="pluxy-input" aria-label="Pregúntale a Newbery" placeholder="Pregúntale a Newbery..." style="flex:1; background:rgba(255,255,255,0.08); border:1px solid var(--border); border-radius:16px; padding:8px 14px; color:white; font-size:0.85rem; outline:none;" onkeypress="if(event.key==='Enter') enviarMensajePluxy()">
       <button onclick="enviarMensajePluxy()" style="background:linear-gradient(135deg, var(--verde), var(--azul)); border:none; border-radius:16px; color:#000; padding:8px 14px; font-weight:700; cursor:pointer;">➤</button>
     </div>
   </div>
 
-  <button id="chat-float-btn" onclick="togglePluxyModal()" title="Hablar con Pluxy" style="display:flex !important; align-items:center; justify-content:center; padding:0; background:transparent !important; border:none !important; position:fixed; bottom:20px; right:20px; z-index:999; cursor:pointer;">
-    <img src="/pet.png" alt="Pluxy" style="width:60px; height:auto; filter:drop-shadow(0 4px 12px rgba(99,102,241,0.5)); transition:transform 0.2s;">
+  <button id="chat-float-btn" onclick="togglePluxyModal()" title="Hablar con Newbery" style="display:flex !important; align-items:center; justify-content:center; padding:0; background:transparent !important; border:none !important; position:fixed; bottom:20px; right:20px; z-index:999; cursor:pointer;">
+    <img src="/pet.png" alt="Newbery" style="width:60px; height:auto; filter:drop-shadow(0 4px 12px rgba(99,102,241,0.5)); transition:transform 0.2s;">
   </button>
 
-  <script src="/destinies/destiny_pluxy.js?v=1779999999999"></script>
+  <script src="/destinies/destiny_pluxy.js?v=1790010000074"></script>
   <script>
     function planearTokio() { window.location.href = '/join/plantillas/tokio'; }
     function planearLugar(lugar) { window.location.href = '/join/plantillas/tokio?actividad=' + encodeURIComponent(lugar); }

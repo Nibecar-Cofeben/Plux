@@ -1040,6 +1040,36 @@
     flushOfflineSyncQueue(false);
   });
 
+  // Solicitar almacenamiento persistente y mostrar aviso en Safari iOS si no está instalada como PWA
+  function initStoragePersistenceAndIOSBanner() {
+    if (navigator.storage && typeof navigator.storage.persist === 'function') {
+      navigator.storage.persist().catch(() => {});
+    }
+    try {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isStandalone = window.matchMedia?.('(display-mode: standalone)')?.matches || window.navigator.standalone === true;
+      const dismissed = localStorage.getItem('Plux_IOS_PWA_Banner_Dismissed') === '1';
+      if (!isIOS || isStandalone || dismissed || document.getElementById('plux-ios-pwa-banner')) return;
+
+      const banner = document.createElement('div');
+      banner.id = 'plux-ios-pwa-banner';
+      banner.style.cssText = 'position:fixed; bottom:14px; left:14px; right:14px; max-width:520px; margin:0 auto; z-index:9999; background:#0f172a; color:#f8fafc; border:1px solid rgba(56,189,248,0.45); border-radius:14px; padding:12px 14px; box-shadow:0 12px 30px rgba(0,0,0,0.45); display:flex; align-items:flex-start; gap:10px; font-size:0.84rem; line-height:1.45;';
+      banner.innerHTML = `
+        <div style="flex:1;">
+          <strong style="color:#38bdf8;">Aviso para Safari en iPhone/iPad:</strong>
+          Safari borra los datos locales tras 7 días sin uso si no instalás Plux. Tocá <strong>Compartir</strong> → <strong>Añadir a pantalla de inicio</strong> para conservar tus viajes offline.
+        </div>
+        <button type="button" aria-label="Cerrar aviso" style="background:transparent; border:none; color:#94a3b8; font-size:1.1rem; cursor:pointer; padding:0 4px;">×</button>
+      `;
+      banner.querySelector('button').onclick = () => {
+        localStorage.setItem('Plux_IOS_PWA_Banner_Dismissed', '1');
+        banner.remove();
+      };
+      document.body.appendChild(banner);
+    } catch (_) {}
+  }
+
   // Inicialización progresiva
   function bootstrapOfflineModule() {
     registerPluxServiceWorker();
@@ -1048,6 +1078,7 @@
     hookStorageAndSyncFunctions();
     hookPluxyForOffline();
     injectTopOfflineButton();
+    initStoragePersistenceAndIOSBanner();
 
     if (navigator.onLine && hasPendingCloudSync()) {
       setTimeout(() => flushOfflineSyncQueue(true), 2500);

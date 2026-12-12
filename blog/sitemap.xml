@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- Plux Blog Index -->
+  <url>
+    <loc>https://plux.nibecarcofeben.com/blog/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://plux.nibecarcofeben.com/og-banner.png</image:loc>
+      <image:title>Plux Open Source Blog</image:title>
+    </image:image>
+  </url>
+
+  <!-- Blog Posts -->
+  <url>
+    <loc>https://plux.nibecarcofeben.com/blog/plux-v7-released/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://plux.nibecarcofeben.com/og-banner.png</image:loc>
+      <image:title>PLUX V7 Released: Open-Source Travel Suite with MCP, Mail Import &amp; Multi-Currency</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://plux.nibecarcofeben.com/blog/meet-plux-offline-ready-travel-planner/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://plux.nibecarcofeben.com/og-banner.png</image:loc>
+      <image:title>Meet Plux: The Free, Offline-Ready Travel Planner</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://plux.nibecarcofeben.com/blog/open-source-travel-planner/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://plux.nibecarcofeben.com/og-banner.png</image:loc>
+      <image:title>Open Source Travel Planner — Plux Blog</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://plux.nibecarcofeben.com/blog/plux-first-launch/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://plux.nibecarcofeben.com/og-banner.png</image:loc>
+      <image:title>Plux First Launch — Plux Blog</image:title>
+    </image:image>
+  </url>
+</urlset>

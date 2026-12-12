@@ -73,7 +73,7 @@
         codigoPais: 'ES',
         continente: 'Europa',
         estilo: 'playa',
-        img: 'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800&q=80',
+        img: 'https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800&q=80',
         presupuestoDia: 75,
         mejorEpoca: 'Mayo a Octubre',
         vibe: 'Mediterráneo, Modernista, Costero',
@@ -133,7 +133,7 @@
         codigoPais: 'AR',
         continente: 'América del Sur',
         estilo: 'playa',
-        img: 'https://images.unsplash.com/photo-1612294037637-ec328d0e075e?w=800&q=80',
+        img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80',
         presupuestoDia: 40,
         mejorEpoca: 'Diciembre a Marzo (verano de playa) o todo el año',
         vibe: 'Costero, Rambla Histórica, Gastronomía Marina, Teatros',
@@ -217,7 +217,7 @@
         codigoPais: 'AR',
         continente: 'América del Sur',
         estilo: 'aventura',
-        img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?w=800&q=80',
+        img: 'https://images.unsplash.com/photo-1531761535209-180857e963b9?w=800&q=80',
         presupuestoDia: 60,
         mejorEpoca: 'Noviembre a Marzo (verano de navegaciones) / Junio a Septiembre (nieve)',
         vibe: 'Fin del Mundo, Glaciares, Canal Beagle, Pingüineras',
@@ -360,7 +360,7 @@
         codigoPais: 'PT',
         continente: 'Europa',
         estilo: 'economico',
-        img: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800&q=80',
+        img: 'https://images.unsplash.com/photo-1585208798174-6cedd86e019a?w=800&q=80',
         presupuestoDia: 60,
         mejorEpoca: 'Abril a Octubre',
         vibe: 'Azulejos, Fado, Miradores, Tranvías',
@@ -820,7 +820,7 @@
         codigoPais: 'IT',
         continente: 'Europa',
         estilo: 'cultura',
-        img: 'https://images.unsplash.com/photo-1543429776-2782fc8e1acd?w=800&q=80',
+        img: 'https://images.unsplash.com/photo-1690108624752-a447db1a4d8c?w=800&q=80',
         presupuestoDia: 80,
         mejorEpoca: 'Abril a Junio / Septiembre a Octubre',
         vibe: 'Renacimiento, Escultura, Bistecca, Toscana',
@@ -2744,6 +2744,8 @@ function esTextoReservaValido(rawBlock) {
 
 function esVoucherCorruptoOCR(v) {
   if (!v || typeof v !== 'object') return true;
+  // Vouchers guardados a mano por el usuario (PDF/fotos) nunca se purgan como "basura OCR"
+  if (v.guardadoManual) return false;
   if (Array.isArray(v.etapas) && v.etapas.length > 0) return false;
   const codigo = String(v.codigo || '').trim().toUpperCase();
   const costo = Number(v.costo) || 0;
@@ -5925,7 +5927,7 @@ function guardarReservaEnWallet(resObj) {
   const syncKey = resObj._syncKey || computeBookingSyncKey(resObj);
   resObj._syncKey = syncKey;
   const activeTripId = window.pluxTripApi?.getActiveTripInfo?.()?.tripId || null;
-  if (resObj.agregadoAlViaje && activeTripId) {
+  if ((resObj.agregadoAlViaje || resObj.guardadoManual) && activeTripId) {
     resObj.tripId = activeTripId;
   } else if (resObj.tripId === undefined) {
     resObj.tripId = null;
@@ -5937,7 +5939,7 @@ function guardarReservaEnWallet(resObj) {
   );
   const copy = JSON.parse(JSON.stringify(resObj));
   copy._syncKey = syncKey;
-  if (copy.agregadoAlViaje) {
+  if (copy.agregadoAlViaje || copy.guardadoManual) {
     copy.tripId = activeTripId || copy.tripId || null;
   }
   copy.savedAt = new Date().toISOString();
@@ -5947,7 +5949,7 @@ function guardarReservaEnWallet(resObj) {
     wallet.unshift(copy);
   }
   guardarWalletReservasStorage(wallet);
-  if (copy.agregadoAlViaje && window.pluxTripApi?.upsertTripVoucher) {
+  if ((copy.agregadoAlViaje || copy.guardadoManual) && window.pluxTripApi?.upsertTripVoucher) {
     window.pluxTripApi.upsertTripVoucher(copy);
   }
   renderizarWalletReservas();
@@ -5956,6 +5958,8 @@ function guardarReservaEnWallet(resObj) {
 function guardarSoloEnWallet(idx) {
   const res = pluxDetectedReservas[idx];
   if (!res) return;
+  // Guardar voucher en la billetera ASOCIADO al viaje activo, sin tocar el itinerario (eso es "importar reservas")
+  res.guardadoManual = true;
   guardarReservaEnWallet(res);
   if (typeof window.showToast === 'function') {
     window.showToast(`Voucher ${res.codigo} guardado en tu Billetera Offline`, 'success');
@@ -7018,6 +7022,10 @@ function reinsertarReservaWallet(id) {
 
 function eliminarReservaWallet(id) {
   let wallet = obtenerWalletReservas();
+  const target = wallet.find(w => String(w.id) === String(id));
+  if (target && typeof window.deleteFromCloudinary === 'function') {
+    void window.deleteFromCloudinary(target);
+  }
   wallet = wallet.filter(w => String(w.id) !== String(id));
   guardarWalletReservasStorage(wallet);
   if (window.pluxTripApi?.removeTripVoucher) {

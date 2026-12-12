@@ -648,11 +648,16 @@
     const tLat = Number(to.lat).toFixed(4);
     const tLon = Number(to.lon).toFixed(4);
     const cacheKey = `${cleanMode}:${fLat},${fLon}->${tLat},${tLon}`;
+    const memCache = (root.__pluxOsrmMemCache = root.__pluxOsrmMemCache || new Map());
+    if (memCache.has(cacheKey)) {
+      return memCache.get(cacheKey);
+    }
 
     if (root.PluxIDB && typeof root.PluxIDB.getCachedRoute === 'function') {
       try {
         const cached = await root.PluxIDB.getCachedRoute(cacheKey);
         if (cached && cached.distanceM >= 0 && Array.isArray(cached.geometry)) {
+          memCache.set(cacheKey, cached);
           return cached;
         }
       } catch (e) {}
@@ -660,17 +665,31 @@
 
     const straightKm = haversineKm(from, to);
     const isOnline = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
-    if (straightKm > 600 || !isOnline || typeof fetch !== 'function') {
+    // Protección de tráfico contra el servidor público demo de OSRM (máx. 12 req/min + dedup en vuelo)
+    const nowTs = Date.now();
+    const osrmBudget = (root.__pluxOsrmBudget = root.__pluxOsrmBudget || []);
+    while (osrmBudget.length > 0 && nowTs - osrmBudget[0] > 60000) osrmBudget.shift();
+    const osrmThrottled = osrmBudget.length >= 12;
+
+    if (straightKm > 600 || !isOnline || osrmThrottled || typeof fetch !== 'function') {
       const fb = buildFallbackLeg(from, to, cleanMode);
+      memCache.set(cacheKey, fb);
       if (root.PluxIDB && typeof root.PluxIDB.saveCachedRoute === 'function') {
         void root.PluxIDB.saveCachedRoute({ key: cacheKey, ...fb });
       }
       return fb;
     }
 
+    const inFlight = (root.__pluxOsrmInFlight = root.__pluxOsrmInFlight || new Map());
+    if (inFlight.has(cacheKey)) {
+      return inFlight.get(cacheKey);
+    }
+    osrmBudget.push(nowTs);
+
     const osrmProfile = cleanMode === 'foot' ? 'foot' : 'driving';
     const url = `https://router.project-osrm.org/route/v1/${osrmProfile}/${from.lon},${from.lat};${to.lon},${to.lat}?overview=full&geometries=geojson`;
 
+    const fetchPromise = (async () => {
     try {
       const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
@@ -703,19 +722,25 @@
             estimated,
             isLongHaul: false
           };
+          memCache.set(cacheKey, leg);
           if (root.PluxIDB && typeof root.PluxIDB.saveCachedRoute === 'function') {
             void root.PluxIDB.saveCachedRoute(leg);
           }
           return leg;
         }
       }
-    } catch (e) {}
-
+    } catch (_) {}
     const fb = buildFallbackLeg(from, to, cleanMode);
-    if (root.PluxIDB && typeof root.PluxIDB.saveCachedRoute === 'function') {
-      void root.PluxIDB.saveCachedRoute({ key: cacheKey, ...fb });
-    }
+    memCache.set(cacheKey, fb);
     return fb;
+    })();
+
+    inFlight.set(cacheKey, fetchPromise);
+    try {
+      return await fetchPromise;
+    } finally {
+      inFlight.delete(cacheKey);
+    }
   }
 
   function evaluateDayFeasibility(events, legs) {

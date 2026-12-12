@@ -10,12 +10,41 @@
   <meta name="author" content="Nibecar Cofeben" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/blog/sitemap.xml" />
 
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Plux" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_ES" />
   <meta property="og:url" content="https://plux.nibecarcofeben.com/blog/" />
   <meta property="og:title" content="Plux Open Source Blog" />
   <meta property="og:description" content="Releases, engineering notes, and stories behind Plux — the free, open-source travel planner." />
   <meta property="og:image" content="https://plux.nibecarcofeben.com/og-banner.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://plux.nibecarcofeben.com/blog/" />
+  <meta name="twitter:title" content="Plux Open Source Blog — Releases, Stories &amp; Travel Tech" />
+  <meta name="twitter:description" content="Releases, engineering notes, and stories behind Plux — the 100% free, open-source, offline-ready travel planner." />
+  <meta name="twitter:image" content="https://plux.nibecarcofeben.com/og-banner.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Plux Open Source Blog",
+    "description": "Official blog of Plux, the 100% free, open-source, offline-ready travel planner.",
+    "url": "https://plux.nibecarcofeben.com/blog/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Plux",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://plux.nibecarcofeben.com/plux-logo.png"
+      }
+    }
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -351,7 +380,7 @@
   <nav class="blog-nav">
     <div class="nav-inner">
       <a href="https://plux.nibecarcofeben.com/" class="nav-brand" title="Return to Plux Travel Planner">
-        <div class="brand-bubble">P</div>
+        <img src="/plux-logo.png" alt="Plux Logo" width="32" height="32" style="border-radius: 9px; object-fit: cover;">
         <span>PLUX</span>
         <span class="brand-sub">Open Source Blog</span>
       </a>
@@ -380,16 +409,35 @@
         <span class="lang-en">PLUX BLOG · EN / ES</span>
         <span class="lang-es">BLOG DE PLUX · ES / EN</span>
       </div>
-      <h1 class="hero-title lang-en">Stories, Releases &amp; Open-Source Travel Tech</h1>
-      <h1 class="hero-title lang-es">Historias, lanzamientos y tecnología de viajes open-source</h1>
+      <h1 class="hero-title"><span class="lang-en">Stories, Releases &amp; Open-Source Travel Tech</span><span class="lang-es">Historias, lanzamientos y tecnología de viajes open-source</span></h1>
       <p class="hero-subtitle lang-en">Updates, architecture notes, and the story behind Plux — the 100% free, offline-ready travel planner with zero paywalls.</p>
       <p class="hero-subtitle lang-es">Novedades, notas de producto y la historia detrás de Plux: el planificador de viajes 100% gratuito, offline-ready y sin muros de pago.</p>
     </header>
 
     <section class="posts-list">
 
+      <!-- Post 0: Multi-day trip guide (Plux v7.1) -->
+      <a href="/blog/plan-multi-day-trip-offline/" class="post-card featured">
+        <div class="post-meta">
+          <span class="post-badge new">#pluxv7.1</span>
+          <span class="post-badge">#offline-first</span>
+          <span class="post-badge">#travel-guide</span>
+          <span class="lang-en">Nov 30, 2026 · 4 min read</span>
+          <span class="lang-es">30 de nov. de 2026 · 4 min de lectura</span>
+        </div>
+        <h2 class="post-title lang-en">How to Plan a Multi-Day Trip Without Getting Lost in Screenshots, Spreadsheets, and Paywalled Apps</h2>
+        <h2 class="post-title lang-es">Cómo organizar un viaje de varios días sin perderte entre capturas de pantalla, hojas de cálculo y apps de pago</h2>
+        <p class="post-excerpt lang-en">Centralize chronological itineraries with real OSRM travel times, true IndexedDB airplane-mode persistence, per-event document vaults, and multi-currency expense splitting in Plux v7.1.</p>
+        <p class="post-excerpt lang-es">Centralizá itinerarios cronológicos con tiempos reales vía OSRM, modo avión real con IndexedDB, bóveda de documentos por evento y reparto de gastos multidivisa con Plux v7.1.</p>
+        <span class="post-read-more">
+          <span class="lang-en">Read article</span>
+          <span class="lang-es">Leer artículo</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </span>
+      </a>
+
       <!-- Post 1: PLUX V7 -->
-      <a href="/blog/plux-v7-released/" class="post-card featured">
+      <a href="/blog/plux-v7-released/" class="post-card">
         <div class="post-meta">
           <span class="post-badge new">#pluxv7</span>
           <span class="post-badge"><i class="fa-brands fa-dev"></i> DEV.to</span>
@@ -477,7 +525,7 @@
       <a href="https://medium.com/@nibecarcofeben" target="_blank" rel="noopener noreferrer">Medium</a>
       <a href="https://nibecarcofeben.com/">Nibecar Cofeben</a>
     </div>
-    <p>&copy; 2026 Plux by Nibecar Cofeben. 100% Free &amp; Open Source under MIT License.</p>
+    <p>&copy; 2026 Plux by Nibecar Cofeben. 100% Free &amp; Open Source under GNU AGPL-3.0. · <a href="/privacidad.html" style="color:inherit;text-decoration:underline;">Privacidad</a></p>
   </footer>
 
   <script src="/blog/blog.js" defer></script>

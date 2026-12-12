@@ -670,8 +670,9 @@
 .plux-v71-modal {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.84);
-  backdrop-filter: blur(8px);
+  background: rgba(2, 6, 23, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   z-index: 1000060;
   display: flex;
   align-items: center;
@@ -684,12 +685,135 @@
   max-width: 620px;
   max-height: 90vh;
   overflow-y: auto;
-  background: var(--card, #1e293b);
+  background: var(--card, #111827) !important;
+  background-color: var(--card, #111827) !important;
+  opacity: 1 !important;
   border: 1px solid var(--border, #334155);
   border-radius: 20px;
-  padding: 20px;
+  padding: 22px;
   color: var(--texto, #f8fafc);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+  position: relative;
+}
+
+body.theme-navidad .plux-v71-modal-card {
+  background: #0d211a !important;
+  background-color: #0d211a !important;
+}
+
+.plux-v71-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.plux-v71-modal-close {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(148, 163, 184, 0.45) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.plux-v71-modal-close:hover {
+  background: rgba(239, 68, 68, 0.28) !important;
+  border-color: rgba(239, 68, 68, 0.75) !important;
+  color: #ffffff !important;
+}
+
+.plux-v71-modal-input,
+.plux-v71-modal-select {
+  width: 100%;
+  padding: 10px 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border, #334155) !important;
+  background: #0b1220 !important;
+  color: var(--texto, #f8fafc) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.35 !important;
+  min-height: 40px !important;
+}
+
+.plux-v71-modal-input:focus,
+.plux-v71-modal-select:focus {
+  outline: none !important;
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25) !important;
+}
+
+.plux-v71-member-check-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border, #334155) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: var(--texto, #f8fafc) !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  user-select: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.plux-v71-member-check-pill:has(input:checked) {
+  border-color: #10b981 !important;
+  background: rgba(16, 185, 129, 0.16) !important;
+}
+
+.plux-v71-modal input[type="checkbox"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 5px !important;
+  border: 2px solid #64748b !important;
+  background: #0f172a !important;
+  box-shadow: none !important;
+  position: relative !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  cursor: pointer !important;
+}
+
+.plux-v71-modal input[type="checkbox"]:checked {
+  background: #10b981 !important;
+  border-color: #10b981 !important;
+}
+
+.plux-v71-modal input[type="checkbox"]:checked::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 4px !important;
+  top: 1px !important;
+  width: 5px !important;
+  height: 9px !important;
+  border: solid #ffffff !important;
+  border-width: 0 2.4px 2.4px 0 !important;
+  transform: rotate(45deg) !important;
+  display: block !important;
 }
 
 .plux-v71-vault-grid {
@@ -1078,4 +1202,56 @@ body.theme-claro .plux-v71-person-chip.selected {
   background: #d1fae5 !important;
   color: #065f46 !important;
   border-color: #10b981 !important;
+}
+
+body.theme-claro .plux-v71-modal {
+  background: rgba(15, 23, 42, 0.72);
+}
+
+body.theme-claro .plux-v71-modal-card {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+body.theme-claro .plux-v71-modal-close {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #94a3b8 !important;
+}
+
+body.theme-claro .plux-v71-modal-close:hover {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+  border-color: #ef4444 !important;
+}
+
+body.theme-claro .plux-v71-modal-input,
+body.theme-claro .plux-v71-modal-select {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+body.theme-claro .plux-v71-member-check-pill {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+body.theme-claro .plux-v71-member-check-pill:has(input:checked) {
+  background: #ecfdf5 !important;
+  border-color: #10b981 !important;
+  color: #065f46 !important;
+}
+
+body.theme-claro .plux-v71-modal input[type="checkbox"] {
+  background: #ffffff !important;
+  border-color: #64748b !important;
+}
+
+body.theme-claro .plux-v71-modal input[type="checkbox"]:checked {
+  background: #059669 !important;
+  border-color: #059669 !important;
 }

@@ -989,9 +989,9 @@
 
     modal.innerHTML = `
       <div class="plux-v71-modal-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div class="plux-v71-modal-header">
           <h3 style="margin:0; font-size:1.08rem;">${esc(t('ingestTitle'))}</h3>
-          <button type="button" class="plux-v71-action-btn" onclick="document.getElementById('plux-v71-ingest-modal').remove()">✕</button>
+          <button type="button" class="plux-v71-modal-close" aria-label="Cerrar" title="Cerrar" onclick="document.getElementById('plux-v71-ingest-modal').remove()">✕</button>
         </div>
         <div style="display:grid; grid-template-columns:1fr 130px; gap:8px; margin-bottom:10px;">
           <select id="plux-v71-ingest-dest" onchange="window.PluxVaultIngest.refreshIngestDays()" style="padding:8px; border-radius:10px; border:1px solid var(--border,#334155); background:rgba(2,6,23,0.6); color:var(--texto,#fff);">${destOpts}</select>
@@ -1382,9 +1382,9 @@
 
     viewer.innerHTML = `
       <div class="plux-v71-modal-card" style="max-width:680px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div class="plux-v71-modal-header">
           <strong style="font-size:0.98rem;">🎫 ${esc(att.name)}</strong>
-          <button type="button" class="plux-v71-action-btn" onclick="window.PluxVaultIngest.closeVaultViewer()">✕</button>
+          <button type="button" class="plux-v71-modal-close" aria-label="Cerrar" title="Cerrar" onclick="window.PluxVaultIngest.closeVaultViewer()">✕</button>
         </div>
         ${bodyHtml}
       </div>
@@ -1463,12 +1463,12 @@
 
     modal.innerHTML = `
       <div class="plux-v71-modal-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div class="plux-v71-modal-header">
           <div>
             <h3 style="margin:0; font-size:1.05rem;">${esc(t('vaultModalTitle'))}</h3>
             <span style="font-size:0.78rem; color:var(--gris,#94a3b8);">${esc(ev.titulo || t('activityFallback'))}</span>
           </div>
-          <button type="button" class="plux-v71-action-btn" onclick="window.PluxVaultIngest.closeBlockVaultModal()">✕</button>
+          <button type="button" class="plux-v71-modal-close" aria-label="Cerrar" title="Cerrar" onclick="window.PluxVaultIngest.closeBlockVaultModal()">✕</button>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:10px; padding:12px; border-radius:12px; background:rgba(2,6,23,0.35); border:1px solid var(--border,#334155);">

@@ -577,6 +577,17 @@
     return /^(viajero|traveler|voyageur|reisender|viaggiatore)(\s*\d+)?$/.test(s);
   }
 
+  // Mantiene la lista de viajeros coherente con la cabecera (numPersonas): evita duplicados
+  // (@nick + displayName + nombre cargado a mano) que inflaban el conteo (ej. 6 vs 4).
+  function capTravelersToHeader(list) {
+    const cap = getGlobalNumPersonas();
+    if (!(cap >= 1) || list.length <= cap) return list;
+    const lv = (getGlobalListaViajeros() || []).map((p) => String(p).trim()).filter(Boolean);
+    const preferred = list.filter((p) => lv.includes(p));
+    const rest = list.filter((p) => !lv.includes(p));
+    return preferred.concat(rest).slice(0, cap);
+  }
+
   function getTripTravelersList() {
     const set = new Set();
     if (typeof root.obtenerListaViajerosTotal === 'function') {
@@ -604,14 +615,14 @@
     if (set.size > 1) {
       // Si ya hay viajeros reales junto con el placeholder genérico "Viajero 1", limpiar el placeholder
       const nonGeneric = Array.from(set).filter((p) => !isGenericTravelerName(p));
-      if (nonGeneric.length > 0) return nonGeneric;
+      if (nonGeneric.length > 0) return capTravelersToHeader(nonGeneric);
     }
     if (set.size === 0) {
       const n = getGlobalNumPersonas();
       const prefix = loc('default_traveler_prefix');
       for (let i = 1; i <= n; i++) set.add(`${prefix} ${i}`);
     }
-    return Array.from(set);
+    return capTravelersToHeader(Array.from(set));
   }
 
   // ---------------------------------------------------------------------------
@@ -1109,9 +1120,9 @@
 
     modal.innerHTML = `
       <div class="plux-v71-modal-card" style="max-width:430px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div class="plux-v71-modal-header">
           <h3 style="margin:0; font-size:1.02rem;">${esc(loc('modal_split_title'))}</h3>
-          <button type="button" class="plux-v71-action-btn" onclick="document.getElementById('plux-v71-split-picker-modal').remove()">✕</button>
+          <button type="button" class="plux-v71-modal-close" aria-label="Cerrar" title="Cerrar" onclick="document.getElementById('plux-v71-split-picker-modal').remove()">✕</button>
         </div>
         <p style="margin:0 0 12px 0; font-size:0.82rem; color:var(--gris, #94a3b8);">${esc(loc('modal_split_desc', { sel: selected.length, tot: travelers.length }))}</p>
         <div class="plux-v71-chips-toggle">${chips}</div>
@@ -1167,34 +1178,35 @@
     const splitChecks = travelers.map((p) => {
       const checked = selectedMembers.includes(p) ? 'checked' : '';
       return `
-        <label style="display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; border:1px solid var(--border,#334155); font-size:0.78rem; cursor:pointer;">
-          <input type="checkbox" class="plux-v71-gg-member" value="${esc(p)}" ${checked}> ${esc(p)}
+        <label class="plux-v71-member-check-pill">
+          <input type="checkbox" class="plux-v71-gg-member" value="${esc(p)}" ${checked}>
+          <span>${esc(p)}</span>
         </label>
       `;
     }).join('');
 
     modal.innerHTML = `
       <div class="plux-v71-modal-card" style="max-width:480px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div class="plux-v71-modal-header">
           <h3 style="margin:0; font-size:1.08rem;">${esc(editingItem ? loc('modal_edit_title') : loc('modal_add_title'))}</h3>
-          <button type="button" class="plux-v71-action-btn" onclick="document.getElementById('plux-v71-group-exp-modal').remove()">✕</button>
+          <button type="button" class="plux-v71-modal-close" aria-label="Cerrar" title="Cerrar" onclick="document.getElementById('plux-v71-group-exp-modal').remove()">✕</button>
         </div>
         <input id="plux-v71-gg-edit-id" type="hidden" value="${esc(editingItem ? editingItem.id : '')}">
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <input id="plux-v71-gg-title" type="text" value="${esc(editingItem ? editingItem.concepto : '')}" placeholder="${esc(loc('ph_title'))}" style="padding:10px; border-radius:10px; border:1px solid var(--border,#334155); background:rgba(2,6,23,0.4); color:var(--texto,#fff);">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <input id="plux-v71-gg-title" class="plux-v71-modal-input" type="text" value="${esc(editingItem ? editingItem.concepto : '')}" placeholder="${esc(loc('ph_title'))}">
           <div style="display:grid; grid-template-columns:1fr 110px; gap:8px;">
-            <input id="plux-v71-gg-amount" type="number" step="any" min="0" value="${editingItem ? esc(editingItem.monto) : ''}" placeholder="${esc(loc('ph_amount'))}" style="padding:10px; border-radius:10px; border:1px solid var(--border,#334155); background:rgba(2,6,23,0.4); color:var(--texto,#fff);">
-            <select id="plux-v71-gg-currency" style="padding:10px; border-radius:10px; border:1px solid var(--border,#334155); background:rgba(2,6,23,0.6); color:var(--texto,#fff);">${curOptions}</select>
+            <input id="plux-v71-gg-amount" class="plux-v71-modal-input" type="number" step="any" min="0" value="${editingItem ? esc(editingItem.monto) : ''}" placeholder="${esc(loc('ph_amount'))}">
+            <select id="plux-v71-gg-currency" class="plux-v71-modal-select">${curOptions}</select>
           </div>
           <div>
-            <label style="font-size:0.78rem; color:var(--gris,#94a3b8); display:block; margin-bottom:4px;">${esc(loc('label_who_paid'))}</label>
-            <select id="plux-v71-gg-payer" style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border,#334155); background:rgba(2,6,23,0.6); color:var(--texto,#fff);">${payerOptions}</select>
+            <label style="font-size:0.78rem; color:var(--gris,#94a3b8); display:block; margin-bottom:5px; font-weight:600;">${esc(loc('label_who_paid'))}</label>
+            <select id="plux-v71-gg-payer" class="plux-v71-modal-select" style="width:100%;">${payerOptions}</select>
           </div>
           <div>
-            <label style="font-size:0.78rem; color:var(--gris,#94a3b8); display:block; margin-bottom:6px;">${esc(loc('label_split_between'))}</label>
-            <div style="display:flex; flex-wrap:wrap; gap:6px;">${splitChecks}</div>
+            <label style="font-size:0.78rem; color:var(--gris,#94a3b8); display:block; margin-bottom:6px; font-weight:600;">${esc(loc('label_split_between'))}</label>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">${splitChecks}</div>
           </div>
-          <button type="button" class="plux-v71-action-btn plux-v71-action-btn--primary" style="justify-content:center; padding:11px !important; font-size:0.88rem !important;" onclick="window.PluxSplitwise.submitGroupExpenseModal()">${esc(editingItem ? loc('btn_save_edit') : loc('btn_save_new'))}</button>
+          <button type="button" class="plux-v71-action-btn plux-v71-action-btn--primary" style="justify-content:center; padding:11px !important; font-size:0.9rem !important; margin-top:4px;" onclick="window.PluxSplitwise.submitGroupExpenseModal()">${esc(editingItem ? loc('btn_save_edit') : loc('btn_save_new'))}</button>
         </div>
       </div>
     `;
@@ -1242,6 +1254,18 @@
     }
 
     const { items, tripState, travelers, targetCur } = collectAllTripExpensesForSplit();
+    const vacaToggle = document.getElementById('vaca-toggle');
+    if (vacaToggle) {
+      if (!vacaToggle.dataset.userToggled) {
+        const shouldBeOn = travelers.length > 1 || tripState.gastosGrupales.length > 0 || tripState.liquidaciones.length > 0;
+        vacaToggle.checked = shouldBeOn;
+      }
+      if (!vacaToggle.checked) {
+        wrap.style.display = 'none';
+        return;
+      }
+    }
+    wrap.style.display = '';
     const settlement = computeGroupSettlement(items, travelers, tripState.liquidaciones, defaultConvert, targetCur);
     const needsTravelerQuickAdd = forceShowTravelerForm || travelers.length <= 2 || travelers.some(isGenericTravelerName);
 

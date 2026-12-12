@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 404" width="540" height="404">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#c60b1e" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#060913" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="acc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c60b1e"/>
+      <stop offset="100%" stop-color="#ffc400"/>
+    </linearGradient>
+  </defs>
+  <rect width="540" height="404" rx="28" fill="#090d16" fill-opacity="0.65"/>
+  <rect width="540" height="404" rx="28" fill="url(#bg)"/>
+  
+      <rect x="170" y="95" width="200" height="130" rx="14" fill="#c60b1e"/>
+      <rect x="170" y="130" width="200" height="60" fill="#ffc400"/>
+      <circle cx="235" cy="160" r="18" fill="#c60b1e" opacity="0.9"/>
+      <path d="M195 255 h150 M215 275 h110" stroke="#ffc400" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+    
+  <text x="270" y="330" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#ffc400">6 DIC · ESPAÑA</text>
+  <text x="270" y="362" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#f8fafc">Constitución Española</text>
+</svg>

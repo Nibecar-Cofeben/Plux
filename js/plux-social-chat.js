@@ -1430,6 +1430,41 @@ Responde siempre con tono alegre, amigable, experto en viajes y emojis ✨✈️
   }
   window.uploadToCloudinary = uploadToCloudinary;
 
+  async function deleteFromCloudinary(urlsOrItem) {
+    if (!navigator.onLine) return { ok: false, offline: true };
+    const urls = [];
+    const pushIfCloudinary = (val) => {
+      if (typeof val === 'string' && val.includes('res.cloudinary.com/')) {
+        urls.push(val);
+      } else if (val && typeof val === 'object') {
+        if (typeof val.url === 'string' && val.url.includes('res.cloudinary.com/')) urls.push(val.url);
+        if (typeof val.imagePreview === 'string' && val.imagePreview.includes('res.cloudinary.com/')) urls.push(val.imagePreview);
+        if (Array.isArray(val.cloudinaryUrls)) val.cloudinaryUrls.forEach(pushIfCloudinary);
+        if (Array.isArray(val.vouchers)) val.vouchers.forEach(pushIfCloudinary);
+        if (Array.isArray(val.fotos)) val.fotos.forEach(pushIfCloudinary);
+        if (typeof val.photoUrl === 'string' && val.photoUrl.includes('res.cloudinary.com/')) urls.push(val.photoUrl);
+      }
+    };
+    if (Array.isArray(urlsOrItem)) urlsOrItem.forEach(pushIfCloudinary);
+    else pushIfCloudinary(urlsOrItem);
+
+    const unique = Array.from(new Set(urls));
+    if (unique.length === 0) return { ok: true, deleted: 0 };
+    try {
+      const cloudName = localStorage.getItem('Plux_Cloudinary_CloudName') || 'enwsj8r3';
+      const resp = await fetch('https://newbery.nibecarcofeben.com/cloudinary/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ urls: unique, cloudName })
+      });
+      return await resp.json().catch(() => ({ ok: resp.ok }));
+    } catch (e) {
+      console.warn('Cloudinary Worker delete error:', e);
+      return { ok: false, error: e.message };
+    }
+  }
+  window.deleteFromCloudinary = deleteFromCloudinary;
+
   // --- Profile Photo Handlers ---
   function cambiarFotoPerfil() {
     const input = document.getElementById('profile-photo-input');

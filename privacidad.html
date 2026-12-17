@@ -3,119 +3,1099 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Política de Privacidad · Plux by Nibecar Cofeben</title>
-  <meta name="description" content="Política de privacidad, protección de datos personales y transferencia internacional de Plux (Nibecar Cofeben, Buenos Aires, Argentina).">
+  <title>Términos y Condiciones Generales y Política de Privacidad · Plux (Nibecar Cofeben)</title>
+  <meta name="description" content="Términos y Condiciones Generales de Uso, Política de Privacidad, Protección de Datos Personales (Ley 25.326) y Transferencia Internacional de Plux (Nibecar Cofeben, Buenos Aires, República Argentina).">
   <link rel="icon" type="image/png" href="/plux-logo.png">
   <style>
-    :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #34d399;
-    }
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      padding: 0;
+      background-color: #ffffff;
+      color: #1a1a1a;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 16px;
       line-height: 1.65;
-      padding: 24px 16px 64px;
     }
-    .container {
-      max-width: 820px;
+    .topbar {
+      border-bottom: 1px solid #d4d4d8;
+      background-color: #f8f9fa;
+      padding: 12px 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 13px;
+    }
+    .topbar-inner {
+      max-width: 920px;
       margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 32px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    h1 { margin-top: 0; font-size: 1.9rem; color: #fff; }
-    h2 { margin-top: 28px; font-size: 1.2rem; color: var(--accent); }
-    p, li { color: var(--text); font-size: 0.96rem; }
-    .meta { color: var(--muted); font-size: 0.88rem; margin-bottom: 24px; }
-    .aaip-box {
-      margin-top: 24px;
-      padding: 16px 18px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 12px;
-      font-size: 0.9rem;
-    }
-    a { color: var(--green); }
     .back-link {
-      display: inline-block;
-      margin-bottom: 18px;
-      text-decoration: none;
-      color: var(--accent);
+      color: #111827;
+      text-decoration: underline;
       font-weight: 600;
     }
-    footer {
-      margin-top: 36px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--muted);
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .lang-btn {
+      background: #ffffff;
+      color: #1f2937;
+      border: 1px solid #9ca3af;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      cursor: pointer;
+    }
+    .lang-btn:hover {
+      background: #e5e7eb;
+    }
+    .lang-btn.is-active {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+      font-weight: 600;
+    }
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+    .doc-header {
+      border-bottom: 2px solid #111827;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .doc-kicker {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4b5563;
+      margin: 0 0 6px 0;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 26px;
+      line-height: 1.25;
+      color: #111827;
+      font-weight: 700;
+    }
+    .doc-meta {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 13px;
+      color: #374151;
+      margin: 0;
+    }
+    .toc {
+      border: 1px solid #d1d5db;
+      background-color: #f9fafb;
+      padding: 16px 20px;
+      margin: 20px 0 28px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 13.5px;
+    }
+    .toc-title {
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: #111827;
+    }
+    .toc ol {
+      margin: 0;
+      padding-left: 20px;
+      columns: 2;
+      column-gap: 28px;
+    }
+    @media (max-width: 680px) {
+      .toc ol { columns: 1; }
+    }
+    .toc li {
+      margin-bottom: 4px;
+    }
+    .toc a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+    .toc a:hover {
+      text-decoration: underline;
+    }
+    h2 {
+      margin: 30px 0 10px;
+      font-size: 18px;
+      color: #111827;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    h3 {
+      margin: 18px 0 6px;
+      font-size: 15px;
+      color: #1f2937;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    p {
+      margin: 0 0 12px;
+      text-align: justify;
+    }
+    ul, ol.clause-list {
+      margin: 8px 0 14px;
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 6px;
+      text-align: justify;
+    }
+    a {
+      color: #1d4ed8;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9em;
+      background: #f3f4f6;
+      padding: 1px 4px;
+      border: 1px solid #e5e7eb;
+    }
+    .legal-notice {
+      margin: 24px 0;
+      padding: 16px 20px;
+      border: 1px solid #374151;
+      background-color: #f9fafb;
+      font-size: 14.5px;
+    }
+    .legal-footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #9ca3af;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 12.5px;
+      color: #374151;
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <a href="/" class="back-link">← Volver a Plux</a>
-    <h1>Política de Privacidad de Plux</h1>
-    <p class="meta">Última actualización: 2026 · Responsable: Nibecar Cofeben (Buenos Aires, Argentina)</p>
-
-    <h2>1. Responsable del tratamiento y contacto</h2>
-    <p>
-      El responsable del tratamiento de los datos personales recopilados a través de <strong>Plux</strong>
-      (<code>plux.nibecarcofeben.com</code> y aplicaciones asociadas) es <strong>Nibecar Cofeben</strong>,
-      con domicilio en la Ciudad Autónoma de Buenos Aires, República Argentina.
-    </p>
-    <p>
-      Para ejercer tus derechos de acceso, rectificación, actualización o supresión (pedidos de baja de cuenta y eliminación total de datos),
-      podés escribir a <a href="mailto:nibecarcofeben@gmail.com">nibecarcofeben@gmail.com</a>.
-    </p>
-
-    <h2>2. Datos que recopilamos y finalidad</h2>
-    <ul>
-      <li><strong>Datos de cuenta:</strong> correo electrónico o nombre de usuario (<code>@nickname</code>), credenciales autenticadas mediante Firebase Authentication y foto de perfil opcional.</li>
-      <li><strong>Contenido del usuario:</strong> itinerarios, destinos, gastos grupales, notas, mensajes en salas de viaje y archivos o vouchers que subas voluntariamente a tu billetera.</li>
-      <li><strong>Almacenamiento local (offline-first):</strong> Plux guarda tus viajes en tu navegador (<code>localStorage</code> / <code>IndexedDB</code>) para funcionar sin conexión.</li>
-      <li><strong>Consultas al asistente Newbery:</strong> los mensajes que enviás a Newbery se procesan para generar recomendaciones o editar tu itinerario.</li>
-    </ul>
-
-    <h2>3. Transferencia internacional de datos</h2>
-    <p>
-      Para brindar el servicio, sincronización en la nube, almacenamiento multimedia y funciones de inteligencia artificial,
-      tus datos pueden ser procesados y almacenados en servidores ubicados en los <strong>Estados Unidos</strong>
-      a través de los siguientes proveedores tecnológicos:
-    </p>
-    <ul>
-      <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Realtime Database y Hosting).</li>
-      <li><strong>Cloudflare</strong> (CDN, protección DDoS y Workers).</li>
-      <li><strong>Cloudinary</strong> (almacenamiento de fotos de perfil, bitácora y adjuntos de vouchers).</li>
-      <li><strong>Proveedores de modelos de IA</strong> utilizados por el asistente Newbery (como Groq, Google Gemini, OpenAI, Mistral, OpenRouter, DeepSeek o Nvidia NIM) únicamente cuando enviás consultas al chat.</li>
-    </ul>
-
-    <h2>4. Eliminación de datos y archivos</h2>
-    <p>
-      Cuando eliminás un voucher, un viaje o solicitás la baja de tu cuenta, Plux elimina los registros asociados en tu dispositivo,
-      en Firebase y solicita la eliminación correspondiente de los archivos subidos a Cloudinary.
-    </p>
-
-    <div class="aaip-box">
-      <strong>Órgano de Control en la República Argentina (Ley N° 25.326):</strong><br>
-      La <strong>AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA (AAIP)</strong>, en su carácter de Órgano de Control de la Ley N° 25.326,
-      tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento
-      de las normas vigentes en materia de protección de datos personales.
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="back-link">&larr; Plux (plux.nibecarcofeben.com)</a>
+      <nav class="lang-bar" aria-label="Idioma / Language">
+        <button type="button" class="lang-btn is-active" data-set-lang="es" aria-pressed="true">Español</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+        <button type="button" class="lang-btn" data-set-lang="fr" aria-pressed="false">Français</button>
+        <button type="button" class="lang-btn" data-set-lang="de" aria-pressed="false">Deutsch</button>
+        <button type="button" class="lang-btn" data-set-lang="it" aria-pressed="false">Italiano</button>
+      </nav>
     </div>
+  </header>
 
-    <footer>
-      &copy; 2026 Plux by Nibecar Cofeben. Software libre bajo licencia <strong>GNU AGPL-3.0</strong>.
+  <main class="page">
+
+    <!-- ==================== ESPAÑOL ==================== -->
+    <article class="legal-doc" data-lang="es">
+      <div class="doc-header">
+        <p class="doc-kicker">Documento Legal Vinculante · República Argentina</p>
+        <h1>Términos y Condiciones Generales de Uso y Política de Privacidad</h1>
+        <p class="doc-meta">
+          Titular: <strong>Nibecar Cofeben</strong> · Domicilio: Ciudad Autónoma de Buenos Aires, República Argentina ·
+          Plataforma: <code>plux.nibecarcofeben.com</code> · Vigencia: 2026
+        </p>
+      </div>
+
+      <p>
+        El presente instrumento establece los Términos y Condiciones Generales de Uso y la Política de Privacidad y Protección de Datos Personales
+        (en adelante, indistintamente, los <strong>“Términos y Condiciones”</strong>) que rigen el acceso, navegación, registro y utilización de la plataforma
+        digital denominada <strong>Plux</strong> (accesible a través de <code>https://plux.nibecarcofeben.com</code>, sus subdominios, aplicaciones web progresivas
+        [PWA], aplicaciones móviles asociadas y el asistente conversacional <strong>Newbery</strong>, en adelante conjuntamente la <strong>“Plataforma”</strong> o el
+        <strong>“Servicio”</strong>), operada y administrada por <strong>Nibecar Cofeben</strong> (en adelante, el <strong>“Titular”</strong> o el
+        <strong>“Responsable”</strong>), con domicilio en la Ciudad Autónoma de Buenos Aires, República Argentina.
+      </p>
+
+      <nav class="toc" aria-label="Índice">
+        <p class="toc-title">Índice de Cláusulas</p>
+        <ol>
+          <li><a href="#es-1">Aceptación y Capacidad Legal</a></li>
+          <li><a href="#es-2">Registro, Credenciales y Seguridad</a></li>
+          <li><a href="#es-3">Naturaleza del Servicio y Asistente Newbery</a></li>
+          <li><a href="#es-4">Actividades Prohibidas</a></li>
+          <li><a href="#es-5">Propiedad Intelectual y Licencia GNU AGPL-3.0</a></li>
+          <li><a href="#es-6">Datos Recopilados y Finalidad</a></li>
+          <li><a href="#es-7">Base Legal y Ley N.º 25.326</a></li>
+          <li><a href="#es-8">Transferencia Internacional y Proveedores</a></li>
+          <li><a href="#es-9">Almacenamiento Local, Caché y Conservación</a></li>
+          <li><a href="#es-10">Derechos del Titular y Autoridad de Control</a></li>
+          <li><a href="#es-11">Limitación de Responsabilidad</a></li>
+          <li><a href="#es-12">Modificaciones, Jurisdicción y Contacto</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="es-1">1. Aceptación y Capacidad Legal del Usuario</h2>
+      <p>
+        1.1. La utilización de la Plataforma por parte de cualquier persona humana (en adelante, el <strong>“Usuario”</strong>) implica el conocimiento pleno,
+        la comprensión cabal y la aceptación expresa, irrevocable e incondicionada de todas y cada una de las cláusulas contenidas en los presentes Términos y
+        Condiciones, conforme a las disposiciones legales y reglamentarias vigentes en la República Argentina. En consecuencia, el Usuario no podrá alegar
+        desconocimiento de las mismas bajo ninguna circunstancia. Si el Usuario no estuviere de acuerdo con cualquiera de las disposiciones aquí estipuladas,
+        deberá abstenerse de acceder, registrarse o utilizar el Servicio.
+      </p>
+      <p>
+        1.2. El acceso y uso de la Plataforma están dirigidos exclusivamente a personas humanas mayores de dieciocho (18) años con plena capacidad legal para
+        contratar y obligarse conforme al Código Civil y Comercial de la Nación Argentina, o bien a menores emancipados o autorizados expresamente por sus
+        padres, tutores o representantes legales. Al registrarse o utilizar Plux, el Usuario declara bajo juramento reunir tales requisitos legales.
+      </p>
+
+      <h2 id="es-2">2. Registro de Cuenta, Credenciales y Seguridad</h2>
+      <p>
+        2.1. El Usuario podrá utilizar determinadas funciones locales de la Plataforma sin registro previo, o bien crear una cuenta autenticada mediante
+        proveedor externo (Google OAuth), correo electrónico o identificador único de usuario (<code>@nickname</code>) asociado obligatoriamente a una contraseña
+        personal de un mínimo de ocho (8) caracteres, gestionada criptográficamente a través de Firebase Authentication.
+      </p>
+      <p>
+        2.2. El Usuario se obliga a proporcionar datos veraces, exactos y actualizados, y asume la responsabilidad exclusiva por la custodia, reserva y
+        confidencialidad de sus credenciales de acceso, así como de los códigos alfanuméricos de invitación a salas de viaje compartidas (<code>XXXX-XXXX</code>).
+        Toda acción, modificación de itinerario, carga de comprobantes o comunicación efectuada desde su cuenta se presumirá realizada por el titular de la
+        misma, sin perjuicio de su deber de notificar de forma inmediata cualquier acceso no autorizado a <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a>.
+      </p>
+      <p>
+        2.3. El Titular se reserva la facultad irrenunciable de restringir, suspender o cancelar preventivamente toda cuenta o registración que resulte
+        duplicada, fraudulenta, automatizada sin autorización o contraria a la ley y a estos Términos y Condiciones, sin que ello genere derecho a
+        indemnización o resarcimiento alguno a favor del Usuario.
+      </p>
+
+      <h2 id="es-3">3. Descripción del Servicio, Naturaleza Informativa y Asistente Newbery</h2>
+      <p>
+        3.1. Plux es una herramienta tecnológica de organización personal y colaborativa de viajes que permite confeccionar itinerarios, registrar destinos,
+        administrar presupuestos y liquidaciones grupales, almacenar comprobantes o vouchers digitales en una bóveda personal, visualizar rutas cartográficas
+        y consultar al asistente conversacional de inteligencia artificial <strong>Newbery</strong>.
+      </p>
+      <p>
+        3.2. El Titular no reviste el carácter de agencia de viajes, empresa de turismo, transportista, operador hotelero, entidad financiera ni intermediario
+        comercial. Los precios estimados, conversiones de divisas, horarios, pronósticos meteorológicos, alertas de seguridad, trazados de rutas y cálculos de
+        distancia provistos por la Plataforma o por terceros (incluidos servidores públicos de enrutamiento como OSRM y proveedores de cartografía) poseen
+        carácter meramente orientativo y referencial. Es responsabilidad exclusiva del Usuario verificar toda información oficial ante aerolíneas, empresas de
+        transporte, establecimientos de alojamiento y autoridades migratorias, aduaneras o sanitarias competentes.
+      </p>
+      <p>
+        3.3. Respecto del asistente <strong>Newbery</strong>, los Usuarios no autenticados disponen de un cupo limitado de consultas de prueba (dos mensajes),
+        requiriéndose el inicio de sesión o registro gratuito para continuar utilizando dicha funcionalidad con el objeto de preservar la integridad operativa
+        y la cuota de cómputo del Servicio. Las respuestas emitidas por modelos de lenguaje de inteligencia artificial pueden contener inexactitudes,
+        omisiones o información desactualizada; en ningún caso constituyen asesoramiento legal, médico, migratorio, fiscal ni garantía contractual.
+      </p>
+
+      <h2 id="es-4">4. Actividades Prohibidas e Integridad del Sistema</h2>
+      <p>
+        Queda terminantemente prohibido al Usuario: (a) utilizar la Plataforma para fines ilícitos, difamatorios, fraudulentos o lesivos de derechos de
+        terceros; (b) efectuar peticiones masivas automatizadas, scraping, ataques de denegación de servicio o eludir los límites de tasa (<em>rate limiting</em>)
+        implementados en la infraestructura del Servicio; (c) intentar acceder sin autorización a salas de viaje privadas, cuentas ajenas o bases de datos
+        restringidas; (d) cargar archivos con código malicioso, virus o contenido prohibido por la legislación vigente; y (e) hostigar o acosar a otros
+        participantes mediante las funciones de mensajería o salas compartidas.
+      </p>
+
+      <h2 id="es-5">5. Propiedad Intelectual y Licencia de Software Libre (GNU AGPL-3.0)</h2>
+      <p>
+        5.1. El código fuente de Plux se distribuye bajo los términos de la licencia pública <strong>GNU Affero General Public License v3.0 (GNU AGPL-3.0)</strong>,
+        respetando las libertades de uso, estudio, modificación y redistribución en red conforme al texto oficial de dicha licencia.
+      </p>
+      <p>
+        5.2. Las denominaciones comerciales, signos distintivos y marcas asociadas (incluyendo <strong>Nibecar Cofeben</strong>, <strong>Plux</strong> y
+        <strong>Newbery</strong>) pertenecen a sus respectivos titulares y no pueden utilizarse de manera que sugiera patrocinio oficial indebido. El Usuario
+        conserva la titularidad sobre los itinerarios, textos, fotografías y vouchers que cargue voluntariamente en la Plataforma, otorgando únicamente el
+        permiso técnico necesario para su almacenamiento, sincronización y exhibición dentro de sus viajes privados o compartidos.
+      </p>
+
+      <h2 id="es-6">6. Política de Privacidad: Datos Recopilados y Finalidad del Tratamiento</h2>
+      <p>
+        Para la correcta prestación del Servicio, el Titular podrá recopilar y tratar las siguientes categorías de datos:
+      </p>
+      <ul>
+        <li><strong>Datos identificatorios y de autenticación:</strong> dirección de correo electrónico, nombre de usuario (<code>@nickname</code>), identificador único de usuario (UID), nombre visible y fotografía de perfil opcional provista mediante Google OAuth o cargada por el Usuario.</li>
+        <li><strong>Contenido generado por el Usuario:</strong> itinerarios, destinos, fechas, notas, registros de gastos grupales, mensajes en chats directos o salas compartidas, y archivos o imágenes de vouchers cargados voluntariamente en la bóveda personal.</li>
+        <li><strong>Consultas al asistente de inteligencia artificial:</strong> el texto de los mensajes enviados a Newbery y el contexto mínimo de viaje necesario para elaborar respuestas o modificar itinerarios a pedido del Usuario.</li>
+        <li><strong>Datos técnicos, de seguridad y rendimiento:</strong> dirección IP transitoria procesada en el borde de red para prevención de abuso y limitación de tráfico, agente de usuario, resolución de pantalla, métricas técnicas de carga y rendimiento (Web Vitals: LCP, CLS, INP) y registros de error técnico.</li>
+      </ul>
+
+      <h2 id="es-7">7. Base Legal, Consentimiento y Régimen de Protección de Datos (Ley N.º 25.326)</h2>
+      <p>
+        El tratamiento de los datos personales se efectúa en estricto cumplimiento de la <strong>Ley N.º 25.326 de Protección de los Datos Personales</strong>,
+        su Decreto Reglamentario N.º 1558/2001 y las disposiciones emanadas de la Agencia de Acceso a la Información Pública de la República Argentina.
+        Al registrarse, ingresar sus datos o utilizar la Plataforma, el Usuario presta su consentimiento libre, expreso e informado para que su información
+        sea tratada exclusivamente conforme a las finalidades descriptas en este documento. El Titular no comercializa, vende ni alquila datos personales a
+        terceros bajo ninguna modalidad.
+      </p>
+
+      <h2 id="es-8">8. Transferencia Internacional de Datos y Subprocesadores Tecnológicos</h2>
+      <p>
+        El Usuario toma conocimiento expreso y consiente que, con el exclusivo propósito de garantizar la infraestructura técnica, autenticación,
+        persistencia en la nube, almacenamiento multimedia, seguridad perimetral e inferencia de inteligencia artificial, los datos podrán ser procesados y
+        almacenados en servidores ubicados en los <strong>Estados Unidos de América</strong> y en nodos de distribución global operados por los siguientes
+        proveedores tecnológicos:
+      </p>
+      <ul>
+        <li><strong>Google LLC (Firebase):</strong> Firebase Authentication, Cloud Firestore, Firebase Realtime Database y Firebase Hosting.</li>
+        <li><strong>Cloudflare, Inc.:</strong> red de distribución de contenidos (CDN), compresión, protección contra ataques DDoS, limitación de peticiones (WAF / Cache API) y Workers sin servidor.</li>
+        <li><strong>Cloudinary Ltd.:</strong> almacenamiento y entrega optimizada de imágenes de perfil, archivos de bitácora y adjuntos de vouchers.</li>
+        <li><strong>Proveedores de modelos de lenguaje (IA):</strong> tales como Groq, Google Gemini, OpenAI, Mistral, OpenRouter, DeepSeek o Nvidia NIM, exclusivamente cuando el Usuario envía mensajes al asistente Newbery.</li>
+        <li><strong>Analítica técnica de rendimiento:</strong> servicio de telemetría de rendimiento web y métricas agregadas de navegación (Page Pulse / Supabase).</li>
+      </ul>
+
+      <h2 id="es-9">9. Almacenamiento Local, Caché Offline-First y Conservación de Datos</h2>
+      <p>
+        9.1. Plux implementa una arquitectura <em>offline-first</em> que almacena copias de sus itinerarios y configuraciones en el almacenamiento local del
+        navegador del Usuario (<code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code> y caché de Service Worker) para permitir la
+        consulta y edición sin conexión a Internet. En dispositivos iOS con navegador Safari utilizados sin instalación como aplicación en pantalla de inicio,
+        el sistema operativo puede purgar el almacenamiento local tras siete (7) días de inactividad del sitio web, razón por la cual se recomienda instalar la
+        PWA o sincronizar regularmente los datos en una cuenta autenticada.
+      </p>
+      <p>
+        9.2. Los datos de cuenta y contenido sincronizado se conservarán mientras el Usuario mantenga activa su cuenta o hasta tanto solicite su supresión.
+        Cuando el Usuario elimine un viaje, un archivo de la bóveda o solicite la baja definitiva de su cuenta, la Plataforma eliminará los registros
+        correspondientes en su dispositivo, en las bases de datos de Firebase y cursará la orden de eliminación del recurso multimedia asociado en Cloudinary.
+      </p>
+
+      <h2 id="es-10">10. Derechos del Titular de los Datos y Autoridad de Control (AAIP)</h2>
+      <p>
+        El Usuario titular de los datos personales tiene la facultad de ejercer en forma gratuita el derecho de acceso a los mismos en intervalos no
+        inferiores a seis (6) meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley N.º
+        25.326, así como el derecho de solicitar su rectificación, actualización, confidencialidad o supresión (artículo 16 de la citada ley) mediante
+        comunicación fehaciente dirigida a <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a>.
+      </p>
+      <div class="legal-notice">
+        <strong>LEYENDA OBLIGATORIA — ÓRGANO DE CONTROL EN LA REPÚBLICA ARGENTINA (Resolución AAIP N.º 14/2018):</strong><br>
+        “La <strong>AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA (AAIP)</strong>, en su carácter de Órgano de Control de la Ley N.º 25.326, tiene la
+        atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes
+        en materia de protección de datos personales.”
+      </div>
+
+      <h2 id="es-11">11. Exclusión de Garantías, Limitación de Responsabilidad y Enlaces Externos</h2>
+      <p>
+        La Plataforma se provee “en el estado en que se encuentra” (<em>as is</em>) y según disponibilidad técnica. En la máxima medida permitida por la
+        legislación aplicable, el Titular no garantiza la disponibilidad ininterrumpida, continua ni exenta de errores del Servicio, ni asume responsabilidad
+        por daños directos o indirectos, lucro cesante, pérdida de datos locales no sincronizados, interrupciones derivadas de fallas de red, caso fortuito,
+        fuerza mayor o indisponibilidad de proveedores externos. La Plataforma puede contener vínculos hacia sitios web de terceros independientes sobre los
+        cuales el Titular no ejerce control alguno ni asume responsabilidad por sus contenidos o políticas.
+      </p>
+
+      <h2 id="es-12">12. Modificaciones, Ley Aplicable, Jurisdicción y Canales de Contacto</h2>
+      <p>
+        12.1. El Titular se reserva el derecho de modificar, actualizar o ampliar los presentes Términos y Condiciones en cualquier momento, publicando el
+        texto vigente en esta misma dirección electrónica. El uso continuado de la Plataforma con posterioridad a dicha publicación implicará la aceptación de
+        las modificaciones introducidas.
+      </p>
+      <p>
+        12.2. Los presentes Términos y Condiciones se rigen íntegramente por las leyes de la República Argentina. Toda controversia derivada de su validez,
+        interpretación, cumplimiento o ejecución será sometida a la jurisdicción de los Tribunales Ordinarios competentes con asiento en la Ciudad Autónoma
+        de Buenos Aires, con renuncia expresa a cualquier otro fuero o jurisdicción que pudiera corresponder, salvo disposición imperativa en contrario de las
+        normas de orden público de defensa del consumidor.
+      </p>
+      <p>
+        12.3. <strong>Canales oficiales de contacto de Nibecar Cofeben:</strong><br>
+        Privacidad, datos personales y pedidos de baja: <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a><br>
+        Soporte técnico e incidentes de seguridad: <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a><br>
+        Consultas generales e institucionales: <a href="mailto:contact@nibecarcofeben.com">contact@nibecarcofeben.com</a>
+      </p>
+    </article>
+
+    <!-- ==================== ENGLISH ==================== -->
+    <article class="legal-doc" data-lang="en" hidden>
+      <div class="doc-header">
+        <p class="doc-kicker">Binding Legal Instrument · Argentine Republic</p>
+        <h1>General Terms and Conditions of Use and Privacy Policy</h1>
+        <p class="doc-meta">
+          Controller: <strong>Nibecar Cofeben</strong> · Domicile: Autonomous City of Buenos Aires, Argentine Republic ·
+          Platform: <code>plux.nibecarcofeben.com</code> · Effective: 2026
+        </p>
+      </div>
+
+      <p>
+        This instrument sets forth the General Terms and Conditions of Use and the Privacy and Personal Data Protection Policy
+        (hereinafter, the <strong>“Terms and Conditions”</strong>) governing access to, browsing, registration, and use of the digital platform
+        known as <strong>Plux</strong> (accessible at <code>https://plux.nibecarcofeben.com</code>, its subdomains, progressive web applications [PWA],
+        associated mobile applications, and the conversational assistant <strong>Newbery</strong>, collectively the <strong>“Platform”</strong> or
+        <strong>“Service”</strong>), operated and administered by <strong>Nibecar Cofeben</strong> (hereinafter, the <strong>“Controller”</strong> or
+        <strong>“Operator”</strong>), domiciled in the Autonomous City of Buenos Aires, Argentine Republic.
+      </p>
+
+      <nav class="toc" aria-label="Table of Contents">
+        <p class="toc-title">Table of Clauses</p>
+        <ol>
+          <li><a href="#en-1">Acceptance and Legal Capacity</a></li>
+          <li><a href="#en-2">Account Registration, Credentials &amp; Security</a></li>
+          <li><a href="#en-3">Nature of the Service and Newbery Assistant</a></li>
+          <li><a href="#en-4">Prohibited Activities</a></li>
+          <li><a href="#en-5">Intellectual Property &amp; GNU AGPL-3.0</a></li>
+          <li><a href="#en-6">Data Collected and Processing Purposes</a></li>
+          <li><a href="#en-7">Legal Basis &amp; Argentine Law No. 25,326</a></li>
+          <li><a href="#en-8">International Data Transfers &amp; Subprocessors</a></li>
+          <li><a href="#en-9">Local Storage, Caching &amp; Retention</a></li>
+          <li><a href="#en-10">Data Subject Rights &amp; Supervisory Authority</a></li>
+          <li><a href="#en-11">Disclaimer of Warranties &amp; Liability</a></li>
+          <li><a href="#en-12">Amendments, Governing Law &amp; Contact</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="en-1">1. Acceptance and User Legal Capacity</h2>
+      <p>
+        1.1. Accessing or using the Platform by any natural person (hereinafter, the <strong>“User”</strong>) constitutes full knowledge, understanding, and
+        express, irrevocable, and unconditional acceptance of each and every clause contained in these Terms and Conditions in accordance with applicable laws
+        and regulations. Consequently, the User may not claim ignorance thereof under any circumstances. If you do not agree with any provision herein, you
+        must refrain from accessing, registering, or using the Service.
+      </p>
+      <p>
+        1.2. The Platform is intended solely for natural persons aged eighteen (18) years or older with full legal capacity to enter into binding contracts
+        under Argentine law, or legally emancipated minors or minors expressly authorized by their parents or legal guardians.
+      </p>
+
+      <h2 id="en-2">2. Account Registration, Credentials, and Security</h2>
+      <p>
+        2.1. The User may utilize local features without prior registration or create an authenticated account via third-party provider (Google OAuth),
+        email address, or unique username (<code>@nickname</code>) mandatorily paired with a password of at least eight (8) characters, cryptographically
+        managed through Firebase Authentication.
+      </p>
+      <p>
+        2.2. The User undertakes to provide truthful, accurate, and up-to-date information and assumes sole responsibility for safeguarding access credentials
+        and shared trip room invitation codes (<code>XXXX-XXXX</code>). Any action performed under the account shall be presumed to have been executed by its
+        holder, who must immediately report any unauthorized access to <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a>.
+      </p>
+      <p>
+        2.3. The Operator reserves the absolute right to restrict, suspend, or terminate any duplicate, fraudulent, unauthorized automated account, or any
+        account violating these Terms and Conditions, without liability or compensation.
+      </p>
+
+      <h2 id="en-3">3. Description of the Service, Informational Nature, and Newbery AI Assistant</h2>
+      <p>
+        3.1. Plux is a personal and collaborative travel organization tool enabling itinerary drafting, destination logging, group expense settlement,
+        personal voucher vault storage, route mapping, and interaction with the artificial intelligence assistant <strong>Newbery</strong>.
+      </p>
+      <p>
+        3.2. The Operator is not a travel agency, tour operator, carrier, accommodation provider, financial institution, or commercial intermediary. Cost
+        estimates, currency conversions, schedules, weather forecasts, safety alerts, map routes, and distance calculations (including public routing servers
+        such as OSRM) are strictly informational. The User remains solely responsible for verifying official requirements directly with carriers, hotels,
+        customs, health, and immigration authorities.
+      </p>
+      <p>
+        3.3. Unauthenticated visitors are granted a limited trial quota (two messages) for <strong>Newbery</strong>, after which free sign-in or registration
+        is required to protect operational integrity and API compute quotas. AI-generated outputs may contain inaccuracies or outdated information and never
+        constitute legal, medical, tax, immigration, or binding contractual advice.
+      </p>
+
+      <h2 id="en-4">4. Prohibited Activities and System Integrity</h2>
+      <p>
+        Users are strictly prohibited from: (a) using the Platform for unlawful, defamatory, or fraudulent purposes; (b) executing automated bulk requests,
+        scraping, denial-of-service attacks, or circumventing rate limits; (c) attempting unauthorized access to private trip rooms, third-party accounts,
+        or restricted databases; (d) uploading malware or illegal content; and (e) harassing other users in shared rooms or messaging features.
+      </p>
+
+      <h2 id="en-5">5. Intellectual Property and Free Software License (GNU AGPL-3.0)</h2>
+      <p>
+        5.1. Plux source code is licensed under the <strong>GNU Affero General Public License v3.0 (GNU AGPL-3.0)</strong>, preserving user freedoms to run,
+        study, modify, and redistribute network-modified versions under the terms of said license.
+      </p>
+      <p>
+        5.2. Trademarks, trade names, and distinctive signs (including <strong>Nibecar Cofeben</strong>, <strong>Plux</strong>, and <strong>Newbery</strong>)
+        belong to their respective owners. The User retains ownership over itineraries, texts, photographs, and vouchers voluntarily uploaded, granting solely
+        the technical license required to store, synchronize, and display them within the User’s private or shared trips.
+      </p>
+
+      <h2 id="en-6">6. Privacy Policy: Data Collected and Processing Purposes</h2>
+      <ul>
+        <li><strong>Identification and authentication data:</strong> email address, <code>@nickname</code>, unique user ID (UID), display name, and optional profile photo.</li>
+        <li><strong>User-generated content:</strong> itineraries, destinations, dates, notes, group expenses, direct or room chat messages, and voucher files uploaded to the personal vault.</li>
+        <li><strong>AI assistant queries:</strong> messages sent to Newbery and minimal trip context strictly required to generate responses or edit itineraries upon request.</li>
+        <li><strong>Technical, security, and performance data:</strong> transient IP addresses processed at the network edge for rate limiting and abuse prevention, user agent, screen width, Web Vitals telemetry (LCP, CLS, INP), and error diagnostics.</li>
+      </ul>
+
+      <h2 id="en-7">7. Legal Basis, Consent, and Data Protection Framework (Law No. 25,326)</h2>
+      <p>
+        Personal data processing complies strictly with Argentine <strong>Personal Data Protection Law No. 25,326</strong>, Regulatory Decree No. 1558/2001,
+        and resolutions issued by the Argentine Agency for Access to Public Information (AAIP). By registering or using the Platform, the User grants free,
+        express, and informed consent for data processing solely for the purposes stated herein. The Controller never sells or rents personal data to third parties.
+      </p>
+
+      <h2 id="en-8">8. International Data Transfers and Technology Subprocessors</h2>
+      <p>
+        The User expressly acknowledges and consents that, solely to provide cloud persistence, authentication, media storage, edge security, and AI
+        inference, data may be processed and stored on servers located in the <strong>United States of America</strong> and global edge nodes operated by:
+      </p>
+      <ul>
+        <li><strong>Google LLC (Firebase):</strong> Firebase Authentication, Cloud Firestore, Realtime Database, and Hosting.</li>
+        <li><strong>Cloudflare, Inc.:</strong> Content Delivery Network (CDN), compression, DDoS mitigation, rate limiting (WAF / Cache API), and serverless Workers.</li>
+        <li><strong>Cloudinary Ltd.:</strong> storage and delivery of profile pictures, trip logs, and voucher attachments.</li>
+        <li><strong>AI model inference providers:</strong> such as Groq, Google Gemini, OpenAI, Mistral, OpenRouter, DeepSeek, or Nvidia NIM, exclusively when the User sends messages to Newbery.</li>
+        <li><strong>Web performance telemetry:</strong> aggregated web vitals and navigation analytics (Page Pulse / Supabase).</li>
+      </ul>
+
+      <h2 id="en-9">9. Local Storage, Offline-First Caching, and Data Retention</h2>
+      <p>
+        9.1. Plux uses an <em>offline-first</em> architecture storing trip copies in browser storage (<code>localStorage</code>, <code>sessionStorage</code>,
+        <code>IndexedDB</code>, and Service Worker caches). On iOS Safari devices not installed as a Home Screen PWA, the operating system may purge local
+        storage after seven (7) days of inactivity; Users are advised to install the PWA or sync trips to an authenticated account.
+      </p>
+      <p>
+        9.2. Account data is retained while the account remains active or until deletion is requested. Deleting a trip, vault file, or requesting full account
+        termination removes associated records from the device, Firebase databases, and triggers asset deletion in Cloudinary.
+      </p>
+
+      <h2 id="en-10">10. Data Subject Rights and Supervisory Authority (AAIP)</h2>
+      <p>
+        Data subjects may exercise free of charge the right of access at intervals of not less than six (6) months (unless a legitimate interest is shown
+        pursuant to Section 14(3) of Law No. 25,326), as well as rectification, updating, confidentiality, and deletion (Section 16) by writing to
+        <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a>.
+      </p>
+      <div class="legal-notice">
+        <strong>MANDATORY NOTICE — SUPERVISORY AUTHORITY IN ARGENTINA (AAIP Resolution No. 14/2018):</strong><br>
+        “The <strong>AGENCY FOR ACCESS TO PUBLIC INFORMATION (AAIP)</strong>, in its capacity as Supervisory Authority of Law No. 25,326, has the authority
+        to handle complaints and claims filed by individuals whose rights are affected by non-compliance with applicable personal data protection regulations.”
+      </div>
+
+      <h2 id="en-11">11. Disclaimer of Warranties, Limitation of Liability, and External Links</h2>
+      <p>
+        The Platform is provided “as is” and “as available”. To the maximum extent permitted by law, the Operator disclaims any warranty of uninterrupted or
+        error-free availability and shall not be liable for direct or indirect damages, loss of profits, unsynchronized local data loss, network failures,
+        force majeure, or third-party service outages. External links are provided solely for reference without endorsement or liability.
+      </p>
+
+      <h2 id="en-12">12. Amendments, Applicable Law, Jurisdiction, and Contact Channels</h2>
+      <p>
+        12.1. The Operator reserves the right to amend these Terms and Conditions at any time by publishing the updated text at this URL. Continued use
+        constitutes binding acceptance of such amendments.
+      </p>
+      <p>
+        12.2. These Terms and Conditions are governed exclusively by the laws of the Argentine Republic. Any dispute shall be submitted to the competent
+        Ordinary Courts seated in the Autonomous City of Buenos Aires, waiving any other venue, except where mandatory consumer protection laws dictate otherwise.
+      </p>
+      <p>
+        12.3. <strong>Official Contact Channels (Nibecar Cofeben):</strong><br>
+        Privacy, personal data &amp; account deletion: <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a><br>
+        Technical support &amp; security incidents: <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a><br>
+        General &amp; institutional inquiries: <a href="mailto:contact@nibecarcofeben.com">contact@nibecarcofeben.com</a>
+      </p>
+    </article>
+
+    <!-- ==================== FRANÇAIS ==================== -->
+    <article class="legal-doc" data-lang="fr" hidden>
+      <div class="doc-header">
+        <p class="doc-kicker">Document Juridique Contraignant · République Argentine</p>
+        <h1>Conditions Générales d'Utilisation et Politique de Confidentialité</h1>
+        <p class="doc-meta">
+          Responsable : <strong>Nibecar Cofeben</strong> · Siège : Ville Autonome de Buenos Aires, République Argentine ·
+          Plateforme : <code>plux.nibecarcofeben.com</code> · En vigueur : 2026
+        </p>
+      </div>
+
+      <p>
+        Le présent instrument définit les Conditions Générales d'Utilisation et la Politique de Confidentialité et de Protection des Données Personnelles
+        (ci-après les <strong>« Conditions Générales »</strong>) régissant l'accès, la navigation, l'inscription et l'utilisation de la plateforme numérique
+        <strong>Plux</strong> (accessible à l'adresse <code>https://plux.nibecarcofeben.com</code>, ses sous-domaines, ses applications Web progressives
+        [PWA], ses applications mobiles associées et l'assistant conversationnel <strong>Newbery</strong>, ci-après la <strong>« Plateforme »</strong> ou le
+        <strong>« Service »</strong>), exploitée et administrée par <strong>Nibecar Cofeben</strong> (ci-après le <strong>« Responsable »</strong>), domicilié
+        dans la Ville Autonome de Buenos Aires, République Argentine.
+      </p>
+
+      <nav class="toc" aria-label="Sommaire">
+        <p class="toc-title">Table des Clauses</p>
+        <ol>
+          <li><a href="#fr-1">Acceptation et Capacité Juridique</a></li>
+          <li><a href="#fr-2">Inscription, Identifiants et Sécurité</a></li>
+          <li><a href="#fr-3">Nature du Service et Assistant Newbery</a></li>
+          <li><a href="#fr-4">Activités Interdites</a></li>
+          <li><a href="#fr-5">Propriété Intellectuelle et Licence GNU AGPL-3.0</a></li>
+          <li><a href="#fr-6">Données Collectées et Finalités</a></li>
+          <li><a href="#fr-7">Base Légale et Loi N° 25.326</a></li>
+          <li><a href="#fr-8">Transfert International et Sous-traitants</a></li>
+          <li><a href="#fr-9">Stockage Local, Cache et Conservation</a></li>
+          <li><a href="#fr-10">Droits de la Personne et Autorité de Contrôle</a></li>
+          <li><a href="#fr-11">Limitation de Responsabilité</a></li>
+          <li><a href="#fr-12">Modifications, Juridiction et Contact</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="fr-1">1. Acceptation et Capacité Juridique de l'Utilisateur</h2>
+      <p>
+        1.1. L'utilisation de la Plateforme par toute personne physique (ci-après l'<strong>« Utilisateur »</strong>) emporte la connaissance pleine et entière
+        et l'acceptation expresse, irrévocable et sans réserve de l'ensemble des présentes Conditions Générales. L'Utilisateur ne pourra en aucun cas invoquer
+        l'ignorance de celles-ci. En cas de désaccord, l'Utilisateur doit s'abstenir d'accéder au Service ou de l'utiliser.
+      </p>
+      <p>
+        1.2. La Plateforme s'adresse exclusivement aux personnes majeures (18 ans révolus) disposant de la pleine capacité juridique de contracter selon le
+        droit argentin, ou aux mineurs émancipés ou dûment autorisés par leurs représentants légaux.
+      </p>
+
+      <h2 id="fr-2">2. Inscription, Identifiants et Sécurité du Compte</h2>
+      <p>
+        2.1. L'Utilisateur peut recourir à certaines fonctionnalités locales sans inscription préalable ou créer un compte authentifié via Google OAuth, adresse
+        électronique ou identifiant unique (<code>@nickname</code>) obligatoirement assorti d'un mot de passe d'au moins huit (8) caractères géré par Firebase
+        Authentication.
+      </p>
+      <p>
+        2.2. L'Utilisateur s'engage à fournir des informations exactes et assume l'entière responsabilité de la confidentialité de ses identifiants et des
+        codes d'invitation aux salons de voyage (<code>XXXX-XXXX</code>). Tout accès non autorisé doit être signalé sans délai à
+        <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a>.
+      </p>
+      <p>
+        2.3. Le Responsable se réserve le droit de restreindre, suspendre ou clôturer sans préavis tout compte frauduleux, automatisé sans autorisation ou
+        contraire aux présentes Conditions Générales, sans indemnité.
+      </p>
+
+      <h2 id="fr-3">3. Description du Service, Caractère Informatif et Assistant Newbery</h2>
+      <p>
+        3.1. Plux est un outil d'organisation personnelle et collaborative de voyages permettant de structurer des itinéraires, gérer des budgets de groupe,
+        conserver des justificatifs dans un coffre-fort numérique, consulter des cartes et interagir avec l'assistant d'intelligence artificielle
+        <strong>Newbery</strong>.
+      </p>
+      <p>
+        3.2. Le Responsable n'est ni une agence de voyages, ni un transporteur, ni un établissement financier. Les estimations tarifaires, conversions de
+        devises, prévisions météorologiques, itinéraires routiers (y compris OSRM) et alertes ont une valeur purement indicative. Il incombe exclusivement à
+        l'Utilisateur de vérifier les conditions officielles auprès des transporteurs, hébergeurs et autorités douanières ou migratoires.
+      </p>
+      <p>
+        3.3. Les visiteurs non authentifiés bénéficient d'un quota d'essai limité à deux (2) messages auprès de <strong>Newbery</strong>, l'authentification
+        gratuite étant ensuite requise pour préserver les quotas de calcul. Les réponses générées par IA peuvent comporter des erreurs et ne sauraient
+        constituer un conseil juridique, médical, fiscal ou contractuel.
+      </p>
+
+      <h2 id="fr-4">4. Activités Interdites et Intégrité du Système</h2>
+      <p>
+        Il est strictement interdit à l'Utilisateur : (a) d'utiliser le Service à des fins illicites ou frauduleuses ; (b) d'exécuter des requêtes
+        automatisées massives, du scraping, des attaques par déni de service ou de contourner les mécanismes de limitation de débit ; (c) de tenter d'accéder
+        sans autorisation à des salons privés ou bases de données restreintes ; (d) de téléverser des logiciels malveillants ; et (e) de harceler d'autres
+        utilisateurs.
+      </p>
+
+      <h2 id="fr-5">5. Propriété Intellectuelle et Licence Libre (GNU AGPL-3.0)</h2>
+      <p>
+        5.1. Le code source de Plux est publié sous licence <strong>GNU Affero General Public License v3.0 (GNU AGPL-3.0)</strong>, garantissant les libertés
+        d'utilisation, d'étude, de modification et de redistribution en réseau conformément aux dispositions officielles de cette licence.
+      </p>
+      <p>
+        5.2. Les marques et dénominations <strong>Nibecar Cofeben</strong>, <strong>Plux</strong> et <strong>Newbery</strong> demeurent la propriété de
+        leurs titulaires. L'Utilisateur conserve tous ses droits sur ses itinéraires, textes et justificatifs, n'accordant que l'autorisation technique
+        nécessaire à leur hébergement et affichage.
+      </p>
+
+      <h2 id="fr-6">6. Politique de Confidentialité : Données Collectées et Finalités</h2>
+      <ul>
+        <li><strong>Données d'identification :</strong> adresse e-mail, <code>@nickname</code>, identifiant UID, nom affiché et photo de profil facultative.</li>
+        <li><strong>Contenu de l'Utilisateur :</strong> itinéraires, destinations, dates, notes, dépenses partagées, messages de discussion et fichiers/vouchers déposés dans le coffre-fort.</li>
+        <li><strong>Requêtes à l'assistant IA :</strong> messages adressés à Newbery et contexte minimal du voyage nécessaire à la génération de la réponse.</li>
+        <li><strong>Données techniques et de performance :</strong> adresse IP transitoire traitée en périphérie réseau pour la prévention des abus, agent utilisateur, métriques Web Vitals (LCP, CLS, INP) et journaux d'erreurs.</li>
+      </ul>
+
+      <h2 id="fr-7">7. Base Légale, Consentement et Loi Argentine N° 25.326</h2>
+      <p>
+        Le traitement des données personnelles est régi par la <strong>Loi N° 25.326 de Protection des Données Personnelles</strong> de la République Argentine
+        et son Décret d'application N° 1558/2001. En utilisant la Plateforme, l'Utilisateur donne son consentement libre, exprès et éclairé au traitement de
+        ses données aux seules fins exposées ici. Le Responsable ne vend ni ne loue jamais de données personnelles.
+      </p>
+
+      <h2 id="fr-8">8. Transfert International de Données et Sous-traitants Technologiques</h2>
+      <p>
+        L'Utilisateur reconnaît et accepte expressément que, pour assurer l'hébergement, l'authentification, le stockage multimédia, la sécurité et
+        l'inférence IA, ses données peuvent être traitées sur des serveurs situés aux <strong>États-Unis d'Amérique</strong> par les prestataires suivants :
+      </p>
+      <ul>
+        <li><strong>Google LLC (Firebase) :</strong> Firebase Authentication, Cloud Firestore, Realtime Database et Hosting.</li>
+        <li><strong>Cloudflare, Inc. :</strong> réseau CDN, compression, protection DDoS, limitation de débit (WAF / Cache API) et Workers.</li>
+        <li><strong>Cloudinary Ltd. :</strong> stockage et diffusion des images de profil et pièces jointes de justificatifs.</li>
+        <li><strong>Fournisseurs de modèles d'IA :</strong> Groq, Google Gemini, OpenAI, Mistral, OpenRouter, DeepSeek ou Nvidia NIM, uniquement lors de l'envoi de requêtes à Newbery.</li>
+        <li><strong>Télémétrie technique :</strong> suivi agrégé des performances Web (Page Pulse / Supabase).</li>
+      </ul>
+
+      <h2 id="fr-9">9. Stockage Local, Cache Hors-Ligne et Conservation</h2>
+      <p>
+        9.1. Plux adopte une architecture <em>offline-first</em> conservant des copies locales dans le navigateur (<code>localStorage</code>,
+        <code>IndexedDB</code>, Service Worker). Sur iOS Safari sans installation en tant que PWA sur l'écran d'accueil, le système peut effacer le stockage
+        local après sept (7) jours d'inactivité.
+      </p>
+      <p>
+        9.2. Les données sont conservées tant que le compte est actif ou jusqu'à demande de suppression. La suppression d'un voyage, d'un justificatif ou du
+        compte entraîne l'effacement des enregistrements sur l'appareil, dans Firebase et la suppression des fichiers associés sur Cloudinary.
+      </p>
+
+      <h2 id="fr-10">10. Droits de l'Utilisateur et Autorité de Contrôle (AAIP)</h2>
+      <p>
+        Conformément aux articles 14 et 16 de la Loi N° 25.326, le titulaire des données peut exercer gratuitement son droit d'accès (à intervalles d'au
+        moins six mois), de rectification, de mise à jour ou de suppression en écrivant à
+        <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a>.
+      </p>
+      <div class="legal-notice">
+        <strong>MENTION OBLIGATOIRE — AUTORITÉ DE CONTRÔLE EN ARGENTINE (Résolution AAIP N° 14/2018) :</strong><br>
+        « L'<strong>AGENCE D'ACCÈS À L'INFORMATION PUBLIQUE (AAIP)</strong>, en sa qualité d'Organe de Contrôle de la Loi N° 25.326, est habilitée à traiter
+        les plaintes et réclamations déposées par toute personne lésée dans ses droits en raison d'un manquement aux règles relatives à la protection des
+        données personnelles. »
+      </div>
+
+      <h2 id="fr-11">11. Exclusion de Garantie, Limitation de Responsabilité et Liens Externes</h2>
+      <p>
+        La Plateforme est fournie « en l'état ». Dans toute la mesure permise par la loi, le Responsable exclut toute garantie de disponibilité continue et
+        décline toute responsabilité en cas de dommages directs ou indirects, perte de données locales non synchronisées, défaillances réseau ou force majeure.
+      </p>
+
+      <h2 id="fr-12">12. Modifications, Droit Applicable, Juridiction et Contact</h2>
+      <p>
+        12.1. Le Responsable peut modifier les présentes Conditions à tout moment par publication à cette adresse.
+      </p>
+      <p>
+        12.2. Les présentes Conditions sont régies par le droit de la République Argentine. Tout litige relève des Tribunaux Ordinaires compétents de la Ville
+        Autonome de Buenos Aires, sous réserve des dispositions impératives du droit de la consommation.
+      </p>
+      <p>
+        12.3. <strong>Contacts officiels (Nibecar Cofeben) :</strong><br>
+        Confidentialité, données personnelles et suppression : <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a><br>
+        Support technique et sécurité : <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a><br>
+        Demandes générales : <a href="mailto:contact@nibecarcofeben.com">contact@nibecarcofeben.com</a>
+      </p>
+    </article>
+
+    <!-- ==================== DEUTSCH ==================== -->
+    <article class="legal-doc" data-lang="de" hidden>
+      <div class="doc-header">
+        <p class="doc-kicker">Verbindliches Rechtsdokument · Argentinische Republik</p>
+        <h1>Allgemeine Nutzungsbedingungen und Datenschutzerklärung</h1>
+        <p class="doc-meta">
+          Verantwortlicher: <strong>Nibecar Cofeben</strong> · Sitz: Autonome Stadt Buenos Aires, Argentinische Republik ·
+          Plattform: <code>plux.nibecarcofeben.com</code> · Stand: 2026
+        </p>
+      </div>
+
+      <p>
+        Dieses Dokument regelt die Allgemeinen Nutzungsbedingungen sowie die Datenschutzerklärung (nachfolgend die <strong>„Nutzungsbedingungen“</strong>)
+        für den Zugriff, die Registrierung und die Nutzung der digitalen Plattform <strong>Plux</strong> (abrufbar unter
+        <code>https://plux.nibecarcofeben.com</code>, deren Subdomains, Progressive Web Apps [PWA], zugehörigen mobilen Anwendungen sowie des
+        KI-Assistenten <strong>Newbery</strong>, gemeinsam die <strong>„Plattform“</strong> oder der <strong>„Dienst“</strong>), betrieben von
+        <strong>Nibecar Cofeben</strong> (nachfolgend der <strong>„Betreiber“</strong> oder <strong>„Verantwortliche“</strong>) mit Sitz in der Autonomen
+        Stadt Buenos Aires, Argentinische Republik.
+      </p>
+
+      <nav class="toc" aria-label="Inhaltsverzeichnis">
+        <p class="toc-title">Inhaltsverzeichnis</p>
+        <ol>
+          <li><a href="#de-1">Annahme und Geschäftsfähigkeit</a></li>
+          <li><a href="#de-2">Registrierung, Zugangsdaten und Sicherheit</a></li>
+          <li><a href="#de-3">Leistungsbeschreibung und KI-Assistent Newbery</a></li>
+          <li><a href="#de-4">Unzulässige Handlungen</a></li>
+          <li><a href="#de-5">Geistiges Eigentum und GNU AGPL-3.0</a></li>
+          <li><a href="#de-6">Erhobene Daten und Verarbeitungszwecke</a></li>
+          <li><a href="#de-7">Rechtsgrundlage und Gesetz Nr. 25.326</a></li>
+          <li><a href="#de-8">Internationale Datenübermittlung</a></li>
+          <li><a href="#de-9">Lokale Speicherung, Caching und Löschung</a></li>
+          <li><a href="#de-10">Betroffenenrechte und Aufsichtsbehörde</a></li>
+          <li><a href="#de-11">Haftungsbeschränkung</a></li>
+          <li><a href="#de-12">Änderungen, Gerichtsstand und Kontakt</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="de-1">1. Annahme und Geschäftsfähigkeit des Nutzers</h2>
+      <p>
+        1.1. Durch den Zugriff auf die Plattform oder deren Nutzung erklärt jede natürliche Person (nachfolgend der <strong>„Nutzer“</strong>) ihre
+        vollständige Kenntnis sowie die ausdrückliche, unwiderrufliche und vorbehaltlose Annahme sämtlicher Bestimmungen dieser Nutzungsbedingungen. Bei
+        Nichteinverständnis ist die Nutzung unverzüglich einzustellen.
+      </p>
+      <p>
+        1.2. Der Dienst richtet sich ausschließlich an volljährige Personen (mindestens 18 Jahre) mit voller Geschäftsfähigkeit nach argentinischem Recht
+        oder an gesetzlich vertretene bzw. ermächtigte Minderjährige.
+      </p>
+
+      <h2 id="de-2">2. Kontoregistrierung, Zugangsdaten und Sicherheit</h2>
+      <p>
+        2.1. Bestimmte lokale Funktionen stehen ohne Registrierung zur Verfügung. Authentifizierte Konten können über Google OAuth, E-Mail-Adresse oder
+        einen Benutzernamen (<code>@nickname</code>) mit einem zwingenden Passwort von mindestens acht (8) Zeichen über Firebase Authentication erstellt werden.
+      </p>
+      <p>
+        2.2. Der Nutzer verpflichtet sich zur Geheimhaltung seiner Zugangsdaten und Raum-Einladungscodes (<code>XXXX-XXXX</code>) und hat jeden
+        unbefugten Zugriff unverzüglich an <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a> zu melden.
+      </p>
+      <p>
+        2.3. Der Betreiber behält sich das Recht vor, betrügerische, unbefugt automatisierte oder regelwidrige Konten ohne Vorankündigung und ohne
+        Entschädigungspflicht zu sperren oder zu löschen.
+      </p>
+
+      <h2 id="de-3">3. Leistungsbeschreibung, Informationscharakter und Assistent Newbery</h2>
+      <p>
+        3.1. Plux ist ein Werkzeug zur persönlichen und gemeinschaftlichen Reiseplanung (Reisepläne, Gruppenfinanzen, Dokumenten-Tresor, Kartenansicht und
+        KI-Assistent <strong>Newbery</strong>).
+      </p>
+      <p>
+        3.2. Der Betreiber ist weder Reisebüro noch Beförderungsunternehmen, Hotelbetrieb oder Finanzinstitut. Kostenprognosen, Währungsumrechnungen,
+        Wetterdaten und Routenberechnungen (einschließlich OSRM) dienen ausschließlich der Orientierung. Offizielle Vorgaben sind stets direkt bei
+        Fluggesellschaften, Behörden und Anbietern zu prüfen.
+      </p>
+      <p>
+        3.3. Nicht angemeldete Besucher erhalten ein Testkontingent von zwei (2) Nachrichten an <strong>Newbery</strong>; darüber hinaus ist zur Wahrung der
+        Systemkapazität eine kostenlose Anmeldung erforderlich. KI-Antworten können Fehler enthalten und stellen keine Rechts-, Steuer- oder Vertragsberatung dar.
+      </p>
+
+      <h2 id="de-4">4. Unzulässige Handlungen und Systemsicherheit</h2>
+      <p>
+        Untersagt sind insbesondere: (a) rechtswidrige oder betrügerische Nutzung; (b) automatisierte Massenanfragen, Scraping, DoS-Angriffe oder
+        Umgehung von Rate-Limits; (c) unbefugter Zugriff auf fremde Reiseräume oder Datenbanken; (d) Hochladen von Schadsoftware; sowie (e) Belästigung
+        anderer Nutzer.
+      </p>
+
+      <h2 id="de-5">5. Geistiges Eigentum und Freie-Software-Lizenz (GNU AGPL-3.0)</h2>
+      <p>
+        5.1. Der Quellcode von Plux steht unter der Lizenz <strong>GNU Affero General Public License v3.0 (GNU AGPL-3.0)</strong>.
+      </p>
+      <p>
+        5.2. Marken und Kennzeichen (<strong>Nibecar Cofeben</strong>, <strong>Plux</strong>, <strong>Newbery</strong>) verbleiben bei ihren Inhabern. Der
+        Nutzer behält alle Rechte an seinen hochgeladenen Inhalten und räumt lediglich das für Speicherung und Synchronisation erforderliche Nutzungsrecht ein.
+      </p>
+
+      <h2 id="de-6">6. Datenschutzerklärung: Erhobene Daten und Zwecke</h2>
+      <ul>
+        <li><strong>Identifikationsdaten:</strong> E-Mail-Adresse, <code>@nickname</code>, Benutzer-ID (UID), Anzeigename und optionales Profilbild.</li>
+        <li><strong>Nutzerinhalte:</strong> Reisepläne, Ziele, Daten, Notizen, Gruppenausgaben, Chat-Nachrichten sowie hochgeladene Belege/Voucher.</li>
+        <li><strong>KI-Anfragen:</strong> an Newbery gesendete Nachrichten und minimal erforderlicher Reisekontext.</li>
+        <li><strong>Technische Daten:</strong> vorübergehende IP-Adresse am Netzwerkrand zur Missbrauchsabwehr, User-Agent, Web-Vitals-Metriken (LCP, CLS, INP) und Fehlerprotokolle.</li>
+      </ul>
+
+      <h2 id="de-7">7. Rechtsgrundlage, Einwilligung und Argentinisches Gesetz Nr. 25.326</h2>
+      <p>
+        Die Datenverarbeitung erfolgt gemäß dem argentinischen <strong>Datenschutzgesetz Nr. 25.326</strong> und der Durchführungsverordnung Nr. 1558/2001.
+        Mit der Registrierung oder Nutzung erteilt der Nutzer seine freie, ausdrückliche und informierte Einwilligung. Ein Verkauf oder eine Vermietung
+        personenbezogener Daten findet nicht statt.
+      </p>
+
+      <h2 id="de-8">8. Internationale Datenübermittlung und Auftragsverarbeiter</h2>
+      <p>
+        Der Nutzer willigt ausdrücklich ein, dass Daten zur Bereitstellung von Cloud-Speicher, Authentifizierung, Medienverwaltung, Sicherheit und
+        KI-Inferenz auf Servern in den <strong>Vereinigten Staaten von Amerika</strong> verarbeitet werden durch:
+      </p>
+      <ul>
+        <li><strong>Google LLC (Firebase):</strong> Authentication, Cloud Firestore, Realtime Database und Hosting.</li>
+        <li><strong>Cloudflare, Inc.:</strong> CDN, Komprimierung, DDoS-Schutz, Rate-Limiting (WAF / Cache API) und Workers.</li>
+        <li><strong>Cloudinary Ltd.:</strong> Speicherung von Profilbildern und Beleg-Anhängen.</li>
+        <li><strong>KI-Modellanbieter:</strong> Groq, Google Gemini, OpenAI, Mistral, OpenRouter, DeepSeek oder Nvidia NIM ausschließlich bei Nutzung von Newbery.</li>
+        <li><strong>Leistungstelemetrie:</strong> aggregierte Web-Performance-Messung (Page Pulse / Supabase).</li>
+      </ul>
+
+      <h2 id="de-9">9. Lokale Speicherung, Offline-Caching und Aufbewahrung</h2>
+      <p>
+        9.1. Plux speichert Kopien im Browser (<code>localStorage</code>, <code>IndexedDB</code>, Service Worker). Unter iOS Safari ohne Installation als
+        Startbildschirm-PWA kann das Betriebssystem lokale Daten nach sieben (7) Tagen Inaktivität löschen.
+      </p>
+      <p>
+        9.2. Bei Löschung einer Reise, einer Datei oder des gesamten Kontos werden die Daten auf dem Gerät, in Firebase sowie die zugehörigen Medien in
+        Cloudinary gelöscht.
+      </p>
+
+      <h2 id="de-10">10. Betroffenenrechte und Aufsichtsbehörde (AAIP)</h2>
+      <p>
+        Betroffene können gemäß Art. 14 und 16 des Gesetzes Nr. 25.326 kostenlos Auskunft (im Abstand von mindestens sechs Monaten), Berichtigung,
+        Aktualisierung oder Löschung unter <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a> verlangen.
+      </p>
+      <div class="legal-notice">
+        <strong>PFLICHTHINWEIS — AUFSICHTSBEHÖRDE IN ARGENTINIEN (AAIP-Entschließung Nr. 14/2018):</strong><br>
+        „Die <strong>AGENTUR FÜR DEN ZUGANG ZU ÖFFENTLICHEN INFORMATIONEN (AAIP)</strong> ist als Kontrollorgan des Gesetzes Nr. 25.326 befugt,
+        Beschwerden und Ansprüche entgegenzunehmen, die von Personen wegen Verletzung geltender Datenschutzvorschriften erhoben werden.“
+      </div>
+
+      <h2 id="de-11">11. Gewährleistungsausschluss und Haftungsbeschränkung</h2>
+      <p>
+        Die Plattform wird „wie besehen“ bereitgestellt. Im gesetzlich zulässigen Umfang übernimmt der Betreiber keine Gewähr für ununterbrochene
+        Verfügbarkeit und haftet nicht für indirekte Schäden, entgangenen Gewinn, Verlust nicht synchronisierter lokaler Daten oder höhere Gewalt.
+      </p>
+
+      <h2 id="de-12">12. Änderungen, Anwendbares Recht, Gerichtsstand und Kontakt</h2>
+      <p>
+        12.1. Änderungen dieser Bedingungen werden unter dieser URL veröffentlicht und gelten bei fortgesetzter Nutzung als angenommen.
+      </p>
+      <p>
+        12.2. Es gilt ausschließlich das Recht der Argentinischen Republik. Ausschließlicher Gerichtsstand sind die ordentlichen Gerichte der Autonomen
+        Stadt Buenos Aires, vorbehaltlich zwingender Verbraucherschutzvorschriften.
+      </p>
+      <p>
+        12.3. <strong>Offizielle Kontaktkanäle (Nibecar Cofeben):</strong><br>
+        Datenschutz &amp; Kontolöschung: <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a><br>
+        Technischer Support &amp; Sicherheit: <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a><br>
+        Allgemeine Anfragen: <a href="mailto:contact@nibecarcofeben.com">contact@nibecarcofeben.com</a>
+      </p>
+    </article>
+
+    <!-- ==================== ITALIANO ==================== -->
+    <article class="legal-doc" data-lang="it" hidden>
+      <div class="doc-header">
+        <p class="doc-kicker">Documento Legale Vincolante · Repubblica Argentina</p>
+        <h1>Termini e Condizioni Generali d'Uso e Informativa sulla Privacy</h1>
+        <p class="doc-meta">
+          Titolare: <strong>Nibecar Cofeben</strong> · Sede: Città Autonoma di Buenos Aires, Repubblica Argentina ·
+          Piattaforma: <code>plux.nibecarcofeben.com</code> · In vigore: 2026
+        </p>
+      </div>
+
+      <p>
+        Il presente documento disciplina i Termini e Condizioni Generali d'Uso e l'Informativa sulla Privacy e Protezione dei Dati Personali
+        (di seguito, i <strong>“Termini e Condizioni”</strong>) applicabili all'accesso, alla navigazione, alla registrazione e all'utilizzo della
+        piattaforma digitale denominata <strong>Plux</strong> (accessibile su <code>https://plux.nibecarcofeben.com</code>, relativi sottodomini, applicazioni
+        web progressive [PWA], applicazioni mobili associate e assistente conversazionale <strong>Newbery</strong>, congiuntamente la
+        <strong>“Piattaforma”</strong> o il <strong>“Servizio”</strong>), gestita da <strong>Nibecar Cofeben</strong> (di seguito, il
+        <strong>“Titolare”</strong>), con sede nella Città Autonoma di Buenos Aires, Repubblica Argentina.
+      </p>
+
+      <nav class="toc" aria-label="Indice">
+        <p class="toc-title">Indice delle Clausole</p>
+        <ol>
+          <li><a href="#it-1">Accettazione e Capacità Giuridica</a></li>
+          <li><a href="#it-2">Registrazione, Credenziali e Sicurezza</a></li>
+          <li><a href="#it-3">Natura del Servizio e Assistente Newbery</a></li>
+          <li><a href="#it-4">Attività Vietate</a></li>
+          <li><a href="#it-5">Proprietà Intellettuale e Licenza GNU AGPL-3.0</a></li>
+          <li><a href="#it-6">Dati Raccolti e Finalità</a></li>
+          <li><a href="#it-7">Base Giuridica e Legge N. 25.326</a></li>
+          <li><a href="#it-8">Trasferimento Internazionale e Fornitori</a></li>
+          <li><a href="#it-9">Archiviazione Locale, Cache e Conservazione</a></li>
+          <li><a href="#it-10">Diritti dell'Interessato e Autorità di Controllo</a></li>
+          <li><a href="#it-11">Limitazione di Responsabilità</a></li>
+          <li><a href="#it-12">Modifiche, Foro Competente e Contatti</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="it-1">1. Accettazione e Capacità Giuridica dell'Utente</h2>
+      <p>
+        1.1. L'accesso o l'utilizzo della Piattaforma da parte di qualsiasi persona fisica (di seguito l'<strong>“Utente”</strong>) comporta la piena
+        conoscenza e l'accettazione espressa, irrevocabile e incondizionata di tutte le clausole dei presenti Termini e Condizioni. In caso di disaccordo,
+        l'Utente è tenuto ad astenersi dall'utilizzare il Servizio.
+      </p>
+      <p>
+        1.2. Il Servizio è riservato esclusivamente a persone maggiorenni (18 anni) dotate di piena capacità giuridica secondo la legge argentina, ovvero a
+        minori emancipati o debitamente autorizzati dai propri rappresentanti legali.
+      </p>
+
+      <h2 id="it-2">2. Registrazione dell'Account, Credenziali e Sicurezza</h2>
+      <p>
+        2.1. L'Utente può utilizzare alcune funzioni locali senza registrazione oppure creare un account autenticato tramite Google OAuth, e-mail o nome
+        utente univoco (<code>@nickname</code>) associato obbligatoriamente a una password di almeno otto (8) caratteri gestita tramite Firebase Authentication.
+      </p>
+      <p>
+        2.2. L'Utente è esclusivo responsabile della custodia delle proprie credenziali e dei codici di invito alle stanze condivise (<code>XXXX-XXXX</code>)
+        e si impegna a segnalare tempestivamente qualsiasi accesso non autorizzato a <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a>.
+      </p>
+      <p>
+        2.3. Il Titolare si riserva il diritto di sospendere o chiudere qualsiasi account duplicato, fraudolento, automatizzato senza autorizzazione o contrario
+        ai presenti Termini, senza alcun diritto a risarcimento.
+      </p>
+
+      <h2 id="it-3">3. Descrizione del Servizio, Natura Informativa e Assistente Newbery</h2>
+      <p>
+        3.1. Plux è uno strumento per l'organizzazione personale e collaborativa di viaggi (itinerari, spese di gruppo, archivio voucher, mappe e assistente
+        di intelligenza artificiale <strong>Newbery</strong>).
+      </p>
+      <p>
+        3.2. Il Titolare non è un'agenzia di viaggi, un vettore, una struttura ricettiva né un istituto finanziario. Stime dei costi, conversioni valutarie,
+        previsioni meteo e percorsi stradali (incluso OSRM) hanno valore puramente indicativo. L'Utente è tenuto a verificare direttamente ogni requisito
+        ufficiale presso vettori e autorità competenti.
+      </p>
+      <p>
+        3.3. I visitatori non autenticati dispongono di una quota di prova di due (2) messaggi verso <strong>Newbery</strong>; successivamente è richiesta
+        l'autenticazione gratuita a tutela delle risorse di calcolo. Le risposte generate dall'IA possono contenere inesattezze e non costituiscono consulenza
+        legale, fiscale o contrattuale.
+      </p>
+
+      <h2 id="it-4">4. Attività Vietate e Integrità del Sistema</h2>
+      <p>
+        È severamente vietato: (a) utilizzare la Piattaforma per scopi illeciti o fraudolenti; (b) eseguire richieste automatizzate massive, scraping, attacchi
+        DoS o eludere i limiti di frequenza; (c) tentare accessi non autorizzati a stanze private o database; (d) caricare codice dannoso; e (e) molestare
+        altri utenti.
+      </p>
+
+      <h2 id="it-5">5. Proprietà Intellettuale e Licenza Software Libero (GNU AGPL-3.0)</h2>
+      <p>
+        5.1. Il codice sorgente di Plux è rilasciato sotto licenza <strong>GNU Affero General Public License v3.0 (GNU AGPL-3.0)</strong>.
+      </p>
+      <p>
+        5.2. I marchi e segni distintivi (<strong>Nibecar Cofeben</strong>, <strong>Plux</strong>, <strong>Newbery</strong>) appartengono ai rispettivi
+        titolari. L'Utente conserva la titolarità dei propri itinerari e documenti, concedendo esclusivamente l'autorizzazione tecnica necessaria
+        all'archiviazione e alla sincronizzazione.
+      </p>
+
+      <h2 id="it-6">6. Informativa sulla Privacy: Dati Raccolti e Finalità</h2>
+      <ul>
+        <li><strong>Dati identificativi:</strong> indirizzo e-mail, <code>@nickname</code>, identificativo UID, nome visualizzato e foto profilo facoltativa.</li>
+        <li><strong>Contenuti dell'Utente:</strong> itinerari, destinazioni, date, note, spese di gruppo, messaggi di chat e file/voucher caricati nell'archivio personale.</li>
+        <li><strong>Richieste all'assistente IA:</strong> messaggi inviati a Newbery e contesto minimo di viaggio necessario per generare la risposta.</li>
+        <li><strong>Dati tecnici e prestazionali:</strong> indirizzo IP transitorio elaborato sul bordo della rete per prevenzione abusi, user agent, metriche Web Vitals (LCP, CLS, INP) e log di errore.</li>
+      </ul>
+
+      <h2 id="it-7">7. Base Giuridica, Consenso e Legge Argentina N. 25.326</h2>
+      <p>
+        Il trattamento dei dati personali avviene in conformità alla <strong>Legge Argentina N. 25.326 sulla Protezione dei Dati Personali</strong> e al
+        Decreto Regolamentare N. 1558/2001. Utilizzando la Piattaforma, l'Utente presta consenso libero, espresso e informato. Il Titolare non vende né cede
+        a terzi i dati personali.
+      </p>
+
+      <h2 id="it-8">8. Trasferimento Internazionale di Dati e Fornitori Tecnologici</h2>
+      <p>
+        L'Utente acconsente espressamente al trattamento dei dati su server situati negli <strong>Stati Uniti d'America</strong> per finalità di hosting,
+        autenticazione, archiviazione multimediale, sicurezza perimetrale e inferenza IA attraverso i seguenti fornitori:
+      </p>
+      <ul>
+        <li><strong>Google LLC (Firebase):</strong> Authentication, Cloud Firestore, Realtime Database e Hosting.</li>
+        <li><strong>Cloudflare, Inc.:</strong> CDN, compressione, protezione DDoS, rate limiting (WAF / Cache API) e Workers.</li>
+        <li><strong>Cloudinary Ltd.:</strong> archiviazione di immagini profilo e allegati dei voucher.</li>
+        <li><strong>Fornitori di modelli IA:</strong> Groq, Google Gemini, OpenAI, Mistral, OpenRouter, DeepSeek o Nvidia NIM esclusivamente per i messaggi inviati a Newbery.</li>
+        <li><strong>Telemetria tecnica:</strong> metriche aggregate di prestazione web (Page Pulse / Supabase).</li>
+      </ul>
+
+      <h2 id="it-9">9. Archiviazione Locale, Cache Offline-First e Conservazione</h2>
+      <p>
+        9.1. Plux utilizza un'architettura <em>offline-first</em> che salva copie locali nel browser (<code>localStorage</code>, <code>IndexedDB</code>,
+        Service Worker). Su iOS Safari senza installazione PWA nella schermata Home, il sistema operativo può eliminare i dati locali dopo sette (7) giorni
+        di inattività.
+      </p>
+      <p>
+        9.2. L'eliminazione di un viaggio, di un file o la richiesta di chiusura dell'account comporta la cancellazione dei dati dal dispositivo, da Firebase
+        e la rimozione delle risorse multimediali associate su Cloudinary.
+      </p>
+
+      <h2 id="it-10">10. Diritti dell'Interessato e Autorità di Controllo (AAIP)</h2>
+      <p>
+        Ai sensi degli artt. 14 e 16 della Legge N. 25.326, l'interessato può esercitare gratuitamente il diritto di accesso (a intervalli non inferiori a
+        sei mesi), rettifica, aggiornamento o cancellazione scrivendo a <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a>.
+      </p>
+      <div class="legal-notice">
+        <strong>AVVISO OBBLIGATORIO — AUTORITÀ DI CONTROLLO IN ARGENTINA (Risoluzione AAIP N. 14/2018):</strong><br>
+        “L'<strong>AGENZIA PER L'ACCESSO ALLE INFORMAZIONI PUBBLICHE (AAIP)</strong>, in qualità di Organo di Controllo della Legge N. 25.326, ha il
+        compito di ricevere ed esaminare le denunce e i reclami presentati da chiunque ritenga lesi i propri diritti per violazione della normativa vigente
+        in materia di protezione dei dati personali.”
+      </div>
+
+      <h2 id="it-11">11. Esclusione di Garanzie e Limitazione di Responsabilità</h2>
+      <p>
+        La Piattaforma è fornita “così com'è”. Nei limiti massimi consentiti dalla legge, il Titolare non garantisce la continuità ininterrotta del Servizio
+        e non risponde per danni diretti o indiretti, perdita di dati locali non sincronizzati, guasti di rete o cause di forza maggiore.
+      </p>
+
+      <h2 id="it-12">12. Modifiche, Legge Applicabile, Foro Competente e Contatti</h2>
+      <p>
+        12.1. Le eventuali modifiche saranno pubblicate a questo indirizzo e si intenderanno accettate con la prosecuzione dell'uso.
+      </p>
+      <p>
+        12.2. I presenti Termini sono regolati dalle leggi della Repubblica Argentina. Ogni controversia sarà devoluta ai Tribunali Ordinari competenti della
+        Città Autonoma di Buenos Aires, fatte salve le norme inderogabili a tutela dei consumatori.
+      </p>
+      <p>
+        12.3. <strong>Canali ufficiali di contatto (Nibecar Cofeben):</strong><br>
+        Privacy, dati personali e cancellazione account: <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a><br>
+        Supporto tecnico e sicurezza: <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a><br>
+        Richieste generali: <a href="mailto:contact@nibecarcofeben.com">contact@nibecarcofeben.com</a>
+      </p>
+    </article>
+
+    <footer class="legal-footer">
+      &copy; 2026 <strong>Nibecar Cofeben</strong> · Plux (<code>plux.nibecarcofeben.com</code>) · Buenos Aires, Argentina ·
+      Software libre / Free Software: <strong>GNU AGPL-3.0</strong> ·
+      <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a> ·
+      <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a> ·
+      <a href="mailto:contact@nibecarcofeben.com">contact@nibecarcofeben.com</a>
     </footer>
   </main>
+
+  <script src="/js/privacidad-i18n.js"></script>
 </body>
 </html>

@@ -95,8 +95,12 @@ function activarListenerNube() {
 
       // Actualizar rol del usuario actual en vivo si el propietario lo cambió
       const urlParams = new URLSearchParams(window.location.search);
-      const isForcedReader = urlParams.get('mode') === 'reader' || urlParams.get('role') === 'reader';
-      if (!isForcedReader && typeof currentNickname !== 'undefined' && currentNickname) {
+      const isForcedReader = urlParams.get('mode') === 'reader' || urlParams.get('role') === 'reader' || urlParams.get('mode') === 'lector';
+      const hasAuthUser = Boolean(typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser);
+      if (isForcedReader || !hasAuthUser || typeof currentNickname === 'undefined' || !currentNickname) {
+        window.currentTripRole = 'reader';
+        if (typeof mostrarAdvertenciaSoloLectura === 'function') mostrarAdvertenciaSoloLectura();
+      } else {
         const myClean = String(currentNickname || '').toLowerCase().replace(/^@/, '');
         const ownerClean = String(docData.propietario || '').toLowerCase().replace(/^@/, '');
         if (ownerClean && myClean === ownerClean) {
@@ -287,6 +291,9 @@ async function garantizarDocumentoColaborativoEnNube() {
   try {
     const docRef = db.collection("plux_viajes_compartidos").doc(syncCode);
     const existing = await docRef.get();
+    const authUid = (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser)
+      ? firebase.auth().currentUser.uid
+      : null;
     const payload = {
       data: JSON.stringify(tripData),
       nombreViaje: meta.nombreViaje,
@@ -294,9 +301,13 @@ async function garantizarDocumentoColaborativoEnNube() {
       colaboradores: firebase.firestore.FieldValue.arrayUnion(ownerName),
       timestamp: firebase.firestore.FieldValue.serverTimestamp()
     };
+    if (authUid) {
+      payload.colaboradoresUids = firebase.firestore.FieldValue.arrayUnion(authUid);
+    }
 
     if (!existing.exists || !existing.data()?.propietario) {
       payload.propietario = ownerName;
+      if (authUid) payload.ownerUid = authUid;
       payload[`colaboradores_roles.${ownerName}`] = 'owner';
       window.currentTripOwner = ownerName;
     } else {
@@ -797,20 +808,28 @@ async function cargarViajeCompartido(rawCode) {
 
     const urlParams = new URLSearchParams(window.location.search);
     const isForcedReader = urlParams.get('mode') === 'reader' || urlParams.get('role') === 'reader' || urlParams.get('mode') === 'lector';
+    const joinAuthUser = (typeof firebase !== 'undefined' && firebase.auth) ? firebase.auth().currentUser : null;
+    const isUnauthenticatedGuest = !myNick || !joinAuthUser;
     const joiningName = myNick || t('social.collab_traveler_default');
 
-    if (isForcedReader) {
+    if (isForcedReader || isUnauthenticatedGuest) {
       window.currentTripRole = 'reader';
       if (typeof mostrarAdvertenciaSoloLectura === 'function') mostrarAdvertenciaSoloLectura();
-      showToast(t('social.collab_reader_toast'), 'info');
+      showToast(
+        isUnauthenticatedGuest && !isForcedReader
+          ? 'Modo solo lectura: iniciá sesión para unirte y editar este viaje'
+          : t('social.collab_reader_toast'),
+        'info'
+      );
     } else {
-      if (myNick) {
-        await db.collection('plux_viajes_compartidos').doc(code).set({
-          colaboradores: firebase.firestore.FieldValue.arrayUnion(myNick)
-        }, { merge: true });
-        if (!window.colaboradoresActuales.includes(myNick)) {
-          window.colaboradoresActuales.push(myNick);
-        }
+      const joinAuthUid = joinAuthUser.uid;
+      const joinPayload = {
+        colaboradores: firebase.firestore.FieldValue.arrayUnion(myNick),
+        colaboradoresUids: firebase.firestore.FieldValue.arrayUnion(joinAuthUid)
+      };
+      await db.collection('plux_viajes_compartidos').doc(code).set(joinPayload, { merge: true });
+      if (!window.colaboradoresActuales.includes(myNick)) {
+        window.colaboradoresActuales.push(myNick);
       }
 
       // Sincronizar todos los colaboradores en los chips de viajeros del viaje
@@ -848,7 +867,7 @@ async function cargarViajeCompartido(rawCode) {
 
     activarListenerNube();
 
-    if (!isForcedReader) {
+    if (!isForcedReader && !isUnauthenticatedGuest) {
       if (typeof pluxChatUnsubscribe === 'function' && pluxChatUnsubscribe) {
         pluxChatUnsubscribe();
         pluxChatUnsubscribe = null;

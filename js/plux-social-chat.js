@@ -137,49 +137,73 @@
     const dbInst = getRealtimeDb();
     if (!dbInst) return;
 
-    try {
-      const convRef = dbInst.ref(`plux_user_conversations/${cleanNick}`);
-      const onVal = (snapshot) => {
-        const data = snapshot.val();
-        if (!data || typeof data !== 'object') return;
-        
-        let changed = false;
-        ensureChatChannel();
+    const attachListener = () => {
+      try {
+        const authUser = (typeof firebase !== 'undefined' && firebase.auth) ? firebase.auth().currentUser : null;
+        if (!authUser) return;
+        // Registrar mapeo seguro nick -> uid para cuentas Google/Email con nick personalizado
+        try {
+          dbInst.ref(`plux_nick_uids/${cleanNick}`).set(authUser.uid).catch(() => {});
+        } catch (e) {}
 
-        Object.entries(data).forEach(([otherNick, convInfo]) => {
-          if (!otherNick || otherNick === cleanNick) return;
-          const dmId = 'dm_' + otherNick.toLowerCase();
-          if (!pluxSocialChats[dmId]) {
-            pluxSocialChats[dmId] = {
-              id: dmId,
-              type: 'direct',
-              name: `@${otherNick}`,
-              targetUser: otherNick,
-              messages: []
-            };
-            changed = true;
-            // Si el modal está cerrado o en otro chat y el mensaje es de otro usuario
-            if (convInfo.sender && convInfo.sender.toLowerCase() !== cleanNick && pluxActiveChatId !== dmId) {
-              showToast(t('social.dm_incoming_toast', { nick: otherNick, msg: convInfo.lastMessage || '...' }), 'info');
+        const convRef = dbInst.ref(`plux_user_conversations/${cleanNick}`);
+        const onVal = (snapshot) => {
+          const data = snapshot.val();
+          if (!data || typeof data !== 'object') return;
+          
+          let changed = false;
+          ensureChatChannel();
+
+          Object.entries(data).forEach(([otherNick, convInfo]) => {
+            if (!otherNick || otherNick === cleanNick) return;
+            const dmId = 'dm_' + otherNick.toLowerCase();
+            if (!pluxSocialChats[dmId]) {
+              pluxSocialChats[dmId] = {
+                id: dmId,
+                type: 'direct',
+                name: `@${otherNick}`,
+                targetUser: otherNick,
+                messages: []
+              };
+              changed = true;
+              // Si el modal está cerrado o en otro chat y el mensaje es de otro usuario
+              if (convInfo.sender && convInfo.sender.toLowerCase() !== cleanNick && pluxActiveChatId !== dmId) {
+                showToast(t('social.dm_incoming_toast', { nick: otherNick, msg: convInfo.lastMessage || '...' }), 'info');
+              }
             }
+          });
+
+          if (changed) {
+            localStorage.setItem('PluxSocialChats_V2', JSON.stringify(pluxSocialChats));
+            if (typeof renderChannelsList === 'function') renderChannelsList();
           }
+        };
+
+        convRef.on('value', onVal, (err) => {
+          console.warn('Conversations listener fallback:', err.message);
         });
 
-        if (changed) {
-          localStorage.setItem('PluxSocialChats_V2', JSON.stringify(pluxSocialChats));
-          if (typeof renderChannelsList === 'function') renderChannelsList();
+        unsubscribeUserIncomingConv = () => {
+          try { convRef.off('value', onVal); } catch(e){}
+        };
+      } catch(e) {
+        console.warn("Error escuchando conversaciones de usuario:", e);
+      }
+    };
+
+    const currentAuthUser = (typeof firebase !== 'undefined' && firebase.auth) ? firebase.auth().currentUser : null;
+    if (currentAuthUser) {
+      attachListener();
+    } else if (typeof firebase !== 'undefined' && firebase.auth) {
+      const unsubAuth = firebase.auth().onAuthStateChanged((user) => {
+        if (user) {
+          try { unsubAuth(); } catch (e) {}
+          attachListener();
         }
-      };
-
-      convRef.on('value', onVal, (err) => {
-        console.warn('Conversations listener fallback:', err.message);
       });
-
       unsubscribeUserIncomingConv = () => {
-        try { convRef.off('value', onVal); } catch(e){}
+        try { unsubAuth(); } catch (e) {}
       };
-    } catch(e) {
-      console.warn("Error escuchando conversaciones de usuario:", e);
     }
   }
   window.listenUserIncomingConversations = listenUserIncomingConversations;

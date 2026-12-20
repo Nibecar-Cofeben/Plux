@@ -1,0 +1,242 @@
+/* ==========================================================================
+   PLUX OFFICIAL THEME: NAVIDAD (Custom Edition — nivel Minecraft)
+   Se habilita automáticamente desde el 24/12/2026 en adelante.
+   Pure CSS multi-layer snowfall, twinkling garland lights, pine silhouettes,
+   gold/cranberry/evergreen palette, zero scroll-lock, pointer-events safe.
+   ========================================================================== */
+
+@keyframes xmasSnowFallA {
+  0%   { background-position: 0px 0px, 40px 20px, 110px 60px; }
+  100% { background-position: 60px 600px, -20px 600px, 160px 600px; }
+}
+
+@keyframes xmasSnowFallB {
+  0%   { background-position: 10px 0px, 90px 40px, 20px 100px; }
+  100% { background-position: -50px 480px, 140px 480px, -30px 480px; }
+}
+
+@keyframes xmasGarlandGlow {
+  0%, 100% { opacity: 0.92; filter: drop-shadow(0 2px 8px rgba(250, 204, 21, 0.45)); }
+  50%      { opacity: 0.68; filter: drop-shadow(0 1px 4px rgba(239, 68, 68, 0.35)); }
+}
+
+@keyframes xmasLogoShimmer {
+  0%, 100% { box-shadow: 0 12px 42px rgba(220, 38, 38, 0.55), 0 0 26px rgba(250, 204, 21, 0.35), inset 0 2px 8px rgba(255, 255, 255, 0.35); }
+  50%      { box-shadow: 0 16px 56px rgba(16, 185, 129, 0.50), 0 0 34px rgba(250, 204, 21, 0.50), inset 0 2px 10px rgba(255, 255, 255, 0.45); }
+}
+
+.theme-navidad,
+body.theme-navidad {
+  --fondo: #07161a;
+  --card: #0d2224;
+  --tarjeta: #0d2224;
+  --border: rgba(250, 204, 21, 0.30);
+  --borde: rgba(250, 204, 21, 0.30);
+  --texto: #fef9ef;
+  --gris: #d6e4df;
+  --placeholder: #8fb3aa;
+  --verde: #16a34a;
+  --azul: #dc2626;
+  --rosa: #facc15;
+  --header-bg: rgba(7, 22, 26, 0.90);
+
+  background-color: #061419 !important;
+  background-image:
+    /* Pine ridge winter silhouette at bottom */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath fill='%23051f18' d='M0,200 L0,155 L35,120 L50,145 L80,95 L105,135 L135,112 L160,148 L210,130 L245,88 L272,130 L310,115 L345,152 L400,128 L430,75 L465,130 L505,105 L540,145 L595,120 L635,90 L670,138 L720,108 L755,148 L810,122 L845,82 L880,128 L925,112 L960,150 L1020,122 L1060,85 L1095,132 L1145,110 L1180,146 L1235,118 L1275,78 L1315,128 L1360,108 L1400,142 L1440,118 L1440,200 Z'/%3E%3Cpath fill='%23031510' d='M0,200 L0,175 L60,148 L95,172 L150,138 L195,170 L260,152 L320,176 L390,144 L455,172 L530,150 L600,178 L675,142 L740,172 L820,148 L890,176 L970,146 L1045,174 L1120,148 L1190,176 L1265,142 L1340,172 L1410,152 L1440,168 L1440,200 Z'/%3E%3Cpath fill='rgba(240,249,255,0.22)' d='M0,192 Q360,178 720,190 T1440,186 L1440,200 L0,200 Z'/%3E%3C/svg%3E"),
+    /* Warm hearth & starlight aurora glow */
+    radial-gradient(ellipse 65% 42% at 50% -6%, rgba(250, 204, 21, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 45% at 12% 20%, rgba(220, 38, 38, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 58% 48% at 88% 24%, rgba(22, 163, 74, 0.24) 0%, transparent 56%),
+    radial-gradient(ellipse 70% 45% at 50% 95%, rgba(16, 185, 129, 0.20) 0%, transparent 60%),
+    /* Crisp starry sky */
+    radial-gradient(1.5px 1.5px at 8% 14%, rgba(255, 250, 230, 0.95), transparent),
+    radial-gradient(1px 1px at 22% 9%, rgba(254, 240, 138, 0.85), transparent),
+    radial-gradient(2px 2px at 38% 18%, rgba(255, 255, 255, 0.92), transparent),
+    radial-gradient(1.5px 1.5px at 56% 11%, rgba(254, 240, 138, 0.9), transparent),
+    radial-gradient(1px 1px at 74% 16%, rgba(255, 255, 255, 0.88), transparent),
+    radial-gradient(2px 2px at 90% 10%, rgba(254, 240, 138, 0.95), transparent),
+    linear-gradient(180deg, #071923 0%, #092226 48%, #071c19 100%) !important;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat !important;
+  background-position: bottom center, center, center, center, center, center, center, center, center, center, center, center !important;
+  background-size: 100% 190px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+  background-attachment: fixed !important;
+  color: #fef9ef !important;
+}
+
+/* Keep welcome stage transparent so the winter sky, garland & snow shine through */
+body.theme-navidad .welcome {
+  background: transparent !important;
+}
+
+/* Layer 1: Gentle falling snow */
+body.theme-navidad::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2.5px 2.5px at 20px 30px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(2px 2px at 90px 120px, rgba(240, 249, 255, 0.72), transparent),
+    radial-gradient(3px 3px at 180px 70px, rgba(254, 249, 195, 0.58), transparent);
+  background-size: 260px 300px, 310px 260px, 380px 340px;
+  animation: xmasSnowFallA 14s linear infinite;
+}
+
+/* Layer 2: Closer slower snow + twinkling garland strip across the top */
+body.theme-navidad::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  z-index: 199;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 4.5px at 28px 9px, #ef4444 0%, rgba(239,68,68,0.35) 65%, transparent 100%),
+    radial-gradient(circle 4.5px at 84px 12px, #facc15 0%, rgba(250,204,21,0.35) 65%, transparent 100%),
+    radial-gradient(circle 4.5px at 140px 8px, #22c55e 0%, rgba(34,197,94,0.35) 65%, transparent 100%),
+    radial-gradient(circle 4.5px at 196px 12px, #38bdf8 0%, rgba(56,189,248,0.35) 65%, transparent 100%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0) 100%);
+  background-size: 224px 18px, 224px 18px, 224px 18px, 224px 18px, 100% 6px;
+  background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, no-repeat;
+  animation: xmasGarlandGlow 2.8s ease-in-out infinite;
+}
+
+/* Snow-capped Festive PLUX Logo */
+body.theme-navidad .logo-bubble {
+  position: relative;
+  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 42%, #15803d 100%) !important;
+  border: 2.5px solid rgba(254, 240, 138, 0.85) !important;
+  color: #fffdf5 !important;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55), 0 0 18px rgba(250, 204, 21, 0.45) !important;
+  animation: xmasLogoShimmer 4.5s ease-in-out infinite !important;
+}
+
+/* Festive Main Buttons */
+body.theme-navidad .main-btn {
+  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 55%, #e11d48 100%) !important;
+  border: 1.5px solid rgba(254, 240, 138, 0.65) !important;
+  color: #fffdf7 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 26px rgba(185, 28, 28, 0.48), inset 0 1.5px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+body.theme-navidad .main-btn.discover-btn {
+  background: linear-gradient(135deg, #166534 0%, #15803d 50%, #0d9488 100%) !important;
+  border: 1.5px solid rgba(254, 240, 138, 0.72) !important;
+  box-shadow: 0 10px 30px rgba(21, 128, 61, 0.48), inset 0 1.5px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+body.theme-navidad .main-btn.tools-btn {
+  background: linear-gradient(135deg, #a16207 0%, #ca8a04 55%, #eab308 100%) !important;
+  border: 1.5px solid rgba(255, 251, 235, 0.75) !important;
+  color: #1c1917 !important;
+  box-shadow: 0 8px 24px rgba(202, 138, 4, 0.44), inset 0 1.5px 0 rgba(255, 255, 255, 0.5) !important;
+}
+
+body.theme-navidad .main-btn:hover {
+  transform: translateY(-4px) scale(1.03) !important;
+  box-shadow: 0 12px 34px rgba(250, 204, 21, 0.42), 0 0 22px rgba(220, 38, 38, 0.40) !important;
+}
+
+/* Circular Top Selectors */
+body.theme-navidad .lang-button,
+body.theme-navidad .theme-button,
+body.theme-navidad .tour-button,
+body.theme-navidad .user-button,
+body.theme-navidad .chat-social-button {
+  background: linear-gradient(135deg, #b91c1c, #15803d) !important;
+  border: 2px solid rgba(254, 240, 138, 0.85) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 12px rgba(250, 204, 21, 0.25) !important;
+}
+
+/* Frosted Pine Cards, Modals & Dropdowns */
+body.theme-navidad .card,
+body.theme-navidad .destino,
+body.theme-navidad .dia,
+body.theme-navidad .evento,
+body.theme-navidad .datos-generales,
+body.theme-navidad .tramo-card,
+body.theme-navidad .alojamiento-item,
+body.theme-navidad .checklist-item,
+body.theme-navidad .stat-card,
+body.theme-navidad .lugar-card,
+body.theme-navidad .destiny-card,
+body.theme-navidad .feed-card {
+  background: linear-gradient(155deg, rgba(13, 39, 36, 0.94) 0%, rgba(8, 25, 27, 0.96) 100%) !important;
+  border: 1px solid rgba(250, 204, 21, 0.28) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  color: #fef9ef !important;
+}
+
+body.theme-navidad .destino:hover,
+body.theme-navidad .dia:hover,
+body.theme-navidad .evento:hover,
+body.theme-navidad .inspo-card:hover {
+  border-color: rgba(250, 204, 21, 0.65) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 18px rgba(250, 204, 21, 0.22) !important;
+}
+
+body.theme-navidad .inspo-card {
+  border: 1.5px solid rgba(254, 240, 138, 0.42) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52) !important;
+}
+
+body.theme-navidad .modal-contenido,
+body.theme-navidad .modal-content,
+body.theme-navidad .panel-herramientas-content,
+body.theme-navidad .chat-container,
+body.theme-navidad .dropdown-menu,
+body.theme-navidad #langDropdown,
+body.theme-navidad #themeDropdown,
+body.theme-navidad .lang-dropdown,
+body.theme-navidad .theme-dropdown {
+  background: linear-gradient(165deg, rgba(11, 33, 34, 0.97) 0%, rgba(6, 19, 22, 0.98) 100%) !important;
+  border: 1.5px solid rgba(250, 204, 21, 0.36) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 28px rgba(220, 38, 38, 0.18) !important;
+  color: #fef9ef !important;
+}
+
+body.theme-navidad .theme-option:hover,
+body.theme-navidad .lang-option:hover {
+  background: rgba(250, 204, 21, 0.14) !important;
+  color: #fef08a !important;
+}
+
+body.theme-navidad .theme-option.active,
+body.theme-navidad .lang-option.active {
+  background: linear-gradient(135deg, #b91c1c, #15803d) !important;
+  color: #fffdf5 !important;
+}
+
+/* Inputs & Selects */
+body.theme-navidad input,
+body.theme-navidad select,
+body.theme-navidad textarea {
+  background: rgba(5, 17, 20, 0.92) !important;
+  color: #fef9ef !important;
+  border: 1.5px solid rgba(250, 204, 21, 0.28) !important;
+}
+
+body.theme-navidad input:focus,
+body.theme-navidad select:focus,
+body.theme-navidad textarea:focus {
+  border-color: #facc15 !important;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.22), 0 0 12px rgba(22, 163, 74, 0.22) !important;
+}
+
+body.theme-navidad .inspo-title,
+body.theme-navidad .footer-logo,
+body.theme-navidad .version {
+  color: #fde68a !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* Subtle festive ambassador strip */
+body.theme-navidad .embajador-strip-item {
+  border-color: rgba(250, 204, 21, 0.35) !important;
+  background: rgba(8, 28, 25, 0.85) !important;
+}

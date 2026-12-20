@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Plux Wrapped 2026</title>
+  <meta name="description" content="Tu resumen anual de viajes en Plux: días, rutas, mes pico, categoría favorita y poster compartible. 100% local y privado." />
+  <link rel="canonical" href="https://plux.nibecarcofeben.com/wrapped.html" />
+  <link rel="icon" type="image/png" href="plux-logo.png" />
+  <meta name="theme-color" content="#090d16" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plux.nibecarcofeben.com/wrapped.html" />
+  <meta property="og:title" content="Plux Wrapped 2026" />
+  <meta property="og:description" content="Mirá tu año en movimiento y descargá tu poster 1080×1920 para compartir." />
+  <meta property="og:image" content="https://plux.nibecarcofeben.com/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/plux-wrapped.css" />
+</head>
+<body class="wrapped-open">
+  <div class="desktop-backdrop" id="desktop-backdrop"></div>
+
+  <div class="app-shell">
+    <!-- Desktop Editorial Side Rail -->
+    <aside class="desktop-rail" aria-label="Controles">
+      <a href="/" class="rail-back-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span id="rail-back-text">Volver a Plux</span>
+      </a>
+
+      <div>
+        <h1 class="rail-title">Plux<br /><em>Wrapped</em> 2026</h1>
+        <p class="rail-copy" id="rail-desc" style="margin-top:10px">
+          Tu resumen del año generado 100% en tu navegador a partir de tus viajes en Plux.
+        </p>
+      </div>
+
+      <div class="rail-group">
+        <div class="rail-label" id="rail-lbl-audio">Banda sonora (CC BY 4.0)</div>
+        <div class="rail-track-box">
+          <div class="rail-track-info">
+            <strong id="rail-track-title">Cloud Dancer</strong>
+            <span id="rail-track-artist">Kevin MacLeod · Synth / Global</span>
+          </div>
+          <button type="button" class="hud-pill" id="rail-audio-btn">Escuchar</button>
+        </div>
+      </div>
+
+      <div class="rail-group">
+        <div class="rail-lang-row" id="rail-lang-row"></div>
+      </div>
+
+      <div class="rail-group">
+        <div class="rail-nav">
+          <button type="button" class="rail-btn" id="chrome-prev">Anterior</button>
+          <button type="button" class="rail-btn" id="chrome-next">Siguiente</button>
+        </div>
+        <div class="rail-meta" style="margin-top:12px">
+          <span>← / → · Espacio · M</span>
+          <span id="chrome-slide-counter">1 / 10</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 9:16 Story Viewport -->
+    <main class="story-frame" id="story-frame" aria-label="Plux Wrapped 2026">
+      <header class="story-hud">
+        <div class="progress-track" id="progress-track"></div>
+        <div class="story-topbar">
+          <div class="story-brand">
+            <img src="plux-logo.png" alt="Plux" />
+            <span>Plux Wrapped</span>
+          </div>
+          <div class="story-actions">
+            <button type="button" class="hud-btn sound-btn" id="btn-sound" aria-label="Audio" aria-pressed="false">
+              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+            <button type="button" class="hud-btn" id="btn-pause" aria-label="Pausa">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="tap-zones disabled" id="tap-zones">
+        <div class="tap-zone-prev" id="tap-prev" aria-label="Anterior"></div>
+        <div class="tap-zone-next" id="tap-next" aria-label="Siguiente"></div>
+      </div>
+
+      <div class="slides-viewport">
+        <!-- 1. INTRO -->
+        <section class="slide slide-intro active" data-slide="0">
+          <div class="intro-marquee-wrap" aria-hidden="true">
+            <div class="intro-marquee-track" id="intro-marquee-track"></div>
+          </div>
+          <div class="intro-top">
+            <h2 class="intro-year beat-scale">
+              <span class="mask-line dl-1"><span id="intro-year-num">2026</span></span>
+            </h2>
+            <p class="intro-sub">
+              <span class="mask-line dl-2"><span id="intro-sub-text">en movimiento.</span></span>
+            </p>
+          </div>
+          <div class="intro-bottom rv dl-3">
+            <div class="intro-user-line">
+              <strong id="intro-handle">@viajero</strong>
+              <span id="intro-tag"></span>
+            </div>
+            <button type="button" class="cta-main" id="btn-start">
+              <span id="btn-start-label">Ver mi año</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <div class="intro-track-note">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+              <span id="intro-track-name">Cloud Dancer</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. DÍAS -->
+        <section class="slide slide-days" data-slide="1">
+          <div class="days-huge beat-scale" id="days-count">0</div>
+          <div class="days-word">
+            <span class="mask-line dl-1"><span id="days-word">días fuera de casa.</span></span>
+          </div>
+          <p class="poster-body rv dl-2" id="days-line" style="margin-top:12px"></p>
+          <div class="days-grid-wrap rv dl-3">
+            <div class="days-grid-head">
+              <span id="days-grid-title">Cada punto es un día de tu año</span>
+              <strong id="days-pct-label">0%</strong>
+            </div>
+            <canvas id="year-matrix-canvas"></canvas>
+          </div>
+          <div class="days-meta-row rv dl-4">
+            <div><strong id="days-trips-num">0</strong><span id="days-trips-lbl">viajes registrados</span></div>
+            <div><strong id="days-events-num">0</strong><span id="days-events-lbl">planes en agenda</span></div>
+          </div>
+        </section>
+
+        <!-- 3. RUTA -->
+        <section class="slide slide-route" data-slide="2">
+          <div class="route-board-head rv dl-1">
+            <span id="route-board-left">0 CIUDADES</span>
+            <span id="route-board-right"></span>
+          </div>
+          <h2 class="poster-h" style="font-size:36px">
+            <span class="mask-line dl-1"><span id="map-line-1">Tu mapa no</span></span>
+            <span class="mask-line dl-2"><span><span id="map-line-2">se quedó</span> <em id="map-em">quieto.</em></span></span>
+          </h2>
+          <div class="route-stage rv dl-3">
+            <svg class="route-svg" viewBox="0 0 320 200" aria-label="Ruta estimada">
+              <line x1="0" y1="50" x2="320" y2="50" stroke="rgba(241,245,249,0.08)" stroke-dasharray="3 4"></line>
+              <line x1="0" y1="100" x2="320" y2="100" stroke="rgba(241,245,249,0.12)" stroke-dasharray="3 4"></line>
+              <line x1="0" y1="150" x2="320" y2="150" stroke="rgba(241,245,249,0.08)" stroke-dasharray="3 4"></line>
+              <line x1="80" y1="0" x2="80" y2="200" stroke="rgba(241,245,249,0.06)"></line>
+              <line x1="160" y1="0" x2="160" y2="200" stroke="rgba(241,245,249,0.06)"></line>
+              <line x1="240" y1="0" x2="240" y2="200" stroke="rgba(241,245,249,0.06)"></line>
+              <path class="route-arc-ghost" id="route-arc-ghost" d=""></path>
+              <path class="route-arc-live" id="route-arc-live" d=""></path>
+              <g id="route-pins-layer"></g>
+              <circle id="route-plane-dot" cx="0" cy="0" r="5" fill="#f1f5f9" stroke="#1d4ed8" stroke-width="2"></circle>
+            </svg>
+          </div>
+          <div class="km-readout beat-scale rv dl-4" id="km-count">0 km</div>
+          <p class="poster-body rv dl-5" id="km-fact" style="margin-top:8px;opacity:.86"></p>
+          <div class="route-cities-line rv dl-5" id="route-cities-line"></div>
+        </section>
+
+        <!-- 4. MES PICO -->
+        <section class="slide slide-peak" data-slide="3">
+          <h2 class="poster-h" style="font-size:28px;color:#0f172a">
+            <span class="mask-line dl-1"><span id="peak-heading">Tu mes más intenso</span></span>
+          </h2>
+          <div class="peak-title beat-scale">
+            <span class="mask-line dl-2"><span id="peak-month-name">-</span></span>
+          </div>
+          <p class="poster-body rv dl-3" id="peak-comment" style="margin-top:8px;color:rgba(15,23,42,0.8)"></p>
+          <div class="peak-chart-shell rv dl-4">
+            <div class="peak-bars" id="peak-bars"></div>
+          </div>
+          <div class="peak-foot rv dl-5">
+            <strong id="peak-foot-label">-</strong>
+            <span id="peak-foot-stat"></span>
+          </div>
+        </section>
+
+        <!-- 5. CATEGORÍA #1 -->
+        <section class="slide slide-category" data-slide="4">
+          <h2 class="cat-big beat-scale">
+            <span class="mask-line dl-1"><span id="cat-title">-</span></span>
+          </h2>
+          <div class="cat-share rv dl-2" id="cat-share"></div>
+          <p class="poster-body rv dl-2" id="cat-line" style="margin-top:10px;opacity:.84"></p>
+          <div class="liner-list" id="liner-list"></div>
+        </section>
+
+        <!-- 6. BILLETERA -->
+        <section class="slide slide-wallet" data-slide="5">
+          <h2 class="poster-h" style="font-size:38px;color:#090d16">
+            <span class="mask-line dl-1"><span id="wallet-line-1">Así cerró tu</span></span>
+            <span class="mask-line dl-2"><em id="wallet-line-2">caja de viaje.</em></span>
+          </h2>
+          <div class="receipt-printer rv dl-2">
+            <div class="printer-slot"></div>
+            <div class="receipt-paper">
+              <div class="rcpt-head">
+                <span>PLUX</span>
+                <span id="rcpt-id">PLX-2026</span>
+              </div>
+              <div class="rcpt-total" id="rcpt-total">USD 0</div>
+              <div class="rcpt-daily" id="rcpt-daily"></div>
+              <div class="rcpt-lines">
+                <div class="rcpt-line"><span id="rcpt-lbl-cur">Monedas</span><strong id="rcpt-currencies"></strong></div>
+                <div class="rcpt-line"><span id="rcpt-lbl-trips">Viajes</span><strong id="rcpt-trips"></strong></div>
+                <div class="rcpt-line"><span id="rcpt-lbl-status">Resumen</span><strong id="rcpt-split"></strong></div>
+              </div>
+              <div class="rcpt-barcode" aria-hidden="true"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. TRIBU / SOLO -->
+        <section class="slide slide-tribe" data-slide="6">
+          <h2 class="poster-h beat-scale" style="font-size:46px">
+            <span class="mask-line dl-1"><span id="tribe-count"></span></span>
+          </h2>
+          <p class="poster-body rv dl-2" id="tribe-line" style="margin-top:8px"></p>
+          <div class="constellation-box rv dl-3">
+            <svg id="constellation-svg" viewBox="0 0 360 250" aria-label="Compañeros de viaje"></svg>
+          </div>
+          <div class="tribe-summary rv dl-4">
+            <strong id="mvp-name"></strong>
+            <span id="mvp-stat"></span>
+          </div>
+        </section>
+
+        <!-- 8. PRÓXIMO DESTINO 2027 -->
+        <section class="slide slide-rhythm" data-slide="7">
+          <h2 class="poster-h" style="font-size:32px">
+            <span class="mask-line dl-1"><span id="next-line-1">Lo que te toca</span></span>
+            <span class="mask-line dl-2"><span><span id="next-line-2">en</span> <em id="next-em">2027.</em></span></span>
+          </h2>
+
+          <div class="next-dest-ticket rv dl-3">
+            <div class="next-dest-top">
+              <span class="next-iata" id="next-dest-iata">TYO</span>
+              <span class="next-year">2027</span>
+            </div>
+            <div class="next-dest-city" id="next-dest-city">Tokio</div>
+            <p class="next-dest-reason" id="next-dest-reason"></p>
+            <a href="/destinies/tokio/" class="next-dest-link" id="next-dest-link">
+              <span id="next-dest-cta">Ver guía en Plux</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="rhythm-stats rv dl-4">
+            <div><strong id="plux-events-stat">0</strong><span id="plux-events-lbl">actividades</span></div>
+            <div><strong id="plux-vouchers">0</strong><span id="plux-vouchers-lbl">días por viaje</span></div>
+            <div><strong id="plux-notes">0</strong><span id="plux-notes-lbl">ciudades</span></div>
+          </div>
+        </section>
+
+        <!-- 9. ARQUETIPO -->
+        <section class="slide slide-archetype" data-slide="8">
+          <div class="passport-card rv dl-1" id="passport-card">
+            <div class="passport-top">
+              <div class="passport-seal" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+              </div>
+              <div class="passport-code">
+                <div id="passport-id">PLX-2026</div>
+                <div id="archetype-badge"></div>
+              </div>
+            </div>
+            <h2 class="archetype-title" id="archetype-title"></h2>
+            <p class="archetype-desc" id="archetype-desc"></p>
+            <div class="trait-lines" id="trait-lines"></div>
+          </div>
+        </section>
+
+        <!-- 10. POSTER FINAL -->
+        <section class="slide slide-share" data-slide="9">
+          <div class="share-head">
+            <h2 id="share-heading">Tu poster 2026</h2>
+          </div>
+          <div class="poster-preview-wrap">
+            <canvas id="poster-canvas" width="1080" height="1920"></canvas>
+          </div>
+          <div class="theme-swatches" id="theme-swatches"></div>
+          <div class="share-actions">
+            <button type="button" class="btn-share-main" id="btn-download-video">
+              Descargar video con música (MP4)
+            </button>
+            <div class="video-progress-wrap" id="video-progress-wrap" style="display:none">
+              <div class="video-progress-bar"><i id="video-progress-fill"></i></div>
+              <span id="video-progress-text">0%</span>
+            </div>
+            <button type="button" class="btn-share-sec" id="btn-download-poster">
+              PNG Poster
+            </button>
+            <button type="button" class="btn-share-sec" id="btn-share-poster">
+              Compartir
+            </button>
+            <button type="button" class="btn-share-sec" id="btn-replay">
+              Volver a ver
+            </button>
+            <button type="button" class="btn-share-sec" id="btn-download-all-png">
+              Todas las PNG
+            </button>
+          </div>
+          <div class="slide-png-strip" id="slide-png-strip" aria-label="Descargar PNG por slide"></div>
+        </section>
+      </div>
+
+      <div class="now-playing-bar hidden" id="now-playing-bar">
+        <span class="np-left"><span class="np-dot"></span><span id="np-track-text"></span></span>
+      </div>
+
+      <!-- Honest Empty State when user has 0 trips saved locally -->
+      <div id="empty-state" style="display:none; position:absolute; inset:0; z-index:55; background:#090d16; color:#f1f5f9; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:32px; gap:14px;">
+        <img src="plux-logo.png" alt="Plux" style="width:44px; height:44px; border-radius:12px;" />
+        <h2 style="font-family:var(--font-display); font-size:26px; font-weight:900; letter-spacing:-0.03em;" id="empty-title">Todavía no hay viajes</h2>
+        <p style="font-size:14.5px; line-height:1.5; color:rgba(241,245,249,0.72); max-width:290px;" id="empty-desc">Guardá al menos un viaje en Plux para generar tu resumen del año.</p>
+        <a href="/" class="cta-main" style="max-width:240px; text-decoration:none; margin-top:6px;" id="empty-cta">Ir a Plux</a>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/plux-wrapped-stats.js"></script>
+  <script src="js/plux-wrapped-export.js"></script>
+  <script src="js/plux-wrapped.js"></script>
+</body>
+</html>

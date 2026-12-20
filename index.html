@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <script defer src="/js/plux-init.js?v=1790010000083"></script>
+  <script defer src="/js/plux-init.js?v=1790010000089"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Plux · Planificador Inteligente de Viajes e Itinerarios</title>
   
@@ -87,13 +87,15 @@
   <noscript><link rel="stylesheet" href="/css/plux-v71.css?v=1790010000073"></noscript>
   <link rel="preload" href="/css/plux-herramientas.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/plux-herramientas.css"></noscript>
-  <link rel="preload" href="/css/plux-wrapped.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/plux-wrapped.css"></noscript>
+  <link rel="preload" href="/css/plux-wrapped.css?v=1790010000086" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/plux-wrapped.css?v=1790010000086"></noscript>
   
   <!-- Firebase (compat) Local Offline SDK, FontAwesome & feature modules lazy-loaded on demand by plux-init.js -->
   <!-- Plux Core Welcome Architecture -->
   <script defer src="/js/plux-i18n.js?v=1790010000071"></script>
-  <script defer src="/script.js?v=1790010000073"></script>
+  <link rel="stylesheet" href="/css/plux-theme-navidad.css?v=1790010000088">
+  <script defer src="/js/plux-legacy-claim.js?v=1790010000088"></script>
+  <script defer src="/script.js?v=1790010000089"></script>
   <script defer src="/js/plux-doodles.js?v=1790010000076"></script>
 </head>
 <body class="theme-oscuro lang-es lang-es-active lang-theme-active">
@@ -169,7 +171,7 @@
           <div role="button" tabindex="0" class="theme-option" data-theme="theme-starship" data-i18n="temas.starship" onclick="window.setTheme('theme-starship')">Starship</div>
           <div role="button" tabindex="0" class="theme-option" data-theme="theme-ares" data-i18n="temas.ares" onclick="window.setTheme('theme-ares')">Ares</div>
           <div role="button" tabindex="0" class="theme-option" data-theme="theme-minecraft" data-i18n="temas.minecraft" onclick="window.setTheme('theme-minecraft')">Minecraft</div>
-          <div role="button" tabindex="0" class="theme-option" data-theme="theme-navidad" data-i18n="temas.navidad" onclick="window.setTheme('theme-navidad')">Navidad</div>
+          <div role="button" tabindex="0" class="theme-option" data-theme="theme-navidad" data-i18n="temas.navidad" style="display:none;" onclick="window.setTheme('theme-navidad')">Navidad</div>
         </div>
       </div>
       <div class="selector-wrapper" style="position:relative;">
@@ -262,7 +264,7 @@
 
 
     <div class="main-buttons">
-      <button class="main-btn" id="startBtn" data-i18n="welcome_start" onclick="window.onStartBtnClick()" style="flex: 1 1 45%;">Empieza tu viaje</button>
+      <button class="main-btn" id="startBtn" data-i18n="welcome_start" onclick="typeof window.onStartBtnClick==='function' && window.onStartBtnClick()" style="flex: 1 1 45%;">Empieza tu viaje</button>
       <button class="main-btn" id="tripsBtn" data-i18n="trips_btn" onclick="window.abrirModalViajes()" style="flex: 1 1 45%;">Tus viajes</button>
       <button class="main-btn discover-btn" id="discoverBtn" data-i18n="discover_btn" onclick="window.abrirDescubrir()" style="flex: 1 1 100%; font-size: 1.5rem; padding: 25px; background: linear-gradient(135deg, #6366f1, #8b5cf6); box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);">Descubrir Destinos</button>
       <button class="main-btn tools-btn" id="toolsBtn" data-i18n="tools_btn" onclick="window.abrirPanelHerramientas()" style="flex: 1 1 45%; opacity: 0.8;">Más herramientas</button>
@@ -1574,6 +1576,12 @@
             </button>
           </div>
 
+          <!-- Plux Wrapped 2026 -->
+          <a href="/wrapped.html" id="profileWrappedBtn" style="display:flex; align-items:center; justify-content:center; gap:10px; padding:14px; background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.35); border-radius:16px; color:var(--verde); font-weight:700; text-decoration:none; cursor:pointer; width:100%; box-sizing:border-box; margin-top:4px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+            <span>Plux Wrapped 2026</span>
+          </a>
+
           <!-- Soporte en perfil -->
           <button onclick="abrirSupport()" id="profileSoporteBtn" style="display:flex; align-items:center; justify-content:center; gap:10px; padding:14px; background:rgba(139,92,246,0.1); border:1px solid rgba(139,92,246,0.3); border-radius:16px; color:#a78bfa; font-weight:600; cursor:pointer; width:100%; box-sizing:border-box; margin-top:4px;">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
@@ -2373,6 +2381,8 @@
       <div class="stories-slide-container" id="storiesSlidesWrapper"></div>
     </div>
   </div>
+
+  <script defer src="/js/plux-wrapped-banner.js"></script>
 
   <!-- Page Pulse Tracking Script -->
   <script>

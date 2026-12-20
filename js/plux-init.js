@@ -161,6 +161,7 @@
       '/js/plux-social-chat.js' + assetVersionSuffix,
       '/js/plux-collab.js' + assetVersionSuffix,
       '/js/plux-herramientas.js' + assetVersionSuffix,
+      '/js/plux-wrapped-stats.js' + assetVersionSuffix,
       '/js/plux-wrapped.js' + assetVersionSuffix,
       '/plux-pro.js' + assetVersionSuffix,
       '/js/plux-offline.js' + assetVersionSuffix
@@ -225,7 +226,7 @@
   }
   window.ensurePluxHeavyLibs = loadHeavyLibs;
 
-  if (/[?&](trip|join|plantilla|template|destino|code)=/i.test(window.location.search)) {
+  if (/[?&](trip|join|plantilla|template|destino|code|embajador|ambassador|ref|mode|role|share|invite)=/i.test(window.location.search) || window.location.pathname.indexOf('/join/') !== -1) {
     loadHeavyLibs();
   } else {
     var opts = { once: true, passive: true };
@@ -233,5 +234,46 @@
     window.addEventListener('touchstart', loadHeavyLibs, opts);
     window.addEventListener('keydown', loadHeavyLibs, opts);
     window.addEventListener('scroll', loadHeavyLibs, opts);
+    var scheduleAutoLoad = function () {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(function () { loadHeavyLibs(); }, { timeout: 600 });
+      } else {
+        setTimeout(loadHeavyLibs, 200);
+      }
+    };
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      scheduleAutoLoad();
+    } else {
+      window.addEventListener('DOMContentLoaded', scheduleAutoLoad, { once: true });
+    }
+  }
+  // Fecha de habilitación oficial del tema Navidad: 24/12/2026 en adelante
+  function isNavidadThemeUnlocked() {
+    var now = new Date();
+    var unlockAt = new Date(2026, 11, 24, 0, 0, 0);
+    return now >= unlockAt;
+  }
+  window.isNavidadThemeUnlocked = isNavidadThemeUnlocked;
+
+  function applyNavidadThemeGate() {
+    var unlocked = isNavidadThemeUnlocked();
+    var opts = document.querySelectorAll('[data-theme="theme-navidad"]');
+    opts.forEach(function (el) {
+      el.style.display = unlocked ? '' : 'none';
+    });
+    if (!unlocked) {
+      try {
+        if (localStorage.getItem('Plux_Theme') === 'theme-navidad') {
+          localStorage.setItem('Plux_Theme', 'theme-oscuro');
+          document.documentElement.classList.remove('theme-navidad');
+          if (document.body) document.body.classList.remove('theme-navidad');
+        }
+      } catch (_) {}
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyNavidadThemeGate, { once: true });
+  } else {
+    applyNavidadThemeGate();
   }
 })();

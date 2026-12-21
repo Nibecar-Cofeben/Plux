@@ -54,6 +54,7 @@
       kmFact: "Distancia estimada entre tus destinos registrados.",
       peakHeading: "Tu mes más intenso",
       peakComment: "El mes donde se concentraron más días de viaje en tu agenda.",
+      peakDaysLbl: "días en viajes",
       ofItinerary: "de tu itinerario",
       catLine: "Tu categoría más repetida entre todas las actividades.",
       walletLine1: "Así cerró tu",
@@ -149,6 +150,7 @@
       kmFact: "Estimated distance across your planned destinations.",
       peakHeading: "Your busiest month",
       peakComment: "The month with the most travel days on your calendar.",
+      peakDaysLbl: "trip days",
       ofItinerary: "of your itinerary",
       catLine: "Your most frequent category across all planned activities.",
       walletLine1: "How your",
@@ -244,6 +246,7 @@
       kmFact: "Distance estimée entre vos destinations enregistrées.",
       peakHeading: "Votre mois le plus intense",
       peakComment: "Le mois concentrant le plus de jours de voyage.",
+      peakDaysLbl: "jours en voyage",
       ofItinerary: "de votre itinéraire",
       catLine: "Votre catégorie dominante sur l'ensemble de vos activités.",
       walletLine1: "Bilan de votre",
@@ -339,6 +342,7 @@
       kmFact: "Geschätzte Distanz zwischen deinen Zielen.",
       peakHeading: "Dein stärkster Monat",
       peakComment: "Der Monat mit den meisten Reisetagen.",
+      peakDaysLbl: "Reisetage",
       ofItinerary: "deiner Reiseplanung",
       catLine: "Deine häufigste Kategorie über alle Aktivitäten hinweg.",
       walletLine1: "So schloss deine",
@@ -434,6 +438,7 @@
       kmFact: "Distanza stimata tra le destinazioni salvate.",
       peakHeading: "Il tuo mese più intenso",
       peakComment: "Il mese con più giorni di viaggio in agenda.",
+      peakDaysLbl: "giorni in viaggio",
       ofItinerary: "del tuo itinerario",
       catLine: "La categoria più frequente tra le tue attività.",
       walletLine1: "Come si è chiuso",
@@ -846,7 +851,7 @@
     $("#peak-month-name").textContent = L.months[p.peakMonthIdx];
     $("#peak-comment").textContent = L.peakComment;
     $("#peak-foot-label").textContent = L.months[p.peakMonthIdx];
-    $("#peak-foot-stat").textContent = `${p.months[p.peakMonthIdx]} ${L.daysOut.replace(".", "")}`;
+    $("#peak-foot-stat").textContent = `${p.months[p.peakMonthIdx]} ${L.peakDaysLbl || L.daysOut.replace(".", "")}`;
     const maxM = Math.max(...p.months, 1);
     $("#peak-bars").innerHTML = p.months.map((val, i) => {
       const h = val === 0 ? 4 : Math.max(16, Math.round((val / maxM) * 100));
@@ -1253,7 +1258,7 @@
     const cityMap = NEXT_CITY_NAMES[currentLang] || NEXT_CITY_NAMES.es;
     for (let i = 0; i < 10; i++) {
       await window.PluxWrappedExport.downloadSlidePng(i, currentProfile, currentTheme, currentLang, tr(), cityMap);
-      await new Promise((r) => setTimeout(r, 220));
+      await new Promise((r) => setTimeout(r, 480));
     }
     showToast("10/10 PNG descargadas");
   }

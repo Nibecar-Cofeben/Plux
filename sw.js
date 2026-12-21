@@ -3,7 +3,7 @@
  * App Shell + Librerías CDN + Caché de Tiles de Mapas + Caché de APIs de Viaje
  */
 
-const SW_VERSION = 'v8.1.20';
+const SW_VERSION = 'v8.1.24';
 const STATIC_CACHE = `plux-static-${SW_VERSION}`;
 const CDN_CACHE = `plux-cdn-${SW_VERSION}`;
 const TILES_CACHE = `plux-tiles-${SW_VERSION}`;
@@ -31,6 +31,7 @@ const APP_SHELL_FILES = [
   '/css/plux-herramientas.css',
   '/css/plux-wrapped.css',
   '/css/plux-doodles.css',
+  '/css/plux-theme-navidad.css',
   '/css/plux-v71.css',
   '/js/jspdf.umd.min.js',
   '/js/plux-i18n.js',
@@ -42,6 +43,8 @@ const APP_SHELL_FILES = [
   '/js/plux-collab.js',
   '/js/plux-doodles.js',
   '/js/plux-herramientas.js',
+  '/js/plux-wrapped-stats.js',
+  '/js/plux-legacy-claim.js',
   '/js/plux-wrapped.js',
   '/js/plux-offline.js',
   '/js/plux-v71-offline-db.js',

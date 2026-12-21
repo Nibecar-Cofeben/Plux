@@ -34,3 +34,29 @@
   .doodle-panoramic-stage p,.doodle-panoramic-stage .doodle-desc{font-size:.8rem!important;line-height:1.3!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0!important}
   .doodle-panoramic-stage .doodle-action-btn,.doodle-panoramic-stage .main-btn{padding:6px 12px!important;font-size:.8rem!important;min-height:32px!important}
 }
+
+/* Jerarquía de capas: sub-modales de Cuenta/Personalizar y reclamo de cuenta siempre por encima de #modal-cuenta */
+#modal-preferencias,
+#modal-personalizar,
+#modal-seguridad,
+#modal-info-personal,
+#modal-amigos,
+#modal-detalle-amigo,
+#modal-crear-grupo,
+#modal-confirmar-logout,
+#modal-embajador-perfil,
+#modal-support,
+#modal-travel-card,
+#modal-pdf-preview,
+.plux-sync-choice-modal {
+  z-index: 1000500 !important;
+}
+#pluxLegacyClaimModal,
+#nibecarLegacyClaimModal {
+  z-index: 1001000 !important;
+}
+#toast-container,
+.chrono-toast-banner,
+.pluxee-toast {
+  z-index: 9999999 !important;
+}

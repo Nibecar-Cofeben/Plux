@@ -1652,8 +1652,8 @@ body.wrapped-open {
   font-weight: 800;
 }
 
-/* ---------- Toast ---------- */
-.toast {
+/* ---------- Toast (scoped to Wrapped .app-shell so it never hijacks Plux toasts) ---------- */
+.app-shell .toast {
   position: fixed;
   bottom: 22px;
   left: 50%;
@@ -1670,7 +1670,7 @@ body.wrapped-open {
   transition: opacity 0.22s ease, transform 0.28s var(--ease-expo);
 }
 
-.toast.show {
+.app-shell .toast.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }

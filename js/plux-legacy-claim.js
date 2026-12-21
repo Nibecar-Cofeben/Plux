@@ -28,7 +28,7 @@
       #${MODAL_ID} {
         position: fixed;
         inset: 0;
-        z-index: 10050;
+        z-index: 1001000;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -152,7 +152,10 @@
    */
   window.esCuentaLegacySinClave = function (userData) {
     if (!userData || typeof userData !== 'object') return false;
-    return !userData.password && !userData.authUid && !userData.uid && !userData.email;
+    if (userData.email) return false;
+    if (userData.password) return false;
+    if (userData.authMethod === 'firebase_local' || userData.authMethod === 'google') return false;
+    return true;
   };
 
   /**
@@ -294,13 +297,14 @@
         }
 
         const hashedPass = await sha256Hex(pass);
+        const existingData = freshSnap.exists ? (freshSnap.data() || {}) : {};
         const updatePayload = {
           password: hashedPass,
           authMethod: 'firebase_local',
           migradoLegacyAt: new Date().toISOString(),
           ultimaConexion: new Date().toISOString()
         };
-        if (authUid) {
+        if (authUid && !existingData.authUid && !existingData.uid) {
           updatePayload.authUid = authUid;
           updatePayload.uid = authUid;
         }

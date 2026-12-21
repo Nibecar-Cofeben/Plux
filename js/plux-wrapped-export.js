@@ -287,7 +287,8 @@
 
       ctx.fillStyle = "#0f172a";
       ctx.font = '700 36px "DM Sans", sans-serif';
-      ctx.fillText(`${L.months[p.peakMonthIdx]} — ${p.months[p.peakMonthIdx]} ${L.daysOut.replace(".", "")}`, 84, 1440);
+      const peakLbl = L.peakDaysLbl || L.daysOut.replace(".", "");
+      ctx.fillText(`${L.months[p.peakMonthIdx]} · ${p.months[p.peakMonthIdx]} ${peakLbl}`, 84, 1440);
       drawFooter(ctx, W, H, "rgba(15,23,42,0.62)");
       ctx.restore();
       return;
@@ -631,16 +632,34 @@
     const format = pickRecorderMime();
     if (!format) throw new Error("MediaRecorder no soportado en este navegador.");
 
-    // 720x1280 @ 30fps keeps file crisp & fast on phones and desktop
-    const W = 720, H = 1280, FPS = 30;
+    // Ensure custom fonts are loaded before drawing frame 0
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch (_) {}
+    }
+
+    // 720x1280 @ 24fps: super crisp, rock-solid H.264/AAC real-time encoding
+    const W = 720, H = 1280, FPS = 24;
+    const FRAME_MS = 1000 / FPS;
     const SLIDE_MS = 2600;
     const TOTAL_SLIDES = 10;
     const TOTAL_MS = SLIDE_MS * TOTAL_SLIDES;
+    const WIPE_MS = 320;
 
     const canvas = document.createElement("canvas");
     canvas.width = W;
     canvas.height = H;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: false });
+
+    // Offscreen cache for the previous slide during wipe transitions (avoids double-render)
+    const prevCache = document.createElement("canvas");
+    prevCache.width = W;
+    prevCache.height = H;
+    const prevCtx = prevCache.getContext("2d", { alpha: false });
+    let cachedSlideIdx = -1;
+
+    // Draw initial frame before starting recorder so frame 0 is never black/blank
+    ctx.setTransform(W / 1080, 0, 0, H / 1920, 0, 0);
+    drawSlide(ctx, 0, profile, theme, lang, 0.25, L, cityMap);
 
     // Mix real destination MP3 audio into MediaStream
     let audioCtx = null;
@@ -660,9 +679,9 @@
 
         const gain = audioCtx.createGain();
         gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.85, audioCtx.currentTime + 0.8);
+        gain.gain.linearRampToValueAtTime(0.85, audioCtx.currentTime + 0.7);
         const endSec = TOTAL_MS / 1000;
-        gain.gain.setValueAtTime(0.85, audioCtx.currentTime + Math.max(1, endSec - 1.5));
+        gain.gain.setValueAtTime(0.85, audioCtx.currentTime + Math.max(1, endSec - 1.4));
         gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + endSec);
 
         audioSource.connect(gain);
@@ -673,16 +692,25 @@
       audioCtx = null;
     }
 
-    const canvasStream = canvas.captureStream(FPS);
-    const tracks = canvasStream.getVideoTracks().concat(audioTrack ? [audioTrack] : []);
+    // Use manual frame pushing when supported for exact ordered timestamps
+    const hasRequestFrame = typeof CanvasCaptureMediaStreamTrack !== "undefined" &&
+      "requestFrame" in CanvasCaptureMediaStreamTrack.prototype;
+    const canvasStream = canvas.captureStream(hasRequestFrame ? 0 : FPS);
+    const videoTrack = canvasStream.getVideoTracks()[0];
+    const tracks = [videoTrack].concat(audioTrack ? [audioTrack] : []);
     const combinedStream = new MediaStream(tracks);
 
-    const recOpts = format.mime ? { mimeType: format.mime, videoBitsPerSecond: 3200000 } : { videoBitsPerSecond: 3200000 };
+    const recOpts = format.mime
+      ? { mimeType: format.mime, videoBitsPerSecond: 2600000 }
+      : { videoBitsPerSecond: 2600000 };
     const recorder = new MediaRecorder(combinedStream, recOpts);
     const chunks = [];
-    recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    recorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) chunks.push(e.data);
+    };
 
-    const donePromise = new Promise((resolve) => {
+    const donePromise = new Promise((resolve, reject) => {
+      recorder.onerror = (e) => reject(e?.error || new Error("Error al grabar video"));
       recorder.onstop = () => {
         const blob = new Blob(chunks, { type: format.mime || `video/${format.ext}` });
         const url = URL.createObjectURL(blob);
@@ -692,46 +720,61 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        setTimeout(() => URL.revokeObjectURL(url), 2500);
         resolve(format.ext);
       };
     });
 
-    recorder.start(200);
+    // No timeslice argument -> single contiguous muxed container (prevents Chrome timestamp jumps)
+    recorder.start();
     if (audioSource) audioSource.start(0);
 
     const startTime = performance.now();
-    const WIPE_MS = 380;
     await new Promise((resolve) => {
-      function tick(now) {
-        const elapsed = now - startTime;
-        const pct = Math.min(1, elapsed / TOTAL_MS);
-        const slideIdx = Math.min(TOTAL_SLIDES - 1, Math.floor(elapsed / SLIDE_MS));
-        const slideElapsed = elapsed - slideIdx * SLIDE_MS;
-        const localT = Math.min(1, slideElapsed / 1400);
+      let stopped = false;
+      function renderStep() {
+        if (stopped) return;
+        const elapsed = performance.now() - startTime;
+        const clamped = Math.min(elapsed, TOTAL_MS);
+        const pct = Math.min(1, clamped / TOTAL_MS);
+        const slideIdx = Math.min(TOTAL_SLIDES - 1, Math.floor(clamped / SLIDE_MS));
+        const slideElapsed = clamped - slideIdx * SLIDE_MS;
+        const localT = Math.min(1, slideElapsed / 1250);
+
+        // Cache the settled previous slide once when entering a new slide
+        if (slideIdx > 0 && cachedSlideIdx !== slideIdx - 1) {
+          prevCtx.setTransform(W / 1080, 0, 0, H / 1920, 0, 0);
+          drawSlide(prevCtx, slideIdx - 1, profile, theme, lang, 1, L, cityMap);
+          cachedSlideIdx = slideIdx - 1;
+        }
 
         ctx.setTransform(W / 1080, 0, 0, H / 1920, 0, 0);
-
         if (slideIdx > 0 && slideElapsed < WIPE_MS) {
           const wt = easeOutExpo(slideElapsed / WIPE_MS);
-          // Outgoing slide gently dims & shifts left
+          // Draw cached outgoing slide (1 fast blit instead of full redraw!)
           ctx.save();
-          ctx.translate(-40 * wt, 0);
-          drawSlide(ctx, slideIdx - 1, profile, theme, lang, 1, L, cityMap);
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.drawImage(prevCache, -Math.round(32 * wt), 0);
           ctx.fillStyle = `rgba(0,0,0,${0.32 * wt})`;
-          ctx.fillRect(0, 0, 1080, 1920);
+          ctx.fillRect(0, 0, W, H);
           ctx.restore();
 
           // Incoming slide wipes in smoothly from right edge
           ctx.save();
-          const cutX = 1080 * (1 - wt);
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          const cutX = Math.round(W * (1 - wt));
           ctx.beginPath();
-          ctx.rect(cutX, 0, 1080 - cutX, 1920);
+          ctx.rect(cutX, 0, W - cutX, H);
           ctx.clip();
-          drawSlide(ctx, slideIdx, profile, theme, lang, Math.max(0.28, localT), L, cityMap);
+          ctx.setTransform(W / 1080, 0, 0, H / 1920, 0, 0);
+          drawSlide(ctx, slideIdx, profile, theme, lang, Math.max(0.32, localT), L, cityMap);
           ctx.restore();
         } else {
           drawSlide(ctx, slideIdx, profile, theme, lang, localT, L, cityMap);
+        }
+
+        if (hasRequestFrame && videoTrack && typeof videoTrack.requestFrame === "function") {
+          try { videoTrack.requestFrame(); } catch (_) {}
         }
 
         if (typeof onProgress === "function") {
@@ -739,18 +782,22 @@
         }
 
         if (elapsed >= TOTAL_MS) {
+          stopped = true;
           resolve();
         } else {
-          requestAnimationFrame(tick);
+          // Drift-corrected timer so background/tab slowdowns never stretch video to 100+ seconds
+          const nextDue = startTime + (Math.floor(elapsed / FRAME_MS) + 1) * FRAME_MS;
+          const wait = Math.max(8, nextDue - performance.now());
+          setTimeout(renderStep, wait);
         }
       }
-      requestAnimationFrame(tick);
+      renderStep();
     });
 
     if (audioSource) {
       try { audioSource.stop(); } catch (_) {}
     }
-    recorder.stop();
+    try { recorder.stop(); } catch (_) {}
     const ext = await donePromise;
     if (audioCtx) {
       try { await audioCtx.close(); } catch (_) {}

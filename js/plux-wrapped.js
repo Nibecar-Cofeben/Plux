@@ -1,3 +1,4 @@
+function _wrapEsc(v){return v==null?'':String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
 /* ==========================================================================
    Plux Wrapped 2026 — Production Stories Engine
    Connects real Plux trip data (via PluxWrappedStats) with 5-language i18n,
@@ -503,6 +504,102 @@
         sprinter: { title: "Collezionista di Fuge", desc: "Preferisci partire spesso invece di aspettare un solo viaggio." }
       },
       traits: ["Ritmo", "Portata", "Focus"]
+    },
+    pt: {
+      months: ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"],
+      mShort: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+      backApp: "Voltar ao Plux",
+      railDesc: "Sua retrospectiva do ano gerada 100% no seu navegador a partir das suas viagens no Plux.",
+      yourData: "Seus dados",
+      realLabel: "Minhas viagens reais",
+      examples: "Exemplos",
+      soundtrack: "Trilha sonora (CC BY 4.0)",
+      listen: "Ouvir",
+      mute: "Silenciar",
+      prev: "Anterior",
+      next: "Próximo",
+      profile: "Perfil",
+      inMotion: "em movimento.",
+      startBtn: "Ver meu ano",
+      daysOut: "dias fora de casa.",
+      daysLine: "Tempo real com os planos na agenda e a mala pronta.",
+      matrixTitle: "Cada ponto é um dia do seu ano",
+      ofYear: "do ano",
+      tripsSaved: "viagens registradas",
+      eventsPlanned: "planos na agenda",
+      mapLine1: "Seu mapa não",
+      mapLine2: "ficou",
+      mapEm: "parado.",
+      citiesWord: "cidades",
+      noKmYet: "Adicione destinos com nome de cidade para calcular quilômetros.",
+      kmFact: "Distância estimada entre seus destinos registrados.",
+      peakHeading: "Seu mês mais intenso",
+      peakComment: "O mês que concentrou mais dias de viagem na sua agenda.",
+      peakDaysLbl: "dias em viagens",
+      ofItinerary: "do seu roteiro",
+      catLine: "Sua categoria mais repetida entre todas as atividades.",
+      walletLine1: "Assim fechou seu",
+      walletLine2: "orçamento de viagem.",
+      avgDay: "média por dia",
+      noSpend: "Sem gastos lançados",
+      mainCurrency: "Moedas usadas",
+      tripsCount: "Viagens analisadas",
+      statusWord: "Resumo local",
+      soloLabel: "Só você",
+      onePerson: "1 pessoa",
+      peopleWord: "pessoas",
+      tribeLine: "Com quem você dividiu a estrada este ano.",
+      groupMvp: "Viagem em grupo",
+      groupMvpSub: "Acompanhantes sem nome cadastrado",
+      soloLine: "Um único nome em cada reserva.",
+      soloMvp: "Modo Solo",
+      soloMvpSub: "No seu próprio ritmo",
+      emptyTitle: "Ainda não há viagens",
+      emptyDesc: "Salve pelo menos uma viagem no Plux para gerar sua retrospectiva do ano.",
+      emptyCta: "Ir para o Plux",
+      mvpSub: "viagens compartilhadas",
+      nextLine1: "O que te espera",
+      nextLine2: "em",
+      nextEm: "2027.",
+      nextCta: "Ver guia no Plux",
+      nextReasons: {
+        food: "Pelo seu foco em gastronomia, este destino combina perfeitamente com seu próximo ano.",
+        culture: "Com seu ritmo cultural, aqui a agenda fica cheia desde o primeiro dia.",
+        nature: "Ideal para equilibrar cidade, caminhadas e boas vistas.",
+        experience: "Um clássico pendente que ainda não aparece no seu mapa de 2026."
+      },
+      avgDaysLbl: "dias por viagem",
+      vouchersSaved: "vouchers salvos",
+      notesSaved: "notas em viagens",
+      activitiesWord: "atividades totais",
+      posterTitle: "Seu pôster",
+      videoBtn: "Baixar vídeo com música (MP4)",
+      videoRecording: "Gravando",
+      videoDone: "Vídeo baixado",
+      allPngBtn: "Todas (10 PNG)",
+      downloadBtn: "PNG Pôster",
+      shareBtn: "Compartilhar",
+      replayBtn: "Ver novamente",
+      sheetTitle: "Escolher dados",
+      posterDaysLabel: "dias fora de casa",
+      posterDist: "DISTÂNCIA",
+      posterCities: "DESTINOS",
+      posterPeak: "MÊS PICO",
+      posterTopCat: "CATEGORIA #1",
+      toastSaved: "Pôster 1080×1920 salvo",
+      toastMuted: "Música pausada",
+      toastPlaying: "Tocando",
+      demoBadge: "Exemplo",
+      realBadge: "Dados reais",
+      categories: { food: "Gastronomia", culture: "Cultura", nature: "Natureza", shopping: "Compras", transit: "Transporte", stay: "Hospedagem", experience: "Experiências" },
+      archetypes: {
+        architect: { title: "Arquiteto de Horizontes", desc: "Roteiros precisos, destinos bem conectados e critério claro em cada dia." },
+        foodie: { title: "Curador do Bom Viver", desc: "Seu parâmetro de viagem são boas refeições, cafés e aproveitar sem pressa." },
+        solo: { title: "Nômade da Estrada", desc: "Mala leve, orçamento controlado e liberdade total para seguir no seu ritmo." },
+        explorer: { title: "Explorador de Trilhas", desc: "Mais trilhas, mirantes e ar livre do que filas em shoppings." },
+        sprinter: { title: "Colecionador de Escapadas", desc: "Você prefere viajar sempre do que esperar o ano inteiro por uma única viagem." }
+      },
+      traits: ["Ritmo", "Alcance", "Foco"]
     }
   };
 
@@ -774,7 +871,7 @@
         <g>
           <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="22" fill="#f8fafc" stroke="#090d16" stroke-width="2"></circle>
           <text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" fill="#090d16" font-family="Archivo, sans-serif" font-size="12" font-weight="800">${m.init}</text>
-          <text x="${x.toFixed(1)}" y="${(y + 36).toFixed(1)}" text-anchor="middle" fill="#090d16" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">${m.name}</text>
+          <text x="${x.toFixed(1)}" y="${(y + 36).toFixed(1)}" text-anchor="middle" fill="#090d16" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">${_wrapEsc(m.name)}</text>
         </g>`;
     });
     svg.innerHTML = `
@@ -866,7 +963,7 @@
     $("#liner-list").innerHTML = (p.moments || []).slice(0, 3).map((m, i) => `
       <div class="liner-row rv dl-${i + 2}">
         <div class="liner-num">${i + 1}</div>
-        <div class="liner-text"><strong>${m.title}</strong><span>${m.city || ""}</span></div>
+        <div class="liner-text"><strong>${_wrapEsc(m.title)}</strong><span>${m.city || ""}</span></div>
         <div class="liner-time">${m.time || ""}</div>
       </div>
     `).join("");

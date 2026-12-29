@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <script defer src="/js/plux-init.js?v=1790010000093"></script>
+  <script defer src="/js/plux-init.js?v=1790010000097"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Plux · Planificador Inteligente de Viajes e Itinerarios</title>
   
@@ -137,6 +137,10 @@
           <div role="button" tabindex="0" class="lang-option" data-lang="en" onclick="window.setLanguage('en')">
             <span class="lang-name">English</span>
             <span class="lang-badge">EN</span>
+          </div>
+          <div role="button" tabindex="0" class="lang-option" data-lang="pt" onclick="window.setLanguage('pt')">
+            <span class="lang-name">Português</span>
+            <span class="lang-badge">PT</span>
           </div>
           <div role="button" tabindex="0" class="lang-option" data-lang="fr" onclick="window.setLanguage('fr')">
             <span class="lang-name">Français</span>
@@ -2240,10 +2244,10 @@
 
       <div class="bitacora-toolbar">
         <div class="bitacora-tabs-nav">
-          <button type="button" class="bitacora-tab-btn active" id="bitacora-tab-btn-feed" onclick="window.switchBitacoraTab('feed')">
+          <button type="button" class="bitacora-tab-btn active" id="bitacora-tab-btn-feed" onclick="document.getElementById('bitacora-feed-container') && (document.getElementById('bitacora-feed-container').style.display='block')">
             <i class="fa-solid fa-book-open"></i> <span data-i18n="tools_modals.tab_entries">Registros de Viaje</span>
           </button>
-          <button type="button" class="bitacora-tab-btn" id="bitacora-tab-btn-wrapped" onclick="window.switchBitacoraTab('wrapped')">
+          <button type="button" class="bitacora-tab-btn" id="bitacora-tab-btn-wrapped" onclick="window.location.href='/wrapped.html'">
             <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="tools_modals.tab_wrapped">✨ Plux Wrapped</span>
           </button>
         </div>
@@ -2359,88 +2363,9 @@
 
 <!-- MODAL DEEP INTERACTIVO: FOGÓN CRIOLLO & MATERÍA (Inyectado dinámicamente en JS) -->
   <div class="tradicion-fogon-overlay" id="tradicionFogonModal"></div>
-
-  <!-- MODAL INMERSIVO DE STORIES (PLUX WRAPPED) -->
-  <div id="modal-wrapped-stories" style="display:none;">
-    <div class="wrapped-stories-viewport">
-      <div class="stories-header">
-        <div class="stories-progress-bars" id="storiesProgressBars">
-          <div class="story-progress-item"><div class="story-progress-fill"></div></div>
-          <div class="story-progress-item"><div class="story-progress-fill"></div></div>
-          <div class="story-progress-item"><div class="story-progress-fill"></div></div>
-          <div class="story-progress-item"><div class="story-progress-fill"></div></div>
-          <div class="story-progress-item"><div class="story-progress-fill"></div></div>
-        </div>
-        <div class="stories-top-controls">
-          <div class="stories-brand">✨ <span>PLUX WRAPPED</span></div>
-          <button type="button" class="stories-close-btn" onclick="window.cerrarWrappedStories()" title="Cerrar" data-i18n-title="tools_modals.stories_close">&times;</button>
-        </div>
-      </div>
-      <div class="story-tap-area story-tap-left" onclick="window.storyPrev(event)"></div>
-      <div class="story-tap-area story-tap-right" onclick="window.storyNext(event)"></div>
-      <div class="stories-slide-container" id="storiesSlidesWrapper"></div>
-    </div>
-  </div>
-
   <script defer src="/js/plux-wrapped-banner.js"></script>
 
-  <!-- Page Pulse Tracking Script -->
-  <script>
-(function(){
-  if(window.self!==window.top)return;
-  var pid="b1fc78c1-37d9-4150-8501-92d8058cd07f";
-  var tk="96ff6d6d-e255-42ff-ada8-75dcf24513f5";
-  var ep="https://esnubozrjxrbegatzusu.supabase.co/functions/v1/track";
-  var sid=sessionStorage.getItem("_pp_sid")||Math.random().toString(36).slice(2);
-  sessionStorage.setItem("_pp_sid",sid);
-  var vid=localStorage.getItem("_pp_vid")||Math.random().toString(36).slice(2);
-  localStorage.setItem("_pp_vid",vid);
-  var lastUrl=location.href;
-  function send(t,n){
-    fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({page_id:pid,token:tk,url:location.href,referrer:document.referrer,
-        user_agent:navigator.userAgent,screen_width:screen.width,
-        session_id:sid,visitor_id:vid,event_type:t,element_name:n||null})});
-  }
-  send("pageview");
-  document.addEventListener("click",function(e){
-    var el=e.target.closest("a,button,[role='button'],input[type='submit']");
-    if(!el)return;
-    var p=el;while(p){var s=getComputedStyle(p);if(s.position==="fixed"||s.position==="sticky"){var r=p.getBoundingClientRect();if(r.width>window.innerWidth*0.4&&r.height>window.innerHeight*0.3)return;}p=p.parentElement;}
-    var name=el.getAttribute("data-pp")||el.innerText||el.getAttribute("aria-label")||el.tagName;
-    if(name)send("click",name.trim().substring(0,100));
-  });
-  function checkUrl(){if(location.href!==lastUrl){lastUrl=location.href;send("pageview");}}
-  var origPush=history.pushState;history.pushState=function(){origPush.apply(this,arguments);checkUrl();};
-  var origReplace=history.replaceState;history.replaceState=function(){origReplace.apply(this,arguments);checkUrl();};
-  window.addEventListener("popstate",checkUrl);
-  setInterval(function(){if(!document.hidden)send("ping");},15000);
-  var _cc={};
-  function trackConversion(label){var k=label||"_";if(_cc[k])return;_cc[k]=1;send("conversion",label||null);}
-  window.PagePulse=window.PagePulse||{};
-  window.PagePulse.trackConversion=trackConversion;
-  window.pagePulse=window.PagePulse;
-  /* Web Vitals: LCP, CLS, INP, page load time */
-  var _v={cls:0,inp:0};
-  try{
-    if(window.PerformanceObserver){
-      try{new PerformanceObserver(function(l){var e=l.getEntries();if(e.length)_v.lcp=Math.round(e[e.length-1].startTime);}).observe({type:"largest-contentful-paint",buffered:true});}catch(e){}
-      try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(!e.hadRecentInput)_v.cls+=e.value;});}).observe({type:"layout-shift",buffered:true});}catch(e){}
-      try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.duration>_v.inp)_v.inp=Math.round(e.duration);});}).observe({type:"event",buffered:true,durationThreshold:40});}catch(e){}
-    }
-  }catch(e){}
-  function flushVitals(){
-    if(_v._sent)return;_v._sent=1;
-    try{var nt=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(nt&&nt.loadEventEnd)_v.load=Math.round(nt.loadEventEnd);}catch(e){}
-    var dt=(screen.width&&screen.width<768)?"mobile":"desktop";
-    var payload={page_id:pid,token:tk,url:location.href,session_id:sid,event_type:"vitals",vitals:{lcp:_v.lcp||null,cls:_v.cls?Math.round(_v.cls*1000)/1000:null,inp:_v.inp||null,load_time:_v.load||null,device_type:dt}};
-    try{if(navigator.sendBeacon){navigator.sendBeacon(ep,new Blob([JSON.stringify(payload)],{type:"application/json"}));}else{fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true});}}catch(e){}
-  }
-  addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flushVitals();});
-  addEventListener("pagehide",flushVitals);
-})();
-</script>
-  <!-- End Page Pulse Tracking Script -->
+  
 </body>
 </html>
 

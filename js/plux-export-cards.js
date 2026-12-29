@@ -461,6 +461,23 @@ const i18nCardDictionary = {
     scanSub: 'Apri l\'itinerario completo su Plux',
     flexible: 'Flessibile',
     scheduled: 'programmate'
+  },
+  pt: {
+    tag: 'ROTEIRO OFICIAL',
+    travelingTo: 'EXPEDIÇÃO PARA',
+    statusLive: 'AO VIVO',
+    origin: 'ORIGEM',
+    mainDest: 'DESTINO PRINCIPAL',
+    routeTitle: 'ROTA & PARADAS',
+    destinations: 'DESTINOS',
+    days: 'DIAS',
+    activities: 'ATIVIDADES',
+    estBudget: 'ORÇAMENTO EST.',
+    scanCta: 'ESCANEIE COM SUA CÂMERA',
+    modeReaderLabel: 'MODO LEITOR (SOMENTE LEITURA)',
+    scanSub: 'Abra o roteiro interativo no Plux',
+    flexible: 'Flexível',
+    scheduled: 'programadas'
   }
 };
 
@@ -498,7 +515,7 @@ async function recopilarDatosTravelCard() {
             });
           }
           if (dia.alojamiento) {
-            dCost += conv(Number.parseFloat(dia.alojamiento.precio || 0) || 0, dia.alojamiento.moneda);
+            dCost += conv(Number.parseFloat((dia.alojamiento.precioTotal ?? dia.alojamiento.precio) || 0) || 0, dia.alojamiento.moneda);
           }
           if (dia.costosAdicionales && Array.isArray(dia.costosAdicionales)) {
             dia.costosAdicionales.forEach(c => {
@@ -964,7 +981,7 @@ async function renderTravelCardCanvas(ratio = '9:16') {
     ctx.save();
     ctx.beginPath();
     ctx.roundRect(240, 42, 230, 44, 22);
-    ctx.fillStyle = 'linear-gradient(135deg, #ec4899, #a855f7)';
+    (() => { const _g = ctx.createLinearGradient(0, 0, canvas.width || 1080, canvas.height || 1080); _g.addColorStop(0, '#ec4899'); _g.addColorStop(1, '#a855f7'); ctx.fillStyle = _g; })();
     ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 16px Outfit, Inter, Arial, sans-serif';
@@ -1197,7 +1214,7 @@ async function renderTravelCardCanvas(ratio = '9:16') {
     ctx.save();
     ctx.beginPath();
     ctx.roundRect(80, heroY + 30, tagW, tagH, 23);
-    ctx.fillStyle = 'linear-gradient(135deg, #ec4899, #a855f7)';
+    (() => { const _g = ctx.createLinearGradient(0, 0, canvas.width || 1080, canvas.height || 1080); _g.addColorStop(0, '#ec4899'); _g.addColorStop(1, '#a855f7'); ctx.fillStyle = _g; })();
     ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 18px Outfit, Inter, Arial, sans-serif';
@@ -1382,7 +1399,7 @@ async function renderTravelCardCanvas(ratio = '9:16') {
     ctx.save();
     ctx.beginPath();
     ctx.roundRect(leftX + 240, 56, 240, 48, 24);
-    ctx.fillStyle = 'linear-gradient(135deg, #ec4899, #a855f7)';
+    (() => { const _g = ctx.createLinearGradient(0, 0, canvas.width || 1080, canvas.height || 1080); _g.addColorStop(0, '#ec4899'); _g.addColorStop(1, '#a855f7'); ctx.fillStyle = _g; })();
     ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 18px Outfit, Inter, Arial, sans-serif';
@@ -1783,18 +1800,52 @@ async function asegurarJsPDF() {
   return JsPDFCtor;
 }
 
+function sanitizePdfText(val) {
+  return String(val == null ? '' : val)
+    .replace(/\u2192/g, '->')
+    .replace(/\u2190/g, '<-')
+    .replace(/[\u2022\u00B7]/g, '-')
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u2014\u2013]/g, '-')
+    .replace(/[^\x20-\x7E\xA0-\xFF\r\n]/g, '')
+    .trim();
+}
+
+function sanitizeAutoTableCells(rows) {
+  if (!Array.isArray(rows)) return rows;
+  return rows.map((row) => Array.isArray(row) ? row.map((cell) => {
+    if (cell && typeof cell === 'object' && 'content' in cell) {
+      return { ...cell, content: sanitizePdfText(cell.content) };
+    }
+    return sanitizePdfText(cell);
+  }) : row);
+}
+
 function safeAutoTable(doc, options) {
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const sanitizedOpts = {
+    ...options,
+    head: sanitizeAutoTableCells(options.head),
+    body: sanitizeAutoTableCells(options.body),
+    willDrawPage: (data) => {
+      if (data && data.pageNumber && data.pageNumber >= 3) {
+        doc.setFillColor(11, 17, 32);
+        doc.rect(0, 0, pageWidth, pageHeight, 'F');
+      }
+      if (typeof options.willDrawPage === 'function') options.willDrawPage(data);
+    }
+  };
   if (typeof doc.autoTable === 'function') {
-    doc.autoTable(options);
+    doc.autoTable(sanitizedOpts);
     return;
   }
   // Fallback nativo si jspdf-autotable no pudo cargarse (offline / CDN bloqueado)
-  const marginLeft = (options.margin && options.margin.left) || 14;
-  const marginRight = (options.margin && options.margin.right) || 14;
-  const pageWidth = doc.internal.pageSize.getWidth();
-  const pageHeight = doc.internal.pageSize.getHeight();
+  const marginLeft = (sanitizedOpts.margin && sanitizedOpts.margin.left) || 14;
+  const marginRight = (sanitizedOpts.margin && sanitizedOpts.margin.right) || 14;
   const usableW = pageWidth - marginLeft - marginRight;
-  let y = options.startY || 28;
+  let y = sanitizedOpts.startY || 28;
   const rowH = 7;
 
   const drawRow = (cells, isHeader, rowIndex) => {
@@ -1821,17 +1872,17 @@ function safeAutoTable(doc, options) {
     }
     cells.forEach((cell, idx) => {
       const rawText = (cell && typeof cell === 'object' && 'content' in cell) ? cell.content : cell;
-      const textStr = String(rawText ?? '').slice(0, 42);
+      const textStr = sanitizePdfText(rawText).slice(0, 42);
       doc.text(textStr, marginLeft + idx * colW + 2, y + 4.8);
     });
     y += rowH;
   };
 
-  if (Array.isArray(options.head)) {
-    options.head.forEach((row) => drawRow(row, true, 0));
+  if (Array.isArray(sanitizedOpts.head)) {
+    sanitizedOpts.head.forEach((row) => drawRow(row, true, 0));
   }
-  if (Array.isArray(options.body)) {
-    options.body.forEach((row, idx) => drawRow(row, false, idx));
+  if (Array.isArray(sanitizedOpts.body)) {
+    sanitizedOpts.body.forEach((row, idx) => drawRow(row, false, idx));
   }
   doc.lastAutoTable = { finalY: y };
 }
@@ -1901,7 +1952,7 @@ async function exportarPDF() {
             });
           }
           if (dia.alojamiento) {
-            dCost += convPdf(Number.parseFloat(dia.alojamiento.precio || 0) || 0, dia.alojamiento.moneda);
+            dCost += convPdf(Number.parseFloat((dia.alojamiento.precioTotal ?? dia.alojamiento.precio) || 0) || 0, dia.alojamiento.moneda);
           }
           if (dia.costosAdicionales && Array.isArray(dia.costosAdicionales)) {
             dia.costosAdicionales.forEach(c => {
@@ -2028,7 +2079,7 @@ async function exportarPDF() {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(26);
   doc.setTextColor(255, 255, 255);
-  const cleanTitlePDF = (tripTitle || t('cards.pdf_default_title')).toUpperCase();
+  const cleanTitlePDF = sanitizePdfText((tripTitle || t('cards.pdf_default_title')).toUpperCase());
   const splitTitle = doc.splitTextToSize(cleanTitlePDF, pageWidth - 28);
   doc.text(splitTitle, 14, 46);
 
@@ -2039,7 +2090,7 @@ async function exportarPDF() {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10.5);
   doc.setTextColor(148, 163, 184);
-  doc.text(t('cards.pdf_organized_by', { names: companionsFormatted }), 14, afterTitleY);
+  doc.text(sanitizePdfText(t('cards.pdf_organized_by', { names: companionsFormatted })), 14, afterTitleY);
 
   // ================= INTERACTIVE BUTTON (READER MODE) =================
   // Clean ASCII text without unicode emojis to prevent any character corruption (no Ø=þ€)
@@ -2052,7 +2103,7 @@ async function exportarPDF() {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9.5);
   doc.setTextColor(255, 255, 255);
-  doc.text(t('cards.pdf_cta_live_reader'), pageWidth / 2, ctaBtnY + 7.2, { align: 'center' });
+  doc.text(sanitizePdfText(t('cards.pdf_cta_live_reader')), pageWidth / 2, ctaBtnY + 7.2, { align: 'center' });
 
   // Add clickable hyperlink directly on PDF button
   doc.link(14, ctaBtnY, ctaBtnW, ctaBtnH, { url: shareUrl });
@@ -2286,8 +2337,12 @@ async function exportarPDF() {
   doc.text(t('cards.pdf_footer_p2'), pageWidth / 2, pageHeight - 7, { align: 'center' });
 
   // 3. Output to Modal with Download & Print
+  if (window._lastPluxPdfBlobUrl) {
+    try { URL.revokeObjectURL(window._lastPluxPdfBlobUrl); } catch (_) {}
+  }
   const pdfBlob = doc.output('blob');
   const pdfBlobUrl = URL.createObjectURL(pdfBlob);
+  window._lastPluxPdfBlobUrl = pdfBlobUrl;
   const safeFilename = `plux_${(tripTitle || 'itinerario').toLowerCase().replace(/[^a-z0-9]/g, '_')}.pdf`;
 
   const modal = document.getElementById('modal-pdf-preview');

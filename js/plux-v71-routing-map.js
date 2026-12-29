@@ -351,6 +351,73 @@
       geo_not_supported: 'Il tuo dispositivo non supporta la geolocalizzazione.',
       your_location: '📍 La tua posizione attuale',
       geo_failed: 'Impossibile ottenere la tua posizione attuale.'
+    },
+    pt: {
+      layer_dark: 'Escuro',
+      layer_voyager: 'Ruas',
+      layer_satellite: 'Satélite',
+      layer_osm: 'OSM',
+      mode_foot: 'A pé',
+      mode_transit: 'Transporte',
+      mode_driving: 'Carro',
+      general_route: 'Rota geral',
+      day_short: 'D{n}',
+      day_label: 'Dia {n}',
+      search_placeholder: 'Buscar lugar para adicionar ao dia...',
+      pin: 'Pin',
+      gps: 'GPS',
+      my_location: 'Minha localização',
+      optimize_cities: 'Otimizar cidades',
+      optimize_order: 'Otimizar ordem',
+      import_maps: 'Importar Maps',
+      list: 'Lista',
+      google_maps: 'Google Maps',
+      stops_count: '{n} paradas',
+      stops_singular: '1 parada',
+      route_viable: 'Rota viável',
+      tight_count: '{n} conexão apertada',
+      impossible_count: '{n} deslocamento(s) não chegam a tempo',
+      tsp_saved: 'Economia TSP: {km} km',
+      undo: 'Desfazer',
+      no_geocoded_stops: 'Sem paradas geocodificadas nesta vista.',
+      circular_origin: 'Saída e retorno',
+      origin: 'Origem',
+      days_acts: '{d} dia(s) · {e} ativ.',
+      return_to: 'Retorno a {name}',
+      needs_margin: 'Precisa {travel}m (margem {gap}m)',
+      tight_free: 'Apertado ({gap}m livres)',
+      est_abbr: '(est.)',
+      approx_abbr: '(aprox.)',
+      stop_fallback: 'Parada {n}',
+      sort_proximity: 'Ordenar por proximidade',
+      view_day_route: 'Ver rota do dia',
+      import_maps_list: 'Importar Maps / Lista',
+      chip_needs_margin: 'Precisa {travel} min (você tem {gap} min)',
+      chip_tight: 'Conexão apertada ({gap} min livres)',
+      mini_summary: '{n} parada(s) · Distância estimada: {km} km',
+      open_interactive_map: 'Abrir mapa interativo',
+      need_3_day_stops: 'Adicione pelo menos 3 paradas no dia para otimizar a ordem.',
+      need_3_geocoded: 'Não foi possível localizar pelo menos 3 paradas com coordenadas para reordenar.',
+      already_shortest_day: '✅ A ordem atual já é a mais curta por proximidade.',
+      day_optimized: '✨ Paradas otimizadas: você economiza {km} km (~{min} min).',
+      need_3_dests: 'Adicione pelo menos 3 destinos para otimizar a rota geral.',
+      locked_cruise_order: 'Esta viagem inclui paradas com ordem fixa de reserva/cruzeiro.',
+      no_coords_for: 'Coordenadas não encontradas para {name}.',
+      already_shortest_cities: '✅ A rota entre cidades já está otimizada.',
+      general_optimized: '✨ Rota geral otimizada: você economiza {km} km.',
+      order_restored: '↩️ Ordem anterior restaurada.',
+      select_day_for_pin: 'Escolha um dia específico acima para fixar um pin no mapa.',
+      pin_mode_hint: '📌 Toque em qualquer ponto do mapa para adicionar uma parada a este dia.',
+      pin_prompt: 'Nome do lugar para adicionar ao dia:',
+      pin_default_place: 'Lugar em {dest}',
+      pin_default_point: 'Ponto em {dest} ({lat}, {lon})',
+      pin_manual_note: 'Pin manual ({lat}, {lon})',
+      create_dest_first: 'Crie ou abra um destino primeiro para buscar lugares.',
+      added_from_map_note: 'Adicionado pelo mapa',
+      added_to_day: '📍 "{query}" adicionado ao Dia {day}.',
+      geo_not_supported: 'Seu dispositivo não suporta geolocalização.',
+      your_location: '📍 Sua localização atual',
+      geo_failed: 'Não foi possível obter sua localização atual.'
     }
   };
 
@@ -673,9 +740,12 @@
 
     if (straightKm > 600 || !isOnline || osrmThrottled || typeof fetch !== 'function') {
       const fb = buildFallbackLeg(from, to, cleanMode);
-      memCache.set(cacheKey, fb);
-      if (root.PluxIDB && typeof root.PluxIDB.saveCachedRoute === 'function') {
-        void root.PluxIDB.saveCachedRoute({ key: cacheKey, ...fb });
+      // Solo persistir en caché de 14 días si es vuelo/larga distancia real (> 600 km), no fallbacks offline o throttled
+      if (straightKm > 600) {
+        memCache.set(cacheKey, fb);
+        if (root.PluxIDB && typeof root.PluxIDB.saveCachedRoute === 'function') {
+          void root.PluxIDB.saveCachedRoute({ key: cacheKey, ...fb });
+        }
       }
       return fb;
     }

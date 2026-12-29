@@ -71,7 +71,12 @@
   }
 
   function injectStylesheet(href, integrity) {
-    if (document.querySelector('link[href="' + href + '"]')) return;
+    var baseHref = String(href || '').split('?')[0];
+    var existingLinks = document.querySelectorAll('link[rel="stylesheet"], link[rel="preload"][as="style"]');
+    for (var i = 0; i < existingLinks.length; i++) {
+      var curHref = (existingLinks[i].getAttribute('href') || '').split('?')[0];
+      if (curHref === baseHref) return;
+    }
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = href;
@@ -156,10 +161,10 @@
     injectStylesheet('/css/plux-v71.css' + assetVersionSuffix);
     var paths = [
       '/js/plux-i18n-catalog.js' + assetVersionSuffix,
+      '/js/plux-collab.js' + assetVersionSuffix,
       '/js/plux-export-cards.js' + assetVersionSuffix,
       '/js/plux-templates.js' + assetVersionSuffix,
       '/js/plux-social-chat.js' + assetVersionSuffix,
-      '/js/plux-collab.js' + assetVersionSuffix,
       '/js/plux-herramientas.js' + assetVersionSuffix,
       '/js/plux-wrapped-stats.js' + assetVersionSuffix,
       '/js/plux-wrapped.js' + assetVersionSuffix,
@@ -174,15 +179,18 @@
       return Promise.all([
         injectScriptPromise('/js/plux-v71-routing-map.js' + assetVersionSuffix),
         injectScriptPromise('/js/plux-v71-splitwise.js' + assetVersionSuffix),
-        injectScriptPromise('/js/plux-v71-vault-ingest.js' + assetVersionSuffix)
+        injectScriptPromise('/js/plux-v71-vault-ingest.js' + assetVersionSuffix),
+        injectScriptPromise('/js/plux-v71-mail-ingest.js' + assetVersionSuffix)
       ]);
     }).then(function () {
-      if (document.getElementById('listaPlantillas') && typeof window.renderPlantillasOficiales === 'function') {
+      if (document.getElementById('plantillasOficialesList') && typeof window.renderPlantillasOficiales === 'function') {
         window.renderPlantillasOficiales();
       }
-      if (typeof window.renderPlantillasComunidad === 'function' && document.getElementById('listaPlantillasComunidad')) {
+      if (typeof window.renderPlantillasComunidad === 'function' && document.getElementById('plantillasComunidadList')) {
         window.renderPlantillasComunidad();
       }
+    }).catch(function () {
+      featureModulesPromise = null;
     });
     return featureModulesPromise;
   }
@@ -247,11 +255,12 @@
       window.addEventListener('DOMContentLoaded', scheduleAutoLoad, { once: true });
     }
   }
-  // Fecha de habilitación oficial del tema Navidad: 24/12/2026 en adelante
+  // Fecha de habilitación oficial del tema Navidad: temporada festiva (20 dic – 6 ene)
   function isNavidadThemeUnlocked() {
     var now = new Date();
-    var unlockAt = new Date(2026, 11, 24, 0, 0, 0);
-    return now >= unlockAt;
+    var m = now.getMonth();
+    var d = now.getDate();
+    return (m === 11 && d >= 20) || (m === 0 && d <= 6);
   }
   window.isNavidadThemeUnlocked = isNavidadThemeUnlocked;
 

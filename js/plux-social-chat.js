@@ -568,8 +568,8 @@
             </div>
             <div style="display:flex; flex-direction:column; gap:4px; margin-top:4px;">
               ${items.map((it, idx) => `
-                <label class="plux-chat-checklist-item" onclick="window.toggleChecklistItemInChat('${m.id}', ${idx})">
-                  <input type="checkbox" ${it.done ? 'checked' : ''} onclick="event.stopPropagation(); window.toggleChecklistItemInChat('${m.id}', ${idx})">
+                <label class="plux-chat-checklist-item" onclick="window.toggleChecklistItemInChat('${String(m.id||'').replace(/[^a-zA-Z0-9_-]/g,'')}', ${idx})">
+                  <input type="checkbox" ${it.done ? 'checked' : ''} onclick="event.stopPropagation(); window.toggleChecklistItemInChat('${String(m.id||'').replace(/[^a-zA-Z0-9_-]/g,'')}', ${idx})">
                   <span style="${it.done ? 'text-decoration:line-through; opacity:0.6;' : ''}">${escapeHtml(it.text)}</span>
                 </label>
               `).join('')}
@@ -596,7 +596,7 @@
                 const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
                 const hasVoted = votes.includes(myNick);
                 return `
-                  <div class="plux-poll-option ${hasVoted ? 'voted' : ''}" onclick="window.votarEncuestaChat('${m.id}', ${optIdx})" style="position:relative; background:rgba(255,255,255,0.04); border:1px solid ${hasVoted ? '#38bdf8' : 'rgba(255,255,255,0.1)'}; border-radius:9px; padding:8px 10px; cursor:pointer; overflow:hidden; transition:all 0.2s ease;">
+                  <div class="plux-poll-option ${hasVoted ? 'voted' : ''}" onclick="window.votarEncuestaChat('${String(m.id||'').replace(/[^a-zA-Z0-9_-]/g,'')}', ${optIdx})" style="position:relative; background:rgba(255,255,255,0.04); border:1px solid ${hasVoted ? '#38bdf8' : 'rgba(255,255,255,0.1)'}; border-radius:9px; padding:8px 10px; cursor:pointer; overflow:hidden; transition:all 0.2s ease;">
                     <div class="plux-poll-progress" style="position:absolute; top:0; left:0; bottom:0; width:${pct}%; background:${hasVoted ? 'rgba(56,189,248,0.28)' : 'rgba(255,255,255,0.08)'}; pointer-events:none; transition:width 0.3s ease;"></div>
                     <div style="position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; font-size:0.84rem; font-weight:600;">
                       <span style="display:flex; align-items:center; gap:6px; color:#f1f5f9;">
@@ -622,7 +622,7 @@
         const caption = m.cardData?.caption || t('social.photo_default_caption');
         cardHtml = `
           <div class="plux-msg-photo-card" onclick="window.abrirFotoGrande('${escapeHtml(photoUrl).replace(/'/g, "\\'")}', '${escapeHtml(caption).replace(/'/g, "\\'")}')">
-            <img src="${photoUrl}" alt="${escapeHtml(caption)}" loading="lazy">
+            <img src="${typeof escapeHtml==='function'?escapeHtml(typeof safeMediaUrl==='function'?safeMediaUrl(photoUrl):photoUrl):photoUrl}" alt="${escapeHtml(caption)}" loading="lazy">
             <div class="plux-msg-photo-caption">
               <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:180px;">📸 ${escapeHtml(caption)}</span>
               <span class="plux-msg-photo-zoom-hint">${t('social.photo_zoom_hint')}</span>
@@ -633,7 +633,7 @@
 
       const userPhoto = isSelf ? localStorage.getItem('Plux_UserProfile_Photo') : null;
       const avatarInner = (m.senderPhoto || userPhoto)
-        ? `<img src="${m.senderPhoto || userPhoto}" style="width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;">`
+        ? `<img src="${typeof escapeHtml==='function'?escapeHtml(typeof safeMediaUrl==='function'?safeMediaUrl(m.senderPhoto||userPhoto):(m.senderPhoto||userPhoto)):(m.senderPhoto||userPhoto)}" style="width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;">`
         : initial;
 
       return `
@@ -853,7 +853,7 @@
     }
 
     // Trigger Pluxy AI companion if mentioned or in direct chat with Pluxy
-    const isPluxyTrigger = text.toLowerCase().includes('@newbery') || text.toLowerCase().includes('newbery') || c.toLowerCase().includes('pluxy') || pluxActiveChatId === 'dm_pluxy';
+    const isPluxyTrigger = text.toLowerCase().includes('@newbery') || text.toLowerCase().includes('newbery') || text.toLowerCase().includes('pluxy') || text.toLowerCase().includes('@pluxy') || pluxActiveChatId === 'dm_newbery' || pluxActiveChatId === 'dm_pluxy';
     if (isPluxyTrigger) {
       const thinkingMsg = {
         id: 'msg_thinking_' + Date.now(),
@@ -1033,9 +1033,7 @@ Responde siempre con tono alegre, amigable, experto en viajes y emojis ✨✈️
 
     try {
       if (typeof db !== 'undefined' && db && pluxActiveChatId) {
-        db.collection("plux_social_messages").doc(msgId).set({
-          cardData: msg.cardData
-        }, { merge: true }).catch(() => {});
+        try { const _r = (typeof getRealtimeDb==='function'?getRealtimeDb():null); if (_r && typeof getActiveChatRoomKey==='function') { const _rk = getActiveChatRoomKey(pluxActiveChatId); _r.ref('plux_chats/' + _rk + '/messages/' + msgId + '/cardData').set(msg.cardData).catch(()=>{}); } } catch(_) {}
       }
     } catch(e){}
   }
@@ -1405,36 +1403,39 @@ Responde siempre con tono alegre, amigable, experto en viajes y emojis ✨✈️
   // ==========================================================================
   // CLOUDINARY API CLIENT & PHOTO UPLOADS (CHAT & PERFIL)
   // ==========================================================================
-  const CLOUDINARY_API_KEY = '126459861924216';
-  const CLOUDINARY_API_SECRET = 'praSjnknB5sYb38MIbui8R287E4';
+  const CLOUDINARY_SIGN_URL = 'https://newbery.nibecarcofeben.com/cloudinary/sign';
 
   async function uploadToCloudinary(file) {
     const cloudName = localStorage.getItem('Plux_Cloudinary_CloudName') || 'enwsj8r3';
     
-    // 1. Subida firmada directa a la API de Cloudinary
+    // 1. Subida firmada vía Cloudflare Worker autenticado (sin api_secret en cliente)
     try {
-      const timestamp = Math.floor(Date.now() / 1000);
-      const toSign = `timestamp=${timestamp}${CLOUDINARY_API_SECRET}`;
-      
-      const encoder = new TextEncoder();
-      const data = encoder.encode(toSign);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      const signature = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('api_key', CLOUDINARY_API_KEY);
-      formData.append('timestamp', timestamp.toString());
-      formData.append('signature', signature);
-
-      const isVideo = file.type && file.type.startsWith('video/');
-      const uploadUrl = `https://api.cloudinary.com/v1_1/${cloudName}/${isVideo ? 'video' : 'auto'}/upload`;
-      const res = await fetch(uploadUrl, {
-        method: 'POST',
-        body: formData
-      });
-      const resData = await res.json();
+      const fbUser = (typeof firebase !== 'undefined' && firebase.auth) ? firebase.auth().currentUser : null;
+      const idToken = fbUser ? await fbUser.getIdToken() : '';
+      if (idToken) {
+        const signRes = await fetch(CLOUDINARY_SIGN_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken },
+          body: JSON.stringify({ folder: 'chat' })
+        });
+        const signData = await signRes.json().catch(() => ({}));
+        if (signRes.ok && signData.signature && signData.apiKey) {
+          const formData = new FormData();
+          formData.append('file', file);
+          formData.append('api_key', signData.apiKey);
+          formData.append('timestamp', String(signData.timestamp));
+          formData.append('folder', signData.folder);
+          formData.append('signature', signData.signature);
+          const isVideo = file.type && file.type.startsWith('video/');
+          const uploadUrl = `https://api.cloudinary.com/v1_1/${signData.cloudName || cloudName}/${isVideo ? 'video' : 'auto'}/upload`;
+          const res = await fetch(uploadUrl, { method: 'POST', body: formData });
+          var resData = await res.json();
+        } else {
+          var resData = {};
+        }
+      } else {
+        var resData = {};
+      }
       if (resData.secure_url) {
         return resData.secure_url;
       } else {

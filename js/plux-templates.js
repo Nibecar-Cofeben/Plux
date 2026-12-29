@@ -1066,7 +1066,7 @@
         card.className = 'plantilla-card-premium' + (tpl.destacadaOficial ? ' plantilla-oficial-destacada' : '');
         const daysCount = (tpl.destinos || []).reduce((acc, d) => acc + ((d.dias || []).length || 0), 0);
         const eventsCount = (tpl.destinos || []).reduce((acc, d) => acc + (d.dias || []).reduce((a, dia) => a + (dia.eventos?.length || 0), 0), 0);
-        const votes = (tpl.likes || 0) + (isLiked ? 1 : 0);
+        const votes = Number(tpl.likes || 0);
         const embBadge = getEmbajadorBadgeHtml(tpl);
         const originType = (tpl.id && tpl.id.startsWith('emb_')) ? 'comunidad' : 'oficial';
 

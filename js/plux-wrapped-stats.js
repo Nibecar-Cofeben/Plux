@@ -213,6 +213,29 @@
     return { points, path };
   }
 
+  const FALLBACK_RATES_EUR = {
+    EUR: 1, USD: 1.08, ARS: 1150, BRL: 6.1, GBP: 0.85,
+    JPY: 165, MXN: 21, CLP: 1050, UYU: 44, COP: 4600, PEN: 4.05, CHF: 0.94, CAD: 1.5
+  };
+
+  function convertCost(amount, fromCur, toCur) {
+    const val = Number(amount) || 0;
+    if (val <= 0) return 0;
+    const from = String(fromCur || toCur || "EUR").toUpperCase();
+    const to = String(toCur || from || "EUR").toUpperCase();
+    if (from === to) return val;
+    if (typeof window.convertirMonto === "function") {
+      try {
+        const res = Number(window.convertirMonto(val, from, to));
+        if (Number.isFinite(res) && res > 0) return res;
+      } catch (_) {}
+    }
+    const rFrom = FALLBACK_RATES_EUR[from];
+    const rTo = FALLBACK_RATES_EUR[to];
+    if (rFrom && rTo) return (val / rFrom) * rTo;
+    return val;
+  }
+
   function parseNumericCost(val) {
     if (typeof val === "number" && Number.isFinite(val)) return Math.max(0, val);
     const str = String(val || "").replace(/[^0-9.,-]/g, "");
@@ -298,11 +321,19 @@
     const travelerFreq = {};
     let maxUnnamedCompanions = 0;
     const currencies = {};
+    const spendByCurrency = {};
+    const addSpend = (rawVal, curCode, mult = 1) => {
+      const n = parseNumericCost(rawVal) * Math.max(1, Number(mult) || 1);
+      if (n <= 0) return;
+      const code = String(curCode || dominantCurrency).toUpperCase();
+      spendByCurrency[code] = (spendByCurrency[code] || 0) + n;
+    };
     let dominantCurrency = localStorage.getItem("plux_moneda") || "USD";
 
     trips.forEach((trip) => {
       const cur = String(trip.moneda || dominantCurrency).toUpperCase();
       currencies[cur] = (currencies[cur] || 0) + 1;
+      const tripPersonas = Math.max(1, parseInt(trip.numPersonas, 10) || 1);
 
       if (Array.isArray(trip.vouchers)) {
         trip.vouchers.forEach((v, i) => {
@@ -311,10 +342,10 @@
         });
       }
       if (Array.isArray(trip.cartelitos)) totalNotes += trip.cartelitos.length;
-      totalSpend += parseNumericCost(trip.vueltaPrecioGlobal);
+      addSpend(trip.vueltaPrecioGlobal, trip.vueltaMonedaGlobal || cur, tripPersonas);
       if (Array.isArray(trip.vueltaCostosAdicionales)) {
         trip.vueltaCostosAdicionales.forEach((c) => {
-          totalSpend += parseNumericCost(c?.precio ?? c?.costo ?? c?.monto);
+          addSpend(c?.precio ?? c?.costo ?? c?.monto, c?.moneda || cur, 1);
         });
       }
 
@@ -397,6 +428,15 @@
           }
         }
 
+        if (Array.isArray(dest?.tramos)) {
+          dest.tramos.forEach((tramo) => {
+            if (!tramo) return;
+            const trMult = tramo.modoPrecio === "total" ? 1 : tripPersonas;
+            addSpend(tramo.precio, tramo.moneda || cur, trMult);
+            addSpend(tramo.precioAlojamiento, tramo.monedaAlojamiento || tramo.moneda || cur, trMult);
+          });
+        }
+
         const dias = Array.isArray(dest?.dias) ? dest.dias : [];
         const dCount = dias.length;
         if (dCount > 0) {
@@ -411,19 +451,23 @@
           months[curDayDate.getMonth()]++;
           dayCursor++;
 
+          if (dia?.alojamiento) {
+            addSpend(dia.alojamiento.precioTotal ?? dia.alojamiento.precio, dia.alojamiento.moneda || cur, 1);
+          }
+
           if (Array.isArray(dia?.costosAdicionales)) {
             dia.costosAdicionales.forEach((c) => {
-              totalSpend += parseNumericCost(c?.precio ?? c?.costo ?? c?.monto);
+              addSpend(c?.precio ?? c?.costo ?? c?.monto, c?.moneda || cur, 1);
             });
           }
 
           const evs = Array.isArray(dia?.eventos) ? dia.eventos : [];
           evs.forEach((ev) => {
             totalEvents++;
-            totalSpend += parseNumericCost(ev?.precio ?? ev?.costo ?? ev?.monto);
+            addSpend(ev?.precio ?? ev?.costo ?? ev?.monto, ev?.moneda || cur, tripPersonas);
             if (Array.isArray(ev?.costosAdicionales)) {
               ev.costosAdicionales.forEach((c) => {
-                totalSpend += parseNumericCost(c?.precio ?? c?.costo ?? c?.monto);
+                addSpend(c?.precio ?? c?.costo ?? c?.monto, c?.moneda || cur, 1);
               });
             }
 
@@ -455,9 +499,13 @@
 
     if (totalDays === 0 && totalEvents === 0 && cityOrder.length === 0) return null;
 
-    // Real currency winner
+    // Real currency winner & normalized multi-currency totalSpend
     const sortedCurrencies = Object.entries(currencies).sort((a, b) => b[1] - a[1]);
     if (sortedCurrencies.length > 0) dominantCurrency = sortedCurrencies[0][0];
+    totalSpend = 0;
+    Object.entries(spendByCurrency).forEach(([code, amount]) => {
+      totalSpend += convertCost(amount, code, dominantCurrency);
+    });
 
     // Per-trip Haversine distance already accumulated cleanly above
     const geoPoints = coordOrder.filter((c) => c.lat !== null && c.lon !== null);

@@ -3,7 +3,7 @@
  * App Shell + Librerías CDN + Caché de Tiles de Mapas + Caché de APIs de Viaje
  */
 
-const SW_VERSION = 'v8.1.24';
+const SW_VERSION = 'v8.2.0';
 const STATIC_CACHE = `plux-static-${SW_VERSION}`;
 const CDN_CACHE = `plux-cdn-${SW_VERSION}`;
 const TILES_CACHE = `plux-tiles-${SW_VERSION}`;
@@ -22,7 +22,6 @@ const APP_SHELL_FILES = [
   '/icon-maskable-192.png',
   '/icon-maskable-512.png',
   '/screenshot-narrow.png',
-  '/favicon.ico',
   '/pet.png',
   '/og-banner.png',
   '/static/doodles/concorde.jpg',
@@ -51,6 +50,14 @@ const APP_SHELL_FILES = [
   '/js/plux-v71-routing-map.js',
   '/js/plux-v71-splitwise.js',
   '/js/plux-v71-vault-ingest.js',
+  '/js/plux-404.js',
+  '/js/plux-destiny-actions.js',
+  '/js/plux-gtag.js',
+  '/js/plux-v71-mail-ingest.js',
+  '/js/plux-wrapped-banner.js',
+  '/js/plux-wrapped-export.js',
+  '/js/plux-init.js',
+  '/wrapped.html',
   '/firebase/firebase-app-compat.js',
   '/firebase/firebase-auth-compat.js',
   '/firebase/firebase-database-compat.js',
@@ -65,7 +72,7 @@ const CDN_RESOURCES = [
   'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',
   'https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js',
-  'https://cdn.jsdelivr.net/npm/chart.js',
+  'https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js',
   'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js',
   'https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Press+Start+2P&display=swap'
 ];
@@ -94,6 +101,8 @@ const BYPASS_HOSTS = [
   'api.cloudinary.com',
   'pluxy.nibecar-cofeben.workers.dev',
   'newbery.nibecarcofeben.com',
+  'pluxy.nibecarcofeben.com',
+  'email.plux.nibecarcofeben.com',
   'text.pollinations.ai'
 ];
 
@@ -239,7 +248,7 @@ self.addEventListener('fetch', (event) => {
           const networkRes = await fetchWithTimeout(request, 3200);
           if (networkRes && networkRes.status === 200) {
             const cache = await caches.open(STATIC_CACHE);
-            void cache.put('/index.html', networkRes.clone()).catch(() => {});
+            if (url.pathname === '/' || url.pathname === '/index.html') { void cache.put('/index.html', networkRes.clone()).catch(() => {}); } else { void cache.put(request, networkRes.clone()).catch(() => {}); }
             return networkRes;
           }
         } catch (err) {

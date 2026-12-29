@@ -190,6 +190,7 @@
       <nav class="lang-bar" aria-label="Idioma / Language">
         <button type="button" class="lang-btn is-active" data-set-lang="es" aria-pressed="true">Español</button>
         <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+        <button type="button" class="lang-btn" data-set-lang="pt" aria-pressed="false">Português</button>
         <button type="button" class="lang-btn" data-set-lang="fr" aria-pressed="false">Français</button>
         <button type="button" class="lang-btn" data-set-lang="de" aria-pressed="false">Deutsch</button>
         <button type="button" class="lang-btn" data-set-lang="it" aria-pressed="false">Italiano</button>
@@ -338,11 +339,12 @@
         proveedores tecnológicos:
       </p>
       <ul>
-        <li><strong>Google LLC (Firebase):</strong> Firebase Authentication, Cloud Firestore, Firebase Realtime Database y Firebase Hosting.</li>
-        <li><strong>Cloudflare, Inc.:</strong> red de distribución de contenidos (CDN), compresión, protección contra ataques DDoS, limitación de peticiones (WAF / Cache API) y Workers sin servidor.</li>
+        <li><strong>Google LLC (Firebase, Analytics y Fonts):</strong> Firebase Authentication, Cloud Firestore, Firebase Realtime Database, Firebase Hosting, Google Analytics (GA4) para métricas agregadas de uso y Google Fonts para tipografía web.</li>
+        <li><strong>Cloudflare, Inc. (CDN, WAF y Workers):</strong> red de distribución de contenidos (CDN), compresión, protección contra ataques DDoS, limitación de peticiones (WAF / Cache API) y Cloudflare Workers sin servidor operados por Nibecar Cofeben (<code>newbery.nibecarcofeben.com</code>, <code>email.plux.nibecarcofeben.com</code> y <code>mcp.nibecarcofeben.com</code>).</li>
+        <li><strong>Proveedores de modelos de lenguaje (IA) vía Cloudflare Workers:</strong> proveedores como Groq, OpenRouter, Google Gemini, OpenAI, Mistral, DeepSeek o Nvidia NIM se consumen exclusivamente a través de nuestros Cloudflare Workers (<code>newbery.nibecarcofeben.com</code>) cuando el Usuario envía mensajes al asistente Newbery. Como respaldo (<em>fallback</em>) de texto no sensible también puede emplearse <strong>Pollinations</strong>.</li>
         <li><strong>Cloudinary Ltd.:</strong> almacenamiento y entrega optimizada de imágenes de perfil, archivos de bitácora y adjuntos de vouchers.</li>
-        <li><strong>Proveedores de modelos de lenguaje (IA):</strong> tales como Groq, Google Gemini, OpenAI, Mistral, OpenRouter, DeepSeek o Nvidia NIM, exclusivamente cuando el Usuario envía mensajes al asistente Newbery.</li>
-        <li><strong>Analítica técnica de rendimiento:</strong> servicio de telemetría de rendimiento web y métricas agregadas de navegación (Page Pulse / Supabase).</li>
+        <li><strong>Cartografía, enrutamiento, clima y traducción:</strong> <strong>OSRM</strong>, <strong>OpenStreetMap</strong>, <strong>Nominatim</strong> y <strong>Photon</strong> (mapas, rutas y geocodificación); <strong>Open-Meteo</strong> (pronósticos meteorológicos); <strong>MyMemory</strong> (traductor de frases para viajeros).</li>
+        <li><strong>Formularios, medios abiertos y procesamiento local en navegador:</strong> <strong>Formspree</strong> (envío de consultas de soporte y sugerencias); <strong>Unsplash</strong> y <strong>Wikimedia</strong> (imágenes ilustrativas e información enciclopédica de destinos); y <strong>Tesseract.js / PDF.js</strong> (reconocimiento óptico de texto OCR y lectura de PDFs ejecutados localmente en el dispositivo del Usuario).</li>
       </ul>
 
       <h2 id="es-9">9. Almacenamiento Local, Caché Offline-First y Conservación de Datos</h2>
@@ -524,11 +526,12 @@
         inference, data may be processed and stored on servers located in the <strong>United States of America</strong> and global edge nodes operated by:
       </p>
       <ul>
-        <li><strong>Google LLC (Firebase):</strong> Firebase Authentication, Cloud Firestore, Realtime Database, and Hosting.</li>
-        <li><strong>Cloudflare, Inc.:</strong> Content Delivery Network (CDN), compression, DDoS mitigation, rate limiting (WAF / Cache API), and serverless Workers.</li>
+        <li><strong>Google LLC (Firebase, Analytics &amp; Fonts):</strong> Firebase Authentication, Cloud Firestore, Realtime Database, Hosting, Google Analytics (GA4) for aggregated usage analytics, and Google Fonts for web typography.</li>
+        <li><strong>Cloudflare, Inc. (CDN, WAF &amp; Workers):</strong> Content Delivery Network (CDN), compression, DDoS mitigation, rate limiting (WAF / Cache API), and serverless Cloudflare Workers operated by Nibecar Cofeben (<code>newbery.nibecarcofeben.com</code>, <code>email.plux.nibecarcofeben.com</code>, and <code>mcp.nibecarcofeben.com</code>).</li>
+        <li><strong>AI model inference providers via Cloudflare Workers:</strong> providers such as Groq, OpenRouter, Google Gemini, OpenAI, Mistral, DeepSeek, or Nvidia NIM are consumed exclusively through our Cloudflare Workers (<code>newbery.nibecarcofeben.com</code>) when the User sends messages to Newbery. <strong>Pollinations</strong> may also be used as a fallback for non-sensitive text requests.</li>
         <li><strong>Cloudinary Ltd.:</strong> storage and delivery of profile pictures, trip logs, and voucher attachments.</li>
-        <li><strong>AI model inference providers:</strong> such as Groq, Google Gemini, OpenAI, Mistral, OpenRouter, DeepSeek, or Nvidia NIM, exclusively when the User sends messages to Newbery.</li>
-        <li><strong>Web performance telemetry:</strong> aggregated web vitals and navigation analytics (Page Pulse / Supabase).</li>
+        <li><strong>Mapping, routing, weather, and translation:</strong> <strong>OSRM</strong>, <strong>OpenStreetMap</strong>, <strong>Nominatim</strong>, and <strong>Photon</strong> (maps, routing, and geocoding); <strong>Open-Meteo</strong> (weather forecasts); <strong>MyMemory</strong> (traveler phrase translation).</li>
+        <li><strong>Forms, open media, and client-side document processing:</strong> <strong>Formspree</strong> (support and feedback submissions); <strong>Unsplash</strong> and <strong>Wikimedia</strong> (destination photography and encyclopedic data); and <strong>Tesseract.js / PDF.js</strong> (OCR text extraction and PDF parsing executed locally on the User’s device).</li>
       </ul>
 
       <h2 id="en-9">9. Local Storage, Offline-First Caching, and Data Retention</h2>
@@ -575,6 +578,192 @@
         Privacy, personal data &amp; account deletion: <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a><br>
         Technical support &amp; security incidents: <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a><br>
         General &amp; institutional inquiries: <a href="mailto:contact@nibecarcofeben.com">contact@nibecarcofeben.com</a>
+      </p>
+    </article>
+
+    <!-- ==================== PORTUGUÊS ==================== -->
+    <article class="legal-doc" data-lang="pt" hidden>
+      <div class="doc-header">
+        <p class="doc-kicker">Documento Legal Vinculante · República Argentina</p>
+        <h1>Termos e Condições Gerais de Uso e Política de Privacidade</h1>
+        <p class="doc-meta">
+          Controlador: <strong>Nibecar Cofeben</strong> · Domicílio: Cidade Autônoma de Buenos Aires, República Argentina ·
+          Plataforma: <code>plux.nibecarcofeben.com</code> · Vigência: 2026
+        </p>
+      </div>
+
+      <p>
+        O presente instrumento estabelece os Termos e Condições Gerais de Uso e a Política de Privacidade e Proteção de Dados Pessoais
+        (doravante denominados, indistintamente, os <strong>“Termos e Condições”</strong>) que regem o acesso, a navegação, o cadastro e a utilização da
+        plataforma digital denominada <strong>Plux</strong> (acessível em <code>https://plux.nibecarcofeben.com</code>, seus subdomínios, aplicativos web
+        progressivos [PWA], aplicativos móveis associados e o assistente conversacional <strong>Newbery</strong>, doravante conjuntamente a
+        <strong>“Plataforma”</strong> ou o <strong>“Serviço”</strong>), operada e administrada pela <strong>Nibecar Cofeben</strong> (doravante o
+        <strong>“Titular”</strong> ou o <strong>“Controlador”</strong>), com domicílio na Cidade Autônoma de Buenos Aires, República Argentina.
+      </p>
+
+      <nav class="toc" aria-label="Índice">
+        <p class="toc-title">Índice de Cláusulas</p>
+        <ol>
+          <li><a href="#pt-1">Aceitação e Capacidade Legal</a></li>
+          <li><a href="#pt-2">Cadastro, Credenciais e Segurança</a></li>
+          <li><a href="#pt-3">Natureza do Serviço e Assistente Newbery</a></li>
+          <li><a href="#pt-4">Atividades Proibidas</a></li>
+          <li><a href="#pt-5">Propriedade Intelectual e Licença GNU AGPL-3.0</a></li>
+          <li><a href="#pt-6">Dados Coletados e Finalidades</a></li>
+          <li><a href="#pt-7">Base Legal e Lei N.º 25.326</a></li>
+          <li><a href="#pt-8">Transferência Internacional e Fornecedores</a></li>
+          <li><a href="#pt-9">Armazenamento Local, Cache e Retenção</a></li>
+          <li><a href="#pt-10">Direitos do Titular e Autoridade de Controle</a></li>
+          <li><a href="#pt-11">Limitação de Responsabilidade</a></li>
+          <li><a href="#pt-12">Alterações, Jurisdição e Contato</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="pt-1">1. Aceitação e Capacidade Legal do Usuário</h2>
+      <p>
+        1.1. A utilização da Plataforma por qualquer pessoa física (doravante o <strong>“Usuário”</strong>) implica o pleno conhecimento, a compreensão integral
+        e a aceitação expressa, irrevogável e incondicional de todas e cada uma das cláusulas contidas nestes Termos e Condições, em conformidade com a
+        legislação aplicável. Caso não concorde com qualquer disposição aqui estipulada, o Usuário deverá abster-se de acessar, cadastrar-se ou utilizar o
+        Serviço.
+      </p>
+      <p>
+        1.2. A Plataforma destina-se exclusivamente a pessoas físicas maiores de dezoito (18) anos com plena capacidade civil para contratar conforme a lei
+        argentina, ou a menores emancipados ou expressamente autorizados por seus pais, tutores ou representantes legais.
+      </p>
+
+      <h2 id="pt-2">2. Cadastro de Conta, Credenciais e Segurança</h2>
+      <p>
+        2.1. O Usuário poderá utilizar determinadas funções locais da Plataforma sem cadastro prévio ou criar uma conta autenticada por meio de provedor externo
+        (Google OAuth), endereço de e-mail ou nome de usuário exclusivo (<code>@nickname</code>) obrigatoriamente associado a uma senha pessoal de no mínimo
+        oito (8) caracteres, gerenciada criptograficamente via Firebase Authentication.
+      </p>
+      <p>
+        2.2. O Usuário compromete-se a fornecer informações verdadeiras, exatas e atualizadas, assumindo responsabilidade exclusiva pela guarda e
+        confidencialidade de suas credenciais de acesso e dos códigos alfanuméricos de convite para salas de viagem compartilhadas (<code>XXXX-XXXX</code>).
+        Qualquer acesso não autorizado deve ser comunicado imediatamente a <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a>.
+      </p>
+      <p>
+        2.3. O Titular reserva-se o direito de restringir, suspender ou encerrar preventivamente qualquer conta duplicada, fraudulenta, automatizada sem
+        autorização ou contrária a estes Termos e Condições, sem direito a indenização.
+      </p>
+
+      <h2 id="pt-3">3. Descrição do Serviço, Caráter Informativo e Assistente Newbery</h2>
+      <p>
+        3.1. O Plux é uma ferramenta tecnológica de organização pessoal e colaborativa de viagens que permite montar roteiros, registrar destinos, administrar
+        orçamentos e divisões de despesas em grupo, guardar comprovantes e vouchers digitais em uma carteira pessoal, visualizar mapas de rota e interagir com
+        o assistente de inteligência artificial <strong>Newbery</strong>.
+      </p>
+      <p>
+        3.2. O Titular não atua como agência de viagens, operadora turística, transportadora, estabelecimento hoteleiro, instituição financeira nem
+        intermediário comercial. Estimativas de preços, conversões cambiais, horários, previsões meteorológicas, alertas de segurança, rotas e cálculos de
+        distância (incluindo servidores públicos como o OSRM) têm caráter estritamente informativo e referencial. É responsabilidade exclusiva do Usuário
+        verificar informações oficiais diretamente com companhias aéreas, hotéis, transportadoras e autoridades migratórias, alfandegárias ou sanitárias.
+      </p>
+      <p>
+        3.3. Visitantes não autenticados dispõem de uma cota limitada de teste (duas mensagens) com o <strong>Newbery</strong>, sendo necessário entrar ou
+        criar uma conta gratuita para continuar utilizando o recurso, a fim de preservar a integridade operacional e as cotas de processamento do Serviço. As
+        respostas geradas por IA podem conter imprecisões ou dados desatualizados e nunca constituem aconselhamento jurídico, médico, fiscal, migratório ou
+        garantia contratual.
+      </p>
+
+      <h2 id="pt-4">4. Atividades Proibidas e Integridade do Sistema</h2>
+      <p>
+        É estritamente proibido ao Usuário: (a) utilizar a Plataforma para fins ilícitos, difamatórios ou fraudulentos; (b) realizar requisições automatizadas
+        em massa, <em>scraping</em>, ataques de negação de serviço ou burlar limites de taxa (<em>rate limiting</em>); (c) tentar acessar sem autorização salas
+        de viagem privadas, contas de terceiros ou bancos de dados restritos; (d) enviar arquivos com código malicioso ou conteúdo ilegal; e (e) assediar
+        outros participantes nos chats ou salas compartilhadas.
+      </p>
+
+      <h2 id="pt-5">5. Propriedade Intelectual e Licença de Software Livre (GNU AGPL-3.0)</h2>
+      <p>
+        5.1. O código-fonte do Plux é distribuído sob a licença pública <strong>GNU Affero General Public License v3.0 (GNU AGPL-3.0)</strong>, preservando
+        as liberdades de uso, estudo, modificação e redistribuição em rede conforme os termos oficiais dessa licença.
+      </p>
+      <p>
+        5.2. As marcas e sinais distintivos (incluindo <strong>Nibecar Cofeben</strong>, <strong>Plux</strong> e <strong>Newbery</strong>) pertencem aos seus
+        respectivos titulares. O Usuário mantém a titularidade dos roteiros, textos, fotografias e vouchers que carregar voluntariamente, concedendo apenas a
+        permissão técnica necessária para armazenamento, sincronização e exibição dentro de suas viagens privadas ou compartilhadas.
+      </p>
+
+      <h2 id="pt-6">6. Política de Privacidade: Dados Coletados e Finalidades do Tratamento</h2>
+      <ul>
+        <li><strong>Dados de identificação e autenticação:</strong> endereço de e-mail, <code>@nickname</code>, identificador único (UID), nome de exibição e foto de perfil opcional.</li>
+        <li><strong>Conteúdo gerado pelo Usuário:</strong> roteiros, destinos, datas, notas, despesas em grupo, mensagens em chats diretos ou salas compartilhadas e arquivos/vouchers enviados à carteira pessoal.</li>
+        <li><strong>Consultas ao assistente de IA:</strong> mensagens enviadas ao Newbery e contexto mínimo de viagem necessário para elaborar respostas ou editar roteiros mediante solicitação.</li>
+        <li><strong>Dados técnicos, de segurança e desempenho:</strong> endereço IP transitório processado na borda da rede para prevenção de abusos e controle de taxa, <em>user agent</em>, métricas agregadas de navegação e registros de erros técnicos.</li>
+      </ul>
+
+      <h2 id="pt-7">7. Base Legal, Consentimento e Regime de Proteção de Dados (Lei N.º 25.326)</h2>
+      <p>
+        O tratamento de dados pessoais cumpre estritamente a <strong>Lei Argentina N.º 25.326 de Proteção de Dados Pessoais</strong>, seu Decreto Regulamentar
+        N.º 1558/2001 e as resoluções da Agência de Acesso à Informação Pública (AAIP). Ao cadastrar-se ou utilizar a Plataforma, o Usuário concede
+        consentimento livre, expresso e informado para o tratamento de seus dados exclusivamente para as finalidades aqui descritas. O Controlador nunca vende
+        nem aluga dados pessoais a terceiros.
+      </p>
+
+      <h2 id="pt-8">8. Transferência Internacional de Dados e Subprocessadores Tecnológicos</h2>
+      <p>
+        O Usuário reconhece e consente expressamente que, exclusivamente para prover infraestrutura em nuvem, autenticação, armazenamento multimídia, segurança
+        de borda e inferência de inteligência artificial, os dados poderão ser processados e armazenados em servidores localizados nos
+        <strong>Estados Unidos da América</strong> e em nós globais operados pelos seguintes fornecedores tecnológicos:
+      </p>
+      <ul>
+        <li><strong>Google LLC (Firebase, Analytics e Fonts):</strong> Firebase Authentication, Cloud Firestore, Firebase Realtime Database, Firebase Hosting, Google Analytics (GA4) para métricas agregadas de uso e Google Fonts para tipografia web.</li>
+        <li><strong>Cloudflare, Inc. (CDN, WAF e Workers):</strong> rede de entrega de conteúdo (CDN), compressão, mitigação DDoS, limitação de requisições (WAF / Cache API) e Cloudflare Workers sem servidor operados pela Nibecar Cofeben (<code>newbery.nibecarcofeben.com</code>, <code>email.plux.nibecarcofeben.com</code> e <code>mcp.nibecarcofeben.com</code>).</li>
+        <li><strong>Provedores de modelos de IA via Cloudflare Workers:</strong> provedores como Groq, OpenRouter, Google Gemini, OpenAI, Mistral, DeepSeek ou Nvidia NIM são consumidos exclusivamente através dos nossos Cloudflare Workers (<code>newbery.nibecarcofeben.com</code>) quando o Usuário envia mensagens ao assistente Newbery. Como contingência (<em>fallback</em>) para textos não sensíveis também pode ser utilizado o serviço <strong>Pollinations</strong>.</li>
+        <li><strong>Cloudinary Ltd.:</strong> armazenamento e entrega otimizada de fotos de perfil, registros do diário de bordo e anexos de vouchers.</li>
+        <li><strong>Mapas, rotas, clima e tradução:</strong> <strong>OSRM</strong>, <strong>OpenStreetMap</strong>, <strong>Nominatim</strong> e <strong>Photon</strong> (mapas, rotas e geocodificação); <strong>Open-Meteo</strong> (previsões meteorológicas); <strong>MyMemory</strong> (tradutor de frases para viajantes).</li>
+        <li><strong>Formulários, mídia aberta e processamento local no navegador:</strong> <strong>Formspree</strong> (envio de mensagens de suporte e sugestões); <strong>Unsplash</strong> e <strong>Wikimedia</strong> (imagens ilustrativas e informações enciclopédicas de destinos); e <strong>Tesseract.js / PDF.js</strong> (reconhecimento óptico OCR e leitura de PDFs executados localmente no dispositivo do Usuário).</li>
+      </ul>
+
+      <h2 id="pt-9">9. Armazenamento Local, Cache Offline-First e Retenção de Dados</h2>
+      <p>
+        9.1. O Plux adota uma arquitetura <em>offline-first</em> que salva cópias dos roteiros e configurações no navegador (<code>localStorage</code>,
+        <code>sessionStorage</code>, <code>IndexedDB</code> e cache de Service Worker). Em dispositivos iOS com Safari sem instalação como PWA na tela inicial,
+        o sistema operacional pode limpar o armazenamento local após sete (7) dias de inatividade; recomenda-se instalar a PWA ou sincronizar as viagens em uma
+        conta autenticada.
+      </p>
+      <p>
+        9.2. Os dados são mantidos enquanto a conta estiver ativa ou até solicitação de exclusão. Ao excluir uma viagem, um arquivo da carteira ou solicitar o
+        encerramento definitivo da conta, a Plataforma remove os registros no dispositivo, nos bancos de dados do Firebase e solicita a exclusão dos arquivos
+        associados no Cloudinary.
+      </p>
+
+      <h2 id="pt-10">10. Direitos do Titular dos Dados e Autoridade de Controle (AAIP)</h2>
+      <p>
+        Nos termos dos artigos 14 e 16 da Lei N.º 25.326, o titular dos dados pessoais pode exercer gratuitamente o direito de acesso (em intervalos não
+        inferiores a seis meses, salvo interesse legítimo comprovado), bem como solicitar retificação, atualização, confidencialidade ou exclusão escrevendo
+        para <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a>.
+      </p>
+      <div class="legal-notice">
+        <strong>AVISO OBRIGATÓRIO — ÓRGÃO DE CONTROLE NA REPÚBLICA ARGENTINA (Resolução AAIP N.º 14/2018):</strong><br>
+        “A <strong>AGÊNCIA DE ACESSO À INFORMAÇÃO PÚBLICA (AAIP)</strong>, na qualidade de Órgão de Controle da Lei N.º 25.326, tem a atribuição de atender às
+        denúncias e reclamações apresentadas por pessoas que tenham seus direitos afetados pelo descumprimento das normas vigentes de proteção de dados
+        pessoais.”
+      </div>
+
+      <h2 id="pt-11">11. Exclusão de Garantias, Limitação de Responsabilidade e Links Externos</h2>
+      <p>
+        A Plataforma é fornecida “no estado em que se encontra” (<em>as is</em>) e conforme disponibilidade técnica. Na máxima extensão permitida em lei, o
+        Titular não garante disponibilidade ininterrupta ou isenta de erros e não responde por danos diretos ou indiretos, lucros cessantes, perda de dados
+        locais não sincronizados, falhas de rede, caso fortuito, força maior ou indisponibilidade de terceiros. Links externos são fornecidos apenas como
+        referência.
+      </p>
+
+      <h2 id="pt-12">12. Alterações, Lei Aplicável, Jurisdição e Canais de Contato</h2>
+      <p>
+        12.1. O Titular reserva-se o direito de alterar estes Termos e Condições a qualquer momento mediante publicação neste endereço. O uso contínuo após a
+        publicação implica aceitação das alterações.
+      </p>
+      <p>
+        12.2. Estes Termos e Condições são regidos pelas leis da República Argentina. Eventuais controvérsias serão submetidas aos Tribunais Ordinários
+        competentes da Cidade Autônoma de Buenos Aires, ressalvadas as normas imperativas de defesa do consumidor.
+      </p>
+      <p>
+        12.3. <strong>Canais oficiais de contato da Nibecar Cofeben:</strong><br>
+        Privacidade, dados pessoais e pedidos de exclusão: <a href="mailto:privacy@nibecarcofeben.com">privacy@nibecarcofeben.com</a><br>
+        Suporte técnico e incidentes de segurança: <a href="mailto:support@nibecarcofeben.com">support@nibecarcofeben.com</a><br>
+        Consultas gerais e institucionais: <a href="mailto:contact@nibecarcofeben.com">contact@nibecarcofeben.com</a>
       </p>
     </article>
 
@@ -700,11 +889,12 @@
         l'inférence IA, ses données peuvent être traitées sur des serveurs situés aux <strong>États-Unis d'Amérique</strong> par les prestataires suivants :
       </p>
       <ul>
-        <li><strong>Google LLC (Firebase) :</strong> Firebase Authentication, Cloud Firestore, Realtime Database et Hosting.</li>
-        <li><strong>Cloudflare, Inc. :</strong> réseau CDN, compression, protection DDoS, limitation de débit (WAF / Cache API) et Workers.</li>
+        <li><strong>Google LLC (Firebase, Analytics et Fonts) :</strong> Firebase Authentication, Cloud Firestore, Realtime Database, Hosting, Google Analytics (GA4) pour des statistiques d'usage agrégées et Google Fonts pour la typographie web.</li>
+        <li><strong>Cloudflare, Inc. (CDN, WAF et Workers) :</strong> réseau CDN, compression, protection DDoS, limitation de débit (WAF / Cache API) et Cloudflare Workers sans serveur exploités par Nibecar Cofeben (<code>newbery.nibecarcofeben.com</code>, <code>email.plux.nibecarcofeben.com</code> et <code>mcp.nibecarcofeben.com</code>).</li>
+        <li><strong>Fournisseurs de modèles d'IA via Cloudflare Workers :</strong> Groq, OpenRouter, Google Gemini, OpenAI, Mistral, DeepSeek ou Nvidia NIM sont consommés exclusivement via nos Cloudflare Workers (<code>newbery.nibecarcofeben.com</code>) lors de l'envoi de requêtes à Newbery. <strong>Pollinations</strong> peut également servir de secours (<em>fallback</em>) pour des textes non sensibles.</li>
         <li><strong>Cloudinary Ltd. :</strong> stockage et diffusion des images de profil et pièces jointes de justificatifs.</li>
-        <li><strong>Fournisseurs de modèles d'IA :</strong> Groq, Google Gemini, OpenAI, Mistral, OpenRouter, DeepSeek ou Nvidia NIM, uniquement lors de l'envoi de requêtes à Newbery.</li>
-        <li><strong>Télémétrie technique :</strong> suivi agrégé des performances Web (Page Pulse / Supabase).</li>
+        <li><strong>Cartographie, itinéraires, météo et traduction :</strong> <strong>OSRM</strong>, <strong>OpenStreetMap</strong>, <strong>Nominatim</strong> et <strong>Photon</strong> (cartes, itinéraires et géocodage) ; <strong>Open-Meteo</strong> (prévisions météorologiques) ; <strong>MyMemory</strong> (traducteur de voyage).</li>
+        <li><strong>Formulaires, médias ouverts et traitement local dans le navigateur :</strong> <strong>Formspree</strong> (messages de support et suggestions) ; <strong>Unsplash</strong> et <strong>Wikimedia</strong> (photographies et informations encyclopédiques) ; et <strong>Tesseract.js / PDF.js</strong> (OCR et lecture de PDF exécutés localement sur l'appareil de l'Utilisateur).</li>
       </ul>
 
       <h2 id="fr-9">9. Stockage Local, Cache Hors-Ligne et Conservation</h2>
@@ -868,11 +1058,12 @@
         KI-Inferenz auf Servern in den <strong>Vereinigten Staaten von Amerika</strong> verarbeitet werden durch:
       </p>
       <ul>
-        <li><strong>Google LLC (Firebase):</strong> Authentication, Cloud Firestore, Realtime Database und Hosting.</li>
-        <li><strong>Cloudflare, Inc.:</strong> CDN, Komprimierung, DDoS-Schutz, Rate-Limiting (WAF / Cache API) und Workers.</li>
+        <li><strong>Google LLC (Firebase, Analytics &amp; Fonts):</strong> Firebase Authentication, Cloud Firestore, Realtime Database, Hosting, Google Analytics (GA4) für aggregierte Nutzungsstatistiken sowie Google Fonts für Web-Typografie.</li>
+        <li><strong>Cloudflare, Inc. (CDN, WAF &amp; Workers):</strong> CDN, Komprimierung, DDoS-Schutz, Rate-Limiting (WAF / Cache API) und serverlose Cloudflare Workers betrieben von Nibecar Cofeben (<code>newbery.nibecarcofeben.com</code>, <code>email.plux.nibecarcofeben.com</code> und <code>mcp.nibecarcofeben.com</code>).</li>
+        <li><strong>KI-Modellanbieter über Cloudflare Workers:</strong> Anbieter wie Groq, OpenRouter, Google Gemini, OpenAI, Mistral, DeepSeek oder Nvidia NIM werden ausschließlich über unsere Cloudflare Workers (<code>newbery.nibecarcofeben.com</code>) bei Anfragen an Newbery angesprochen. Für nicht sensible Textanfragen kann zudem <strong>Pollinations</strong> als Ausweichdienst (<em>Fallback</em>) eingesetzt werden.</li>
         <li><strong>Cloudinary Ltd.:</strong> Speicherung von Profilbildern und Beleg-Anhängen.</li>
-        <li><strong>KI-Modellanbieter:</strong> Groq, Google Gemini, OpenAI, Mistral, OpenRouter, DeepSeek oder Nvidia NIM ausschließlich bei Nutzung von Newbery.</li>
-        <li><strong>Leistungstelemetrie:</strong> aggregierte Web-Performance-Messung (Page Pulse / Supabase).</li>
+        <li><strong>Karten, Routen, Wetter und Übersetzung:</strong> <strong>OSRM</strong>, <strong>OpenStreetMap</strong>, <strong>Nominatim</strong> und <strong>Photon</strong> (Karten, Routing und Geokodierung); <strong>Open-Meteo</strong> (Wettervorhersagen); <strong>MyMemory</strong> (Reise-Übersetzer).</li>
+        <li><strong>Formulare, offene Medien und lokale Verarbeitung im Browser:</strong> <strong>Formspree</strong> (Support- und Feedbackformulare); <strong>Unsplash</strong> und <strong>Wikimedia</strong> (Reisefotos und enzyklopädische Daten); sowie <strong>Tesseract.js / PDF.js</strong> (lokale OCR-Texterkennung und PDF-Verarbeitung direkt auf dem Gerät des Nutzers).</li>
       </ul>
 
       <h2 id="de-9">9. Lokale Speicherung, Offline-Caching und Aufbewahrung</h2>
@@ -1035,11 +1226,12 @@
         autenticazione, archiviazione multimediale, sicurezza perimetrale e inferenza IA attraverso i seguenti fornitori:
       </p>
       <ul>
-        <li><strong>Google LLC (Firebase):</strong> Authentication, Cloud Firestore, Realtime Database e Hosting.</li>
-        <li><strong>Cloudflare, Inc.:</strong> CDN, compressione, protezione DDoS, rate limiting (WAF / Cache API) e Workers.</li>
+        <li><strong>Google LLC (Firebase, Analytics e Fonts):</strong> Firebase Authentication, Cloud Firestore, Realtime Database, Hosting, Google Analytics (GA4) per statistiche aggregate di utilizzo e Google Fonts per la tipografia web.</li>
+        <li><strong>Cloudflare, Inc. (CDN, WAF e Workers):</strong> CDN, compressione, protezione DDoS, rate limiting (WAF / Cache API) e Cloudflare Workers serverless gestiti da Nibecar Cofeben (<code>newbery.nibecarcofeben.com</code>, <code>email.plux.nibecarcofeben.com</code> e <code>mcp.nibecarcofeben.com</code>).</li>
+        <li><strong>Fornitori di modelli IA tramite Cloudflare Workers:</strong> fornitori come Groq, OpenRouter, Google Gemini, OpenAI, Mistral, DeepSeek o Nvidia NIM sono utilizzati esclusivamente tramite i nostri Cloudflare Workers (<code>newbery.nibecarcofeben.com</code>) per i messaggi inviati a Newbery. Come <em>fallback</em> per testi non sensibili può essere impiegato anche <strong>Pollinations</strong>.</li>
         <li><strong>Cloudinary Ltd.:</strong> archiviazione di immagini profilo e allegati dei voucher.</li>
-        <li><strong>Fornitori di modelli IA:</strong> Groq, Google Gemini, OpenAI, Mistral, OpenRouter, DeepSeek o Nvidia NIM esclusivamente per i messaggi inviati a Newbery.</li>
-        <li><strong>Telemetria tecnica:</strong> metriche aggregate di prestazione web (Page Pulse / Supabase).</li>
+        <li><strong>Mappe, percorsi, meteo e traduzione:</strong> <strong>OSRM</strong>, <strong>OpenStreetMap</strong>, <strong>Nominatim</strong> e <strong>Photon</strong> (mappe, percorsi e geocodifica); <strong>Open-Meteo</strong> (previsioni meteo); <strong>MyMemory</strong> (traduttore per viaggiatori).</li>
+        <li><strong>Moduli, media aperti ed elaborazione locale nel browser:</strong> <strong>Formspree</strong> (invio richieste di supporto e suggerimenti); <strong>Unsplash</strong> e <strong>Wikimedia</strong> (fotografie e informazioni enciclopediche); e <strong>Tesseract.js / PDF.js</strong> (riconoscimento ottico OCR e lettura PDF eseguiti localmente sul dispositivo dell'Utente).</li>
       </ul>
 
       <h2 id="it-9">9. Archiviazione Locale, Cache Offline-First e Conservazione</h2>

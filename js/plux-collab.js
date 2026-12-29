@@ -308,7 +308,7 @@ async function garantizarDocumentoColaborativoEnNube() {
     if (!existing.exists || !existing.data()?.propietario) {
       payload.propietario = ownerName;
       if (authUid) payload.ownerUid = authUid;
-      payload[`colaboradores_roles.${ownerName}`] = 'owner';
+      payload.colaboradores_roles = { [ownerName]: 'owner' };
       window.currentTripOwner = ownerName;
     } else {
       window.currentTripOwner = existing.data().propietario;
@@ -462,7 +462,7 @@ function renderListaColaboradoresDOM(docData) {
       html += `
         <div style="display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.05); padding:12px; border-radius:14px; border:1px solid ${m.isOwner ? 'rgba(251,191,36,0.35)' : 'var(--border)'}; margin-bottom:10px;">
           <div class="colab-avatar" style="background:${avatarBg}; color:white; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; overflow:hidden; flex-shrink:0;">
-            ${avatarUrl ? `<img src="${avatarUrl}" style="width:100%;height:100%;object-fit:cover;">` : initials}
+            ${avatarUrl ? `<img src="${typeof escapeHtml==='function'?escapeHtml(typeof safeMediaUrl==='function'?safeMediaUrl(avatarUrl):avatarUrl):avatarUrl}" style="width:100%;height:100%;object-fit:cover;">` : initials}
           </div>
           <div style="flex:1; min-width:0;">
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -596,7 +596,7 @@ window.eliminarColaboradorDeViaje = async function(targetNick) {
   const clean = String(targetNick).replace(/^@/, '').trim();
   try {
     await db.collection('plux_viajes_compartidos').doc(syncCode).update({
-      colaboradores: firebase.firestore.FieldValue.arrayRemove(clean)
+      colaboradores: firebase.firestore.FieldValue.arrayRemove(clean), colaboradores_roles: { [clean]: firebase.firestore.FieldValue.delete() }
     });
     window.colaboradoresActuales = (window.colaboradoresActuales || []).filter(c => String(c || '').toLowerCase() !== clean.toLowerCase());
     showToast(t('social.collab_removed_toast', { nick: clean }), 'info');

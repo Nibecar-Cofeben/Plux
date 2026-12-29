@@ -1012,7 +1012,7 @@
         try { root.markPendingCloudSync(); } catch (e) {}
       }
 
-      // 2. Migrar cualquier Plux_Pending_Collab_Sync pendiente a la outbox de IndexedDB si falta
+      // 2. Migrar cualquier Plux_Pending_Collab_Sync pendiente a la outbox de IndexedDB y limpiarlo de localStorage
       const pendingCollab = readLocalJson(PENDING_COLLAB_KEY, null);
       if (pendingCollab && pendingCollab.syncCode && pendingCollab.data) {
         const currentPending = await getPendingOutbox();
@@ -1020,6 +1020,7 @@
         if (!exists) {
           await enqueueMutation('collab_trip', pendingCollab.syncCode, pendingCollab.data);
         }
+        try { localStorage.removeItem(PENDING_COLLAB_KEY); } catch (_) {}
       }
 
       // 3. Recuperar o espejar GroupFinance (Splitwise)

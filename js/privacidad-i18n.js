@@ -1,8 +1,9 @@
 (function () {
-  var SUPPORTED = ['es', 'en', 'fr', 'de', 'it'];
+  var SUPPORTED = ['es', 'en', 'pt', 'fr', 'de', 'it'];
   var TITLES = {
     es: 'Términos y Condiciones Generales y Política de Privacidad · Plux (Nibecar Cofeben)',
     en: 'General Terms and Conditions & Privacy Policy · Plux (Nibecar Cofeben)',
+    pt: 'Termos e Condições Gerais e Política de Privacidade · Plux (Nibecar Cofeben)',
     fr: 'Conditions Générales d\'Utilisation et Politique de Confidentialité · Plux (Nibecar Cofeben)',
     de: 'Allgemeine Geschäftsbedingungen und Datenschutzerklärung · Plux (Nibecar Cofeben)',
     it: 'Termini e Condizioni Generali e Informativa sulla Privacy · Plux (Nibecar Cofeben)'
@@ -21,7 +22,7 @@
       if (qLang) return qLang;
     } catch (e) {}
     try {
-      var stored = normalizeLang(localStorage.getItem('plux_lang') || localStorage.getItem('lang'));
+      var stored = normalizeLang(localStorage.getItem('Plux_Lang') || localStorage.getItem('plux_lang') || localStorage.getItem('lang'));
       if (stored) return stored;
     } catch (e) {}
     var nav = normalizeLang(navigator.language || navigator.userLanguage);

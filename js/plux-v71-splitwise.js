@@ -277,6 +277,59 @@
       wa_transfers: '🔄 *Trasferimenti minimi:*',
       wa_footer: '✨ _Calcolato con Plux v7.1_',
       default_traveler_prefix: 'Viaggiatore'
+    },
+    pt: {
+      panel_title: '💸 Finanças em Grupo · Contas Claras',
+      shared_total: 'Total compartilhado',
+      travelers_unit: 'viajante(s)',
+      btn_add_expense: '➕ Despesa em grupo',
+      btn_copy_wa: '📋 Copiar WhatsApp',
+      btn_add_traveler: '+ Adicionar viajante',
+      add_traveler_ph: 'Nome ou @usuário do viajante...',
+      add_traveler_hint: 'Viajando em grupo? Adicione seus acompanhantes aqui para dividir as despesas:',
+      traveler_added: '👤 Viajante adicionado: {name}',
+      traveler_exists: 'Esse viajante já está na lista.',
+      traveler_empty: 'Digite um nome para adicionar o viajante.',
+      empty_hint: 'Atribua <strong>"Pago por"</strong> em qualquer item da tabela abaixo ou adicione uma <strong>+ Despesa em grupo</strong> para calcular saldos e divisões automaticamente.',
+      paid_label: 'Pagou',
+      share_label: 'Sua parte',
+      in_favor: 'a receber',
+      owes: 'deve',
+      settled: 'Quitado',
+      all_settled: '🎉 Todas as contas estão quitadas!',
+      btn_mark_settled: '✅ Marcar quitado',
+      quick_expenses_title: 'Despesas rápidas em grupo',
+      paid_by_short: 'Pago por',
+      between_short: 'entre',
+      settled_payments_title: 'Pagamentos já quitados',
+      paid_to: 'pagou a',
+      btn_edit: 'Editar',
+      btn_delete: 'Excluir',
+      btn_undo: 'Desfazer',
+      modal_split_title: '👥 Dividir entre quem?',
+      modal_split_desc: 'Selecione os viajantes que dividem esta despesa ({sel}/{tot}).',
+      btn_done: 'Pronto',
+      min_one_traveler: 'Pelo menos 1 viajante deve participar da divisão.',
+      modal_add_title: '💸 Nova despesa em grupo (Splitwise)',
+      modal_edit_title: '✏️ Editar despesa em grupo (Splitwise)',
+      ph_title: 'Ex: Jantar em Trastevere / Uber aeroporto',
+      ph_amount: 'Valor total',
+      label_who_paid: 'Quem pagou?',
+      label_split_between: 'Dividido entre:',
+      btn_save_new: '➕ Salvar despesa em grupo',
+      btn_save_edit: '💾 Salvar alterações',
+      err_fill_fields: 'Preencha descrição, valor maior que 0 e pelo menos 1 pessoa.',
+      toast_expense_added: '💸 Despesa em grupo salva.',
+      toast_expense_updated: '✏️ Despesa em grupo atualizada.',
+      toast_payment_recorded: '✅ Pagamento registrado: {de} ➡️ {para}',
+      toast_all_clear: 'Tudo em dia! Sem dívidas pendentes.',
+      toast_copied_wa: '📋 Resumo copiado para o WhatsApp!',
+      all_short: 'Todos',
+      wa_header: '💸 *Contas Claras — Plux ({cur})*',
+      wa_total: 'Total compartilhado',
+      wa_transfers: '🔄 *Transferências mínimas:*',
+      wa_footer: '✨ _Calculado com Plux v7.1_',
+      default_traveler_prefix: 'Viajante'
     }
   };
 
@@ -544,6 +597,11 @@
           groupFinance: normalized
         });
       }
+    } else {
+      const sc = getGlobalSyncCode();
+      if (sc && typeof root.autoSave === 'function') {
+        try { root.autoSave(); } catch (_) {}
+      }
     }
   }
 
@@ -681,14 +739,14 @@
     });
 
     const participantList = Array.from(travelerSet);
-    const paidByPerson = {};
-    const owedByPerson = {};
+    const paidCents = {};
+    const owedCents = {};
     participantList.forEach((p) => {
-      paidByPerson[p] = 0;
-      owedByPerson[p] = 0;
+      paidCents[p] = 0;
+      owedCents[p] = 0;
     });
 
-    let totalGroupSpend = 0;
+    let totalGroupCents = 0;
 
     listExpenses.forEach((exp) => {
       if (!exp) return;
@@ -698,10 +756,11 @@
 
       const cur = exp.moneda || targetCurrency;
       const converted = Number(convertFn(rawAmount, cur, targetCurrency)) || 0;
-      if (converted <= 0) return;
+      const cents = Math.round(converted * 100);
+      if (cents <= 0) return;
 
-      totalGroupSpend += converted;
-      paidByPerson[pagador] = (paidByPerson[pagador] || 0) + converted;
+      totalGroupCents += cents;
+      paidCents[pagador] = (paidCents[pagador] || 0) + cents;
 
       let splitMembers = Array.isArray(exp.divididoEntre) && exp.divididoEntre.length > 0
         ? exp.divididoEntre.map((p) => String(p).trim()).filter((p) => participantList.includes(p))
@@ -711,64 +770,78 @@
       if (exp.pesos && typeof exp.pesos === 'object') {
         const totalWeight = splitMembers.reduce((sum, p) => sum + (Number(exp.pesos[p]) || 0), 0);
         if (totalWeight > 0) {
-          splitMembers.forEach((p) => {
-            const share = converted * ((Number(exp.pesos[p]) || 0) / totalWeight);
-            owedByPerson[p] = (owedByPerson[p] || 0) + share;
+          const exacts = splitMembers.map((p, idx) => {
+            const rawShare = cents * ((Number(exp.pesos[p]) || 0) / totalWeight);
+            const floorVal = Math.floor(rawShare);
+            return { p, idx, floorVal, frac: rawShare - floorVal };
+          });
+          let rem = cents - exacts.reduce((s, e) => s + e.floorVal, 0);
+          const order = exacts.slice().sort((a, b) => (b.frac - a.frac) || (a.idx - b.idx));
+          for (let k = 0; k < rem; k++) order[k % order.length].floorVal += 1;
+          exacts.forEach((e) => {
+            owedCents[e.p] = (owedCents[e.p] || 0) + e.floorVal;
           });
           return;
         }
       }
 
-      const share = converted / Math.max(1, splitMembers.length);
-      splitMembers.forEach((p) => {
-        owedByPerson[p] = (owedByPerson[p] || 0) + share;
+      const n = Math.max(1, splitMembers.length);
+      const base = Math.floor(cents / n);
+      const rem = cents % n;
+      splitMembers.forEach((p, idx) => {
+        owedCents[p] = (owedCents[p] || 0) + base + (idx < rem ? 1 : 0);
       });
     });
 
-    // Aplicar liquidaciones ya saldadas (+monto al deudor que pagó, -monto al acreedor que recibió)
-    let settledTotal = 0;
-    const settledAdj = {};
-    participantList.forEach((p) => { settledAdj[p] = 0; });
+    // Aplicar liquidaciones ya saldadas en centavos enteros
+    let settledCents = 0;
+    const settledAdjCents = {};
+    participantList.forEach((p) => { settledAdjCents[p] = 0; });
 
     listSettlements.forEach((s) => {
       if (!s || !s.de || !s.para) return;
       const amt = Number(convertFn(Number(s.monto) || 0, s.moneda || targetCurrency, targetCurrency)) || 0;
-      if (amt <= 0) return;
-      settledTotal += amt;
-      settledAdj[s.de] = (settledAdj[s.de] || 0) + amt;
-      settledAdj[s.para] = (settledAdj[s.para] || 0) - amt;
+      const sCents = Math.round(amt * 100);
+      if (sCents <= 0) return;
+      settledCents += sCents;
+      settledAdjCents[s.de] = (settledAdjCents[s.de] || 0) + sCents;
+      settledAdjCents[s.para] = (settledAdjCents[s.para] || 0) - sCents;
     });
 
+    const paidByPerson = {};
+    const owedByPerson = {};
     const netBalances = {};
     const debtors = [];
     const creditors = [];
 
     participantList.forEach((p) => {
-      const net = +((paidByPerson[p] - owedByPerson[p]) + (settledAdj[p] || 0)).toFixed(2);
-      netBalances[p] = net;
-      if (net < -0.01) debtors.push({ persona: p, monto: -net });
-      else if (net > 0.01) creditors.push({ persona: p, monto: net });
+      paidByPerson[p] = +(paidCents[p] / 100).toFixed(2);
+      owedByPerson[p] = +(owedCents[p] / 100).toFixed(2);
+      const netCents = (paidCents[p] - owedCents[p]) + (settledAdjCents[p] || 0);
+      netBalances[p] = +(netCents / 100).toFixed(2);
+      if (netCents < 0) debtors.push({ persona: p, cents: -netCents });
+      else if (netCents > 0) creditors.push({ persona: p, cents: netCents });
     });
 
-    debtors.sort((a, b) => b.monto - a.monto);
-    creditors.sort((a, b) => b.monto - a.monto);
+    debtors.sort((a, b) => b.cents - a.cents);
+    creditors.sort((a, b) => b.cents - a.cents);
 
     const transfers = [];
     let i = 0;
     let j = 0;
     while (i < debtors.length && j < creditors.length) {
-      const pay = Math.min(debtors[i].monto, creditors[j].monto);
-      if (pay > 0.01) {
+      const payCents = Math.min(debtors[i].cents, creditors[j].cents);
+      if (payCents > 0) {
         transfers.push({
           de: debtors[i].persona,
           para: creditors[j].persona,
-          monto: +pay.toFixed(2)
+          monto: +(payCents / 100).toFixed(2)
         });
       }
-      debtors[i].monto -= pay;
-      creditors[j].monto -= pay;
-      if (debtors[i].monto <= 0.01) i++;
-      if (creditors[j].monto <= 0.01) j++;
+      debtors[i].cents -= payCents;
+      creditors[j].cents -= payCents;
+      if (debtors[i].cents <= 0) i++;
+      if (creditors[j].cents <= 0) j++;
     }
 
     return {
@@ -777,8 +850,8 @@
       owedByPerson,
       netBalances,
       transfers,
-      totalGroupSpend: +totalGroupSpend.toFixed(2),
-      settledTotal: +settledTotal.toFixed(2),
+      totalGroupSpend: +(totalGroupCents / 100).toFixed(2),
+      settledTotal: +(settledCents / 100).toFixed(2),
       currency: targetCurrency
     };
   }
@@ -802,29 +875,33 @@
         const pTransp = Number(tramo.precio) || 0;
         const mult = tramo.modoPrecio === 'total' ? 1 : multPersonas;
         if (pTransp > 0) {
+          const key = buildExpenseSplitKey('tramo_transporte', dest.id, null, tIdx);
+          const ov = Array.isArray(overrides[key]) && overrides[key].length > 0 ? overrides[key] : null;
+          const splitMult = tramo.modoPrecio === 'total' ? 1 : (ov ? Math.min(multPersonas, ov.length) : multPersonas);
           const paidVal = tramo.montoPagado !== undefined && Number(tramo.montoPagado) > 0
             ? Number(tramo.montoPagado)
-            : pTransp * mult;
-          const key = buildExpenseSplitKey('tramo_transporte', dest.id, null, tIdx);
+            : pTransp * splitMult;
           items.push({
             key,
             concepto: `${tramo.medio || 'Traslado'} → ${dest.nombre}`,
             monto: paidVal,
             moneda: tramo.moneda || targetCur,
             pagadoPor: tramo.pagadoPor || 'Todos',
-            divididoEntre: overrides[key] || travelers
+            divididoEntre: ov || travelers
           });
         }
         const pAloj = Number(tramo.precioAlojamiento) || 0;
         if (pAloj > 0) {
           const key = buildExpenseSplitKey('tramo_alojamiento', dest.id, null, tIdx);
+          const ov = Array.isArray(overrides[key]) && overrides[key].length > 0 ? overrides[key] : null;
+          const splitMult = tramo.modoPrecio === 'total' ? 1 : (ov ? Math.min(multPersonas, ov.length) : multPersonas);
           items.push({
             key,
             concepto: `Alojamiento en ${dest.nombre}`,
-            monto: pAloj * mult,
+            monto: pAloj * splitMult,
             moneda: tramo.monedaAlojamiento || tramo.moneda || targetCur,
             pagadoPor: tramo.alojamientoPagadoPor || 'Todos',
-            divididoEntre: overrides[key] || travelers
+            divididoEntre: ov || travelers
           });
         }
       });
@@ -835,13 +912,15 @@
           const c = Number(ev?.costo) || 0;
           if (c > 0) {
             const key = buildExpenseSplitKey('evento', dest.id, dia.id, eIdx);
+            const ov = Array.isArray(overrides[key]) && overrides[key].length > 0 ? overrides[key] : null;
+            const splitMult = ov ? Math.min(multPersonas, ov.length) : multPersonas;
             items.push({
               key,
               concepto: ev.titulo || 'Actividad',
-              monto: c * multPersonas,
+              monto: c * splitMult,
               moneda: ev.moneda || targetCur,
               pagadoPor: ev.pagadoPor || 'Todos',
-              divididoEntre: overrides[key] || travelers
+              divididoEntre: ov || travelers
             });
           }
         });
@@ -865,13 +944,15 @@
     const vueltaPrecio = getGlobalVueltaPrecio();
     if (vueltaPrecio > 0) {
       const key = buildExpenseSplitKey('vuelta', null, null, null);
+      const ov = Array.isArray(overrides[key]) && overrides[key].length > 0 ? overrides[key] : null;
+      const splitMult = ov ? Math.min(multPersonas, ov.length) : multPersonas;
       items.push({
         key,
         concepto: 'Regreso',
-        monto: vueltaPrecio * multPersonas,
+        monto: vueltaPrecio * splitMult,
         moneda: getGlobalVueltaMoneda(targetCur),
         pagadoPor: getGlobalVueltaPagadoPor(),
-        divididoEntre: overrides[key] || travelers
+        divididoEntre: ov || travelers
       });
     }
 

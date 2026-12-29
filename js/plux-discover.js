@@ -3160,6 +3160,9 @@ function renderizarImportadorReservas() {
         <button type="button" class="subswitch-btn ${pluxReservaInputMode === 'wallet' ? 'active' : ''}" onclick="window.cambiarModoImportadorReserva('wallet')">
           <i class="fa-solid fa-wallet"></i> ${escapeHtml(t('importer.mode_wallet'))} (<span id="walletTabCountBadge">${totalWalletCount}</span>)
         </button>
+        <button type="button" class="subswitch-btn ${pluxReservaInputMode === 'mail' ? 'active' : ''}" onclick="window.cambiarModoImportadorReserva('mail')">
+          <i class="fa-solid fa-envelope-open-text"></i> ${escapeHtml(window.PluxMailIngest ? window.PluxMailIngest.getTabLabel() : 'Reenviar Mail')} <span id="mailPendingTabBadge" style="display:${(window.PluxMailIngest && window.PluxMailIngest.getPendingCount() > 0) ? 'inline-flex' : 'none'}; align-items:center; justify-content:center; min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:#10b981; color:#022c22; font-size:0.7rem; font-weight:800; margin-left:4px;">${window.PluxMailIngest && window.PluxMailIngest.getPendingCount() > 0 ? window.PluxMailIngest.getPendingCount() : ''}</span>
+        </button>
       </div>
 
       <div class="importador-active-trip-bar" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
@@ -3240,6 +3243,7 @@ function renderizarImportadorReservas() {
     ` : ''}
 
     ${pluxReservaInputMode === 'express' ? renderizarFormularioExpressReservaHTML(viajeros) : ''}
+    ${pluxReservaInputMode === 'mail' ? '<div id="plux-mail-ingest-panel"></div>' : ''}
 
     <!-- Billetera de Vouchers Guardados (Siempre visible o expandida en modo Wallet) -->
     <div class="wallet-reservas-section" style="${pluxReservaInputMode === 'wallet' ? 'margin-top:4px; padding-top:10px; border-top:none;' : ''}">
@@ -3284,6 +3288,11 @@ function renderizarImportadorReservas() {
 
   if (pluxReservaInputMode === 'smart') {
     renderizarTarjetasReservasDetectadas();
+  }
+  if (pluxReservaInputMode === 'mail' && window.PluxMailIngest && typeof window.PluxMailIngest.renderPanel === 'function') {
+    window.PluxMailIngest.renderPanel('plux-mail-ingest-panel');
+  } else if (window.PluxMailIngest && typeof window.PluxMailIngest.subscribePendingInbox === 'function') {
+    window.PluxMailIngest.subscribePendingInbox(false);
   }
   renderizarWalletReservas();
 }
@@ -3476,6 +3485,88 @@ function guardarReservaExpressDirecto() {
     }
   });
 }
+
+// Puente para importar reservas extraídas por Cloudflare Email Worker (plux-v71-mail-ingest.js)
+window.PluxMailImportBridge = {
+  importarReservas(rawItems, meta = {}) {
+    if (!Array.isArray(rawItems) || rawItems.length === 0) return [];
+    const built = rawItems.map((item, idx) => {
+      const rawTipo = String(item?.tipo || '').toLowerCase();
+      let tipo = 'actividad';
+      if (rawTipo.includes('vuelo') || rawTipo.includes('flight')) tipo = 'vuelo';
+      else if (rawTipo.includes('alojamiento') || rawTipo.includes('hotel')) tipo = 'hotel';
+      else if (rawTipo.includes('tren') || rawTipo.includes('bus') || rawTipo.includes('train')) tipo = 'tren';
+      else if (rawTipo.includes('auto') || rawTipo.includes('car')) tipo = 'auto';
+      else if (rawTipo.includes('crucero') || rawTipo.includes('cruise')) tipo = 'crucero';
+
+      const fechaISO = String(item?.fechaInicio || '').trim();
+      const fechaFinISO = String(item?.fechaFin || '').trim();
+      const normDate = normalizarFechaTexto(fechaISO);
+      let noches = 1;
+      if (tipo === 'hotel' && fechaISO && fechaFinISO) {
+        const d1 = new Date(fechaISO + 'T12:00:00');
+        const d2 = new Date(fechaFinISO + 'T12:00:00');
+        if (!Number.isNaN(d1.getTime()) && !Number.isNaN(d2.getTime()) && d2 > d1) {
+          noches = Math.max(1, Math.round((d2 - d1) / 86400000));
+        }
+      }
+
+      const ciudad = String(item?.destino || item?.origen || '').trim();
+      const origen = String(item?.origen || '').trim();
+      const titulo = String(item?.titulo || item?.proveedor || 'Reserva').trim();
+      const codigo = String(item?.codigoReserva || 'CONF-MAIL').trim().toUpperCase();
+      const hora = String(item?.horaInicio || (tipo === 'hotel' ? '15:00' : '10:00')).trim();
+      const horaFin = String(item?.horaFin || (tipo === 'hotel' ? '11:00' : '')).trim();
+      const costo = Number.parseFloat(item?.precio) || 0;
+      const moneda = String(item?.moneda || 'USD').trim().toUpperCase() || 'USD';
+      const notasParts = [item?.direccion, item?.notas].filter(Boolean);
+
+      const res = {
+        id: 'mail_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 999),
+        tipo,
+        titulo,
+        ciudad,
+        origen,
+        proveedor: String(item?.proveedor || titulo).trim(),
+        codigo,
+        fecha: normDate.display || fechaISO,
+        fechaISO: normDate.iso || fechaISO,
+        fechaFin: fechaFinISO,
+        hora,
+        horaFin,
+        duracion: tipo === 'vuelo' ? 240 : 120,
+        noches,
+        costo,
+        moneda,
+        modoPrecio: 'total',
+        pagado: true,
+        pagadoPor: 'Todos',
+        escalas: [],
+        notas: notasParts.join(' · ') || (meta.subject ? `Mail: ${meta.subject}` : ''),
+        diaIndex: calcularDiaViajePorFechaISO(normDate.iso || fechaISO),
+        targetDestMode: 'auto',
+        sincronizarFechaInicio: !document.getElementById('fechaInicio')?.value,
+        guardarEnTransporte: tipo === 'vuelo' || tipo === 'tren' || tipo === 'hotel',
+        expandirNoches: tipo === 'hotel',
+        rawEmail: `${meta.subject || titulo}\n${meta.from || ''}\n${origen ? origen + ' → ' : ''}${ciudad}\n${fechaISO} ${hora}\nCódigo: ${codigo}\n${notasParts.join('\n')}`,
+        agregadoAlViaje: false
+      };
+      res._syncKey = computeBookingSyncKey(res);
+      return res;
+    });
+
+    solicitarDestinoSincronizacion(built, () => {
+      built.forEach((res) => {
+        upsertBookingInTrip(res);
+        res.agregadoAlViaje = true;
+        guardarReservaEnWallet(res);
+      });
+      finalizarSincronizacionImportacion();
+      renderizarImportadorReservas();
+    });
+    return built;
+  }
+};
 
 function limpiarImportadorReserva() {
   const input = document.getElementById('reservaRawInput');
@@ -5869,7 +5960,11 @@ function actualizarFechaReservaDetectada(idx, rawVal) {
   }
 }
 
-function abrirVouchersDelViaje() {
+function abrirVouchersDelViaje(tabInicial) {
+  if (window.PluxMailIngest && typeof window.PluxMailIngest.openTripVaultModal === 'function') {
+    window.PluxMailIngest.openTripVaultModal(tabInicial || 'vouchers');
+    return;
+  }
   pluxReservaInputMode = 'wallet';
   pluxWalletScope = 'trip';
   pluxWalletScopeUserPicked = true;

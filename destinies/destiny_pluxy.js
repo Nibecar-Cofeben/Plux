@@ -1,3 +1,4 @@
+function _dpEsc(s){return s==null?'':String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
 /* Newbery AI & Theme/Language Manager for Plux Destinies */
 (function() {
   window.trackEvent = function(eventName, params = {}) {
@@ -1204,7 +1205,7 @@
     if (!body) return;
 
     window._pluxyHasUserMessages = true;
-    body.innerHTML += `<div style="align-self:flex-end; background:linear-gradient(135deg, var(--verde), var(--azul)); color:#000; border-radius:14px; padding:10px 14px; font-weight:600; max-width:80%; margin-top:6px;">${val}</div>`;
+    body.innerHTML += `<div style="align-self:flex-end; background:linear-gradient(135deg, var(--verde), var(--azul)); color:#000; border-radius:14px; padding:10px 14px; font-weight:600; max-width:80%; margin-top:6px;">${_dpEsc(val)}</div>`;
     input.value = '';
     body.scrollTop = body.scrollHeight;
 

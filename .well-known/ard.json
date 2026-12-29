@@ -8,14 +8,15 @@
   "entries": [
     {
       "identifier": "urn:air:plux.nibecarcofeben.com:travel:plux-planner",
-      "displayName": "Plux Travel Planner & Pluxy AI",
+      "displayName": "Plux Travel Planner & Newbery AI (compat Pluxy)",
       "type": "application/agent-skills+md",
       "url": "https://plux.nibecarcofeben.com/llms.txt",
-      "description": "Collaborative travel itinerary planner, multi-currency budget calculator, offline travel maps, and Pluxy AI travel assistant.",
+      "description": "Collaborative travel itinerary planner in 6 languages (es, en, pt, fr, de, it), multi-currency budget calculator, offline travel maps, and Newbery AI travel assistant (formerly Pluxy).",
       "capabilities": [
         "ItineraryPlanning",
         "MultiCurrencyBudget",
         "OfflineTravelMaps",
+        "NewberyAITravelAssistant",
         "PluxyAITravelAssistant"
       ],
       "tags": [
@@ -23,15 +24,17 @@
         "itinerary",
         "budget",
         "offline-pwa",
-        "ai-assistant"
+        "ai-assistant",
+        "newbery",
+        "multilingual"
       ],
       "representativeQueries": [
         "Plan a day-by-day travel itinerary with shared budget",
         "Organize a collaborative trip with offline maps and vouchers",
-        "Generate a personalized travel guide with Pluxy AI"
+        "Generate a personalized travel guide with Newbery AI (Pluxy)"
       ],
-      "version": "7.0.0",
-      "updatedAt": "2026-11-27T20:00:00Z"
+      "version": "7.1.0",
+      "updatedAt": "2026-12-26T14:00:00Z"
     }
   ]
 }

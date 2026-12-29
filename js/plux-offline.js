@@ -83,6 +83,19 @@
       sync_now_done: '✅ Outbox sincronizzato ({flushed} modifica/he).',
       sync_now_clean: '✅ Nessuna modifica in coda nell’outbox.',
       sync_now_remaining: '⚠️ {remaining} modifica/he ancora in coda.'
+    },
+    pt: {
+      card_title: 'IndexedDB v7.1 (Outbox · Rotas · Cofre)',
+      status_clean: '✅ Outbox atualizado (0 pendentes)',
+      status_offline_pending: '🟠 Offline · {n} alteração(ões) na fila',
+      status_online_pending: '🔄 {n} alteração(ões) pendentes no Outbox',
+      summary_line: 'Viagens espelhadas: {trips} · Outbox pendente: {outbox} · Rotas: {routes} · Cofre: {vault} docs ({kb} KB)',
+      sync_now_btn: '🔄 Sincronizar outbox agora',
+      syncing_btn: '⏳ Sincronizando outbox...',
+      offline_queued_toast: '🟠 Sem conexão: suas alterações seguem protegidas no IndexedDB e serão sincronizadas quando a internet voltar.',
+      sync_now_done: '✅ Outbox sincronizado ({flushed} alteração(ões)).',
+      sync_now_clean: '✅ Não havia alterações pendentes no outbox.',
+      sync_now_remaining: '⚠️ Restaram {remaining} alteração(ões) na fila (tentará novamente automaticamente).'
     }
   };
 
@@ -853,7 +866,7 @@
 
     let vouchersCount = 0;
     try {
-      vouchersCount = JSON.parse(localStorage.getItem('plux_vouchers_v1') || '[]').length;
+      vouchersCount = JSON.parse(localStorage.getItem('Plux_Reservas_Wallet_V1') || '[]').length;
     } catch (e) {}
 
     let geocodeCount = Object.keys(OFFLINE_WORLD_COORDS).length;

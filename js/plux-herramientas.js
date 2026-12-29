@@ -306,7 +306,7 @@
       'Exploración': 'tools_modals.cat_badge_Exploracion',
       'Bitácora': 'tools_modals.cat_badge_Bitacora',
       'Grupo': 'tools_modals.cat_badge_Grupo',
-      'Lienzo': 'tools_modals.cat_badge_Lienzo'
+      'Canvas': 'tools_modals.cat_badge_Lienzo'
     };
     const loc = typeof window.getLangLocale === 'function' ? window.getLangLocale() : undefined;
 
@@ -540,7 +540,7 @@
     const banner = document.getElementById('ruleta-winner-banner');
     if (banner) {
       const selLbl = typeof t === 'function' ? t('tools_modals.ruleta_selected') : 'Opción seleccionada:';
-      banner.innerHTML = `${selLbl} <strong>${ganador}</strong>`;
+      banner.innerHTML = `${selLbl} <strong>${typeof _escHtml==='function'?_escHtml(ganador):ganador}</strong>`;
       banner.style.display = 'block';
     }
 
@@ -558,7 +558,7 @@
       const pill = document.createElement('div');
       pill.className = 'ruleta-option-pill';
       pill.innerHTML = `
-        <span>${opt}</span>
+        <span>${typeof _escHtml==='function'?_escHtml(opt):opt}</span>
         <button class="ruleta-del-opt-btn" onclick="window.eliminarOpcionRuleta(${idx})" title="${delTitle}">&times;</button>
       `;
       container.appendChild(pill);

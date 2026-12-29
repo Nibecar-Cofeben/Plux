@@ -13,7 +13,7 @@
         return await window.hashPassword(text);
       } catch (_) {}
     }
-    const enc = new TextEncoder().encode(text);
+    const enc = new TextEncoder().encode(String(text) + ':plux_salt_v1');
     const buf = await crypto.subtle.digest('SHA-256', enc);
     return Array.from(new Uint8Array(buf))
       .map((b) => b.toString(16).padStart(2, '0'))
@@ -154,6 +154,7 @@
     if (!userData || typeof userData !== 'object') return false;
     if (userData.email) return false;
     if (userData.password) return false;
+    if (userData.authUid || userData.uid) return false;
     if (userData.authMethod === 'firebase_local' || userData.authMethod === 'google') return false;
     return true;
   };
@@ -185,12 +186,12 @@
         <div class="plc-error" id="plcError"></div>
         <form id="plcForm" autocomplete="off">
           <div class="plc-field">
-            <label for="plcPass">Nueva contraseña (mínimo 6 caracteres)</label>
-            <input id="plcPass" class="plc-input" type="password" minlength="6" autocomplete="new-password" placeholder="••••••••" required />
+            <label for="plcPass">Nueva contraseña (mínimo 8 caracteres)</label>
+            <input id="plcPass" class="plc-input" type="password" minlength="8" autocomplete="new-password" placeholder="••••••••" required />
           </div>
           <div class="plc-field">
             <label for="plcPassConfirm">Confirmar contraseña</label>
-            <input id="plcPassConfirm" class="plc-input" type="password" minlength="6" autocomplete="new-password" placeholder="••••••••" required />
+            <input id="plcPassConfirm" class="plc-input" type="password" minlength="8" autocomplete="new-password" placeholder="••••••••" required />
           </div>
           <button type="submit" class="plc-btn-primary" id="plcSaveBtn">Guardar y entrar</button>
         </form>
@@ -240,8 +241,8 @@
 
       const pass = passEl.value || '';
       const confirm = confirmEl.value || '';
-      if (pass.length < 6) {
-        showErr('La contraseña debe tener al menos 6 caracteres.');
+      if (pass.length < 8) {
+        showErr('La contraseña debe tener al menos 8 caracteres.');
         return;
       }
       if (pass !== confirm) {

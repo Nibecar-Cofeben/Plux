@@ -1,3 +1,4 @@
+function _proEsc(s){return s==null?'':String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
 /**
  * PLUX PRO — Modular Extension Layer (v2 - Fixed & Enhanced)
  * Resuelve:
@@ -246,7 +247,7 @@
     if (typeof window.ejecutarAccionesPluxyDirectas === 'function') {
         const origEjecutarPluxy = window.ejecutarAccionesPluxyDirectas;
         window.ejecutarAccionesPluxyDirectas = async function (respuesta) {
-            const hasMutation = /\[ACCION:(ITINERARIO|DESTINO|ELIMINAR_DESTINO|BORRAR_DESTINO|LIMPIAR_DESTINO|AGREGAR_EVENTO|MODIFICAR_EVENTO|ELIMINAR_EVENTO|AGREGAR_COSTO|ALOJAMIENTO|TRANSPORTE)/i.test(respuesta);
+            const hasMutation = /\[ACCION:(ITINERARIO|DESTINO|ELIMINAR_DESTINO|BORRAR_DESTINO|LIMPIAR_DESTINO|AGREGAR_EVENTO|EDITAR_EVENTO|AGREGAR_DIA|ELIMINAR_DIA|DUPLICAR_DIA|SET_PERSONAS|SET_ORIGEN|ORGANIZAR_ITINERARIO|ELIMINAR_EVENTO|AGREGAR_COSTO|ALOJAMIENTO|TRANSPORTE)/i.test(respuesta);
             if (hasMutation && typeof destinos !== 'undefined') {
                 window.pluxyUndoStack.push({
                     ts: Date.now(),
@@ -293,7 +294,7 @@
         const paradas = [];
 
         if (dest.hospedaje && dest.hospedaje.nombre) {
-            paradas.push(`${dest.hospedaje.nombre}, ${dest.nombre}`);
+            paradas.push(`${dest.hospedaje.nombre}, ${_proEsc(dest.nombre)}`);
         }
 
         if (typeof diaIdx === 'number' && dest.dias && dest.dias[diaIdx]) {
@@ -301,7 +302,7 @@
             eventos.forEach(ev => {
                 if (ev && ev.titulo) {
                     const cleanTitle = ev.titulo.replace(/^[^\wáéíóúñÁÉÍÓÚÑ]+/, '').trim();
-                    if (cleanTitle) paradas.push(`${cleanTitle}, ${dest.nombre}`);
+                    if (cleanTitle) paradas.push(`${cleanTitle}, ${_proEsc(dest.nombre)}`);
                 }
             });
         } else if (Array.isArray(dest.dias)) {
@@ -310,7 +311,7 @@
                 eventos.forEach(ev => {
                     if (ev && ev.titulo && paradas.length < 9) {
                         const cleanTitle = ev.titulo.replace(/^[^\wáéíóúñÁÉÍÓÚÑ]+/, '').trim();
-                        if (cleanTitle) paradas.push(`${cleanTitle}, ${dest.nombre}`);
+                        if (cleanTitle) paradas.push(`${cleanTitle}, ${_proEsc(dest.nombre)}`);
                     }
                 });
             });
@@ -408,7 +409,7 @@
             const customIcon = L.divIcon({ html: iconHtml, className: '', iconSize: [28, 28], iconAnchor: [14, 14] });
             L.marker([lat, lon], { icon: customIcon })
                 .addTo(currentDayMarkersLayer)
-                .bindPopup(`<b>${idx + 1}. ${ev.titulo}</b><br><span style="font-size:11px;color:#94a3b8;">🕒 ${ev.hora || '--:--'} · ${dest.nombre}</span>`);
+                .bindPopup(`<b>${idx + 1}. ${_proEsc(ev.titulo)}</b><br><span style="font-size:11px;color:#94a3b8;">🕒 ${ev.hora || '--:--'} · ${_proEsc(dest.nombre)}</span>`);
         });
 
         if (latlngs.length > 1) {
@@ -447,7 +448,7 @@
             destinos.forEach((dest, destIdx) => {
                 (dest.dias || []).forEach((dia, diaIdx) => {
                     const dayStr = t('pro.day_label', { day: diaIdx + 1 });
-                    const label = destinos.length > 1 ? `${dest.nombre}: ${dayStr}` : `📅 ${dayStr}`;
+                    const label = destinos.length > 1 ? `${_proEsc(dest.nombre)}: ${dayStr}` : `📅 ${dayStr}`;
                     pillsHtml += `<button type="button" class="plux-map-pill" onclick="window.filtrarMapaPorDiaPlux(${destIdx}, ${diaIdx}, this)" style="background:rgba(255,255,255,0.06); color:var(--gris, #94a3b8); border:1px solid var(--border, #334155); padding:6px 14px; border-radius:20px; font-size:0.76rem; font-weight:700; cursor:pointer; white-space:nowrap;">${label}</button>`;
                 });
             });
@@ -569,7 +570,7 @@
             t('pro.wa_transfers_hdr')
         ];
         data.transferencias.forEach(tr => {
-            lineas.push(`• *${tr.de}* ➡️ *${tr.para}*: *${simbolo}${tr.monto.toLocaleString(loc)}*`);
+            lineas.push(`• *${_proEsc(tr.de)}* ➡️ *${_proEsc(tr.para)}*: *${simbolo}${tr.monto.toLocaleString(loc)}*`);
         });
         lineas.push(``, t('pro.wa_footer'));
         navigator.clipboard.writeText(lineas.join('\n')).then(() => {
@@ -629,9 +630,9 @@
                 html += `
                     <div style="display:flex; align-items:center; justify-content:space-between; background:var(--card, #1e293b); padding:10px 14px; border-radius:12px; border:1px solid var(--border, #334155);">
                         <div style="display:flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:700;">
-                            <span style="color:#ef4444;">${tr.de}</span>
+                            <span style="color:#ef4444;">${_proEsc(tr.de)}</span>
                             <span style="color:var(--gris, #94a3b8);">➡️</span>
-                            <span style="color:#10b981;">${tr.para}</span>
+                            <span style="color:#10b981;">${_proEsc(tr.para)}</span>
                         </div>
                         <span style="font-weight:900; font-size:0.95rem; color:var(--verde, #10b981);">${simbolo}${tr.monto.toLocaleString(loc)}</span>
                     </div>

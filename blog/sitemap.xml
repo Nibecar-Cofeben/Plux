@@ -15,6 +15,17 @@
 
   <!-- Blog Posts -->
   <url>
+    <loc>https://plux.nibecarcofeben.com/blog/plan-multi-day-trip-offline/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://plux.nibecarcofeben.com/og-banner.png</image:loc>
+      <image:title>How to Plan a Multi-Day Trip Offline — Plux Blog</image:title>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://plux.nibecarcofeben.com/blog/plux-v7-released/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>

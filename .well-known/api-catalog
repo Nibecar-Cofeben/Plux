@@ -22,7 +22,22 @@
       ]
     },
     {
-      "anchor": "https://pluxy.nibecar-cofeben.workers.dev/",
+      "anchor": "https://newbery.nibecarcofeben.com/",
+      "service-desc": [
+        {
+          "href": "https://plux.nibecarcofeben.com/.well-known/ard.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://plux.nibecarcofeben.com/llms.txt",
+          "type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "anchor": "https://pluxy.nibecarcofeben.com/",
       "service-desc": [
         {
           "href": "https://plux.nibecarcofeben.com/.well-known/ard.json",
